@@ -1,4 +1,4 @@
-# DONEXT: where we stopped (2026-11-13, end of day)
+# DONEXT: where we stopped (updated 2026-12-01)
 
 Read CLAUDE.md, M4-Status.md and this file before starting. main was at
 the commit that added this file; `git pull` first.
@@ -119,10 +119,8 @@ min); Bryan OK'd Owen's session doing it.
   and reports late while the next burst is running, that report is taken
   as the new burst's result. Only possible if camd stalls for over ~30 s.
 
-**Still to do: verify on the Pi.** Pull, rebuild, stay in view for more
-than 5 min, then check `ls --full-time /var/lib/pss/clips/<id>.dir`.
-Expect 5 bursts about a minute apart (`img*`, `b2-` to `b5-`) and
-`pss events` showing the summed image count.
+**Verified on the Pi (Owen, 2026-11-18):** one long ENTRY gave 5 bursts
+over 4 minutes, as expected.
 
 ## NEXT: tune the sound detectors on the Pi (Owen, then Bryan)
 The impulse (door) and voice detectors are in (`src/analysis/audio.c`,
@@ -155,19 +153,20 @@ Bryan's session then picks the thresholds from the scores, sets them in
 ENTRY with photos; AC switching on: nothing).
 
 ## Other open items (from M4-Status.md)
-- **LED** (GPIO22, pin 15, not bought). Proposed: the hub sends an LED
-  message (off / on / blink) and pird does the blinking. Pattern
-  suggestion: steady = ready, blink = exit delay, off = armed. Needs a
-  new message in `ipc.h`; agree it with Bryan first.
+- **LED** (GPIO22, pin 15, not bought): probably cut (see the plan
+  above). If kept: the hub sends an LED message (off / on / blink) and
+  pird does the blinking; needs a new message in `ipc.h`, agreed with
+  Bryan first.
 - **`pss arm` / `pss disarm`:** needs a new message or role in `ipc.h`;
   agree it with Bryan first.
 - **18 of 20 frames per burst:** deferred (about 9 s of pictures per
   burst).
-- Impulse and voice detectors, the RTC cell type, and the full Pi log of
-  the fusion cases (see M4-Status.md).
+- The RTC cell type, and the full Pi log of the fusion cases (see
+  M4-Status.md). The impulse and voice detectors are in (commit 23274b5)
+  and wait on tuning.
+- **Soak CPU metric: done** (commit e2f8c9a). The hourly `soak:` line now
+  has each process's CPU time next to RSS and fds.
 
 ## Housekeeping
-- Photos `IMG_4171.JPG` and `IMG_4172.JPG` are untracked in the repo
-  folder. Delete them; don't commit them.
 - Copy session transcripts to `CLAUDE-TRANSCRIPTS/Owen-Pendleton/` and
   `CLAUDE-TRANSCRIPTS/bryan-rosas/`.
