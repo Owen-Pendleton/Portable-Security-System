@@ -887,6 +887,120 @@ static void test_tv_fades_into_background(void)
 	t_rm_rf(root);
 }
 
+/* Runs `pss status` into out; returns its exit code, or -1. */
+static int pss_status(char *out, size_t n)
+{
+	char cmd[600];
+	FILE *p;
+	size_t k;
+	int st;
+
+	snprintf(cmd, sizeof cmd, "%s/pss status", getenv("PSS_BIN_DIR"));
+	p = popen(cmd, "r");
+	CHECK(p != NULL);
+	if (p == NULL)
+		return -1;
+	k = fread(out, 1, n - 1, p);
+	out[k] = '\0';
+	st = pclose(p);
+	return WIFEXITED(st) ? WEXITSTATUS(st) : -1;
+}
+
+/* Does out have a line "label   value..." (any run of spaces between)? */
+static int status_says(const char *out, const char *label, const char *value)
+{
+	for (const char *p = out; (p = strstr(p, label)) != NULL; p++) {
+		const char *v = p + strlen(label);
+
+		if (p != out && p[-1] != '\n')
+			continue;
+		while (*v == ' ')
+			v++;
+		if (strncmp(v, value, strlen(value)) == 0)
+			return 1;
+	}
+	return 0;
+}
+
+/* Runs `pss status` until it says label/value (up to 10 s); returns its exit code. */
+static int wait_status(const char *label, const char *value, char *out, size_t n)
+{
+	int code = -1;
+
+	for (int i = 0; i < 100; i++) {
+		code = pss_status(out, n);
+		if (status_says(out, label, value))
+			return code;
+		sleep_ms(100);
+	}
+	fprintf(stderr, "wait_status: wanted \"%s %s\", last output:\n%s", label, value, out);
+	CHECK(!"wait_status timed out");
+	return code;
+}
+
+/*
+ * `pss status` (honest reporting, spec Section 11): every sensor ok, then
+ * motion, then the mic unplugged (micd gone), then the hub stopped cleanly,
+ * then the hub killed (its last status file goes stale).
+ */
+static void test_status(void)
+{
+	char root[256], data[300], run[300], hub[512], out[2048];
+	pid_t hp;
+	int pfd, cfd, mfd;
+
+	t_mkdtemp(root);
+	snprintf(data, sizeof data, "%s/data", root);
+	snprintf(run, sizeof run, "%s/run", root);
+	snprintf(hub, sizeof hub, "%s/hub", getenv("PSS_BIN_DIR"));
+	setenv("PSS_DATA_DIR", data, 1);
+	setenv("PSS_RUN_DIR", run, 1);
+
+	/* No hub yet: nothing to report from. */
+	CHECK(pss_status(out, sizeof out) == 1);
+	CHECK(status_says(out, "System:", "NOT RUNNING (no status file"));
+
+	hp = spawn_arm_hub(hub, "--exit-delay-ms=200");
+	CHECK(ipc_sock_path(out, sizeof out) == 0);
+	pfd = connect_as(out, PSS_ROLE_PIR);
+	cfd = connect_as(out, PSS_ROLE_CAM);
+	mfd = connect_as(out, PSS_ROLE_MIC);
+
+	CHECK(wait_status("Microphone:", "ok", out, sizeof out) == 0);
+	CHECK(status_says(out, "System:", "running (up "));
+	CHECK(status_says(out, "Arm state:", "DISARMED"));
+	CHECK(status_says(out, "Motion (PIR):", "ok (no motion yet)"));
+	CHECK(status_says(out, "Camera:", "ok"));
+	CHECK(status_says(out, "Event:", "none open"));
+
+	send_edge(pfd, 1);
+	CHECK(wait_status("Motion (PIR):", "ok (motion now)", out, sizeof out) == 0);
+	send_edge(pfd, 0);
+	CHECK(wait_status("Motion (PIR):", "ok (last motion ", out, sizeof out) == 0);
+
+	/* Mic unplugged: micd exits, its connection closes. */
+	close(mfd);
+	CHECK(wait_status("Microphone:", "NOT CONNECTED (last heard ", out, sizeof out) == 1);
+	CHECK(status_says(out, "Camera:", "ok"));
+
+	/* Hub stopped cleanly: it removes its status file. */
+	CHECK(stop(hp) == 0);
+	CHECK(pss_status(out, sizeof out) == 1);
+	CHECK(status_says(out, "System:", "NOT RUNNING (no status file"));
+	close(pfd);
+	close(cfd);
+
+	/* Hub killed: the file stays, but goes stale and is not believed. */
+	hp = spawn_arm_hub(hub, "--exit-delay-ms=200");
+	CHECK(wait_status("System:", "running", out, sizeof out) == 1);	/* no sensors now */
+	CHECK(status_says(out, "Microphone:", "NOT CONNECTED (never connected)"));
+	kill_hard(hp);
+	sleep_ms(6500);
+	CHECK(pss_status(out, sizeof out) == 1);
+	CHECK(status_says(out, "System:", "NOT RUNNING (last status "));
+	t_rm_rf(root);
+}
+
 int main(void)
 {
 	if (getenv("PSS_BIN_DIR") == NULL || getenv("PSS_TEST_DIR") == NULL) {
@@ -899,5 +1013,6 @@ int main(void)
 	T_RUN(test_arm_decisions);
 	T_RUN(test_repeat_bursts);
 	T_RUN(test_tv_fades_into_background);
+	T_RUN(test_status);
 	T_END();
 }

@@ -1,9 +1,11 @@
 /*
- * pss: user CLI (DESIGN.md Section 7). M3 has `pss events`, which reads the event log
- * straight from disk (read-only, through the store's scanner). The hub query
- * socket and timeline/status/health come later.
+ * pss: user CLI (DESIGN.md Section 7). `pss events` reads the event log
+ * straight from disk (read-only, through the store's scanner). `pss status`
+ * reads the status file the hub rewrites every second in $PSS_RUN_DIR; if
+ * the file is missing or old, the hub is reported NOT RUNNING.
  */
 #include "analysis/arm.h"
+#include "common/time.h"
 #include "common/util.h"
 #include "store/clip.h"
 #include "store/evlog.h"
@@ -14,6 +16,7 @@
 #include <inttypes.h>
 #include <limits.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <time.h>
 #include <unistd.h>
@@ -31,8 +34,10 @@ struct print_ctx {
 static void usage(void)
 {
 	fprintf(stderr, "usage: pss events [--all] [--data=DIR]\n"
+			"       pss status\n"
 			"  --all   also show per-minute stats records (after the events)\n"
-			"  --data  data directory (default $PSS_DATA_DIR or /var/lib/pss)\n");
+			"  --data  data directory (default $PSS_DATA_DIR or /var/lib/pss)\n"
+			"  status  what the hub knows right now; exit 0 if all is ok, else 1\n");
 }
 
 static void fmt_wall(char *buf, size_t n, int64_t wall_ns)
@@ -133,6 +138,135 @@ static int print_visitor(uint32_t seg, uint16_t type, uint16_t ver, const void *
 	return 0;
 }
 
+/* --- pss status ---------------------------------------------------------- */
+
+#define STATUS_STALE_S 5	/* the hub rewrites the file every second */
+
+struct status {
+	int64_t mono_ns, up_s, seen_s[3], pir_rise_s;
+	int pir_now;
+	char arm[24], state[3][16], event[64];
+};
+
+static void copy_val(char *dst, size_t n, const char *v)
+{
+	snprintf(dst, n, "%s", v);
+}
+
+static void status_parse(char *buf, struct status *s)
+{
+	static const char *const names[3] = { "pird", "camd", "micd" };
+	char *save = NULL;
+
+	for (char *line = strtok_r(buf, "\n", &save); line != NULL; line = strtok_r(NULL, "\n", &save)) {
+		char *v = strchr(line, '=');
+
+		if (v == NULL)
+			continue;
+		*v++ = '\0';
+		if (strcmp(line, "mono_ns") == 0)
+			s->mono_ns = strtoll(v, NULL, 10);
+		else if (strcmp(line, "up_s") == 0)
+			s->up_s = strtoll(v, NULL, 10);
+		else if (strcmp(line, "arm") == 0)
+			copy_val(s->arm, sizeof s->arm, v);
+		else if (strcmp(line, "pir_now") == 0)
+			s->pir_now = atoi(v);
+		else if (strcmp(line, "pir_rise_s") == 0)
+			s->pir_rise_s = strtoll(v, NULL, 10);
+		else if (strcmp(line, "event") == 0)
+			copy_val(s->event, sizeof s->event, v);
+		for (int i = 0; i < 3; i++) {
+			size_t k = strlen(names[i]);
+
+			if (strcmp(line, names[i]) == 0)
+				copy_val(s->state[i], sizeof s->state[i], v);
+			else if (strncmp(line, names[i], k) == 0 && strcmp(line + k, "_seen_s") == 0)
+				s->seen_s[i] = strtoll(v, NULL, 10);
+		}
+	}
+}
+
+/* One sensor line; returns 1 if it is ok. */
+static int status_sensor(const char *label, const struct status *s, int i, const char *extra)
+{
+	char ago[64];
+
+	if (s->seen_s[i] < 0)
+		snprintf(ago, sizeof ago, "never connected");
+	else
+		snprintf(ago, sizeof ago, "last heard %" PRId64 " s ago", s->seen_s[i]);
+	if (strcmp(s->state[i], "ok") == 0) {
+		printf("%-14s ok%s\n", label, extra);
+		return 1;
+	}
+	if (strcmp(s->state[i], "STALE") == 0)
+		printf("%-14s NOT RESPONDING (connected, but %s)\n", label, ago);
+	else
+		printf("%-14s NOT CONNECTED (%s)\n", label, ago);
+	return 0;
+}
+
+static int cmd_status(void)
+{
+	char path[PATH_MAX], buf[2048], extra[64], up[32];
+	struct status s = { .seen_s = { -1, -1, -1 }, .pir_rise_s = -1 };
+	FILE *f;
+	size_t n;
+	int64_t age_s;
+	int ok = 1, r = snprintf(path, sizeof path, "%s/status", pss_run_dir());
+
+	if (r < 0 || (size_t)r >= sizeof path) {
+		fprintf(stderr, "pss: run path too long\n");
+		return 1;
+	}
+	f = fopen(path, "re");
+	if (f == NULL) {
+		printf("%-14s NOT RUNNING (no status file: %s)\n", "System:", strerror(errno));
+		return 1;
+	}
+	n = fread(buf, 1, sizeof buf - 1, f);
+	if (ferror(f)) {
+		fprintf(stderr, "pss: %s: read error\n", path);
+		fclose(f);
+		return 1;
+	}
+	fclose(f);
+	buf[n] = '\0';
+	status_parse(buf, &s);
+
+	age_s = (pss_mono_ns() - s.mono_ns) / 1000000000LL;
+	if (s.mono_ns <= 0 || age_s > STATUS_STALE_S) {
+		printf("%-14s NOT RUNNING (last status %" PRId64 " s old)\n", "System:", age_s);
+		return 1;
+	}
+	fmt_dur(up, sizeof up, s.up_s * 1000000000LL);
+	printf("%-14s running (up %s)\n", "System:", up);
+	printf("%-14s %s\n", "Arm state:", s.arm[0] ? s.arm : "?");
+	if (s.pir_now)
+		snprintf(extra, sizeof extra, " (motion now)");
+	else if (s.pir_rise_s >= 0)
+		snprintf(extra, sizeof extra, " (last motion %" PRId64 " s ago)", s.pir_rise_s);
+	else
+		snprintf(extra, sizeof extra, " (no motion yet)");
+	ok &= status_sensor("Motion (PIR):", &s, 0, extra);
+	ok &= status_sensor("Camera:", &s, 1, "");
+	ok &= status_sensor("Microphone:", &s, 2, "");
+	if (s.event[0] == '\0' || strcmp(s.event, "none") == 0) {
+		printf("%-14s none open\n", "Event:");
+	} else {
+		uint64_t id;
+		char kind[16];
+		int64_t open_s;
+
+		if (sscanf(s.event, "%" SCNu64 " %15s %" SCNd64, &id, kind, &open_s) == 3)
+			printf("%-14s #%" PRIu64 " %s, open %" PRId64 " s\n", "Event:", id, kind, open_s);
+		else
+			printf("%-14s %s\n", "Event:", s.event);
+	}
+	return ok ? 0 : 1;
+}
+
 int main(int argc, char **argv)
 {
 	static const struct option opts[] = {
@@ -146,6 +280,8 @@ int main(int argc, char **argv)
 	char clips[PATH_MAX];
 	int opt, r;
 
+	if (argc == 2 && strcmp(argv[1], "status") == 0)
+		return cmd_status();
 	if (argc < 2 || strcmp(argv[1], "events") != 0) {
 		usage();
 		return 2;

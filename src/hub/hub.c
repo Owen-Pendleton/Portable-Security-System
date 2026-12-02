@@ -108,6 +108,12 @@ struct hub {
 	uint64_t quota_bytes;
 	int tune;		/* --tune: log every sound that comes close, and why */
 	char sock_path[108];
+	/* For the status file (`pss status`): when each role last sent anything
+	 * (0 = never), the PIR's level and last rise (0 = never). */
+	int64_t seen_ns[PSS_ROLE_MIC + 1];
+	int pir_now;
+	int64_t pir_rise_ns;
+	int status_failing;	/* last status write failed: log once, not every second */
 };
 
 static struct hub hub;
@@ -321,6 +327,9 @@ static void on_pir_edge(struct hub *h, const struct pss_msg *m, int64_t now)
 	int64_t dt = 0;
 
 	h->pir_edges++;
+	h->pir_now = m->u.pir.rising != 0;
+	if (m->u.pir.rising)
+		h->pir_rise_ns = now;
 	if (m->u.pir.rising) {
 		int hit = fusion_rise(&h->fu, m->mono_ns, &dt);
 
@@ -435,6 +444,7 @@ static void conn_drop(struct hub *h, int idx, const char *why)
 	}
 	if (c->role == PSS_ROLE_PIR) {
 		h->ev.pir_high = 0; /* don't hold an event open on a dead sensor */
+		h->pir_now = 0;
 		fusion_forget(&h->fu, 1, 0);
 	}
 	if (c->role == PSS_ROLE_MIC) {
@@ -492,6 +502,8 @@ static void handle_msg(struct hub *h, int idx, const struct pss_msg *m, int64_t 
 		pss_log("%s: unknown message type %u", pss_role_name(c->role), m->type);
 		break;
 	}
+	if (c->role >= PSS_ROLE_PIR && c->role <= PSS_ROLE_MIC)
+		h->seen_ns[c->role] = now;
 }
 
 static void conn_readable(struct hub *h, int idx, int64_t now)
@@ -551,6 +563,71 @@ static const char *alive_str(struct hub *h, uint32_t role, int64_t now)
 	if (role_alive(h, role, now))
 		return "ok";
 	return conn_for_role(h, role) ? "STALE" : "absent";
+}
+
+/* Seconds since t, or -1 if t is 0 (never). */
+static int64_t ago_s(int64_t now, int64_t t)
+{
+	return t == 0 ? -1 : (now - t) / PSS_NS_PER_S;
+}
+
+/*
+ * $PSS_RUN_DIR/status, rewritten every second for `pss status`: what the hub
+ * knows right now, as key=value lines. Written to a temp file and renamed,
+ * so a reader never sees half of one. /run is in RAM: no SD card wear. A
+ * failure is logged (once until it works again) but never stops the hub.
+ */
+static void write_status(struct hub *h, int64_t now)
+{
+	char path[512], tmp[520];
+	const char *why = NULL;
+	FILE *f;
+	int r = snprintf(path, sizeof path, "%s/status", pss_run_dir());
+
+	if (r < 0 || (size_t)r >= sizeof path) {
+		why = "path too long";
+		goto fail;
+	}
+	snprintf(tmp, sizeof tmp, "%s.tmp", path);
+	f = fopen(tmp, "we");
+	if (f == NULL) {
+		why = strerror(errno);
+		goto fail;
+	}
+	fprintf(f, "mono_ns=%" PRId64 "\nup_s=%" PRId64 "\narm=%s\n", now, (now - h->start_ns) / PSS_NS_PER_S,
+		arm_state_name(h->arm.state));
+	for (uint32_t role = PSS_ROLE_PIR; role <= PSS_ROLE_MIC; role++)
+		fprintf(f, "%s=%s\n%s_seen_s=%" PRId64 "\n", pss_role_name(role), alive_str(h, role, now),
+			pss_role_name(role), ago_s(now, h->seen_ns[role]));
+	fprintf(f, "pir_now=%d\npir_rise_s=%" PRId64 "\n", h->pir_now, ago_s(now, h->pir_rise_ns));
+	if (h->ev.open)
+		fprintf(f, "event=%" PRIu64 " %s %" PRId64 "\n", h->ev.id,
+			h->ev.kind == PSS_EV_ENTRY ? "ENTRY" : "EVENT", (now - h->ev.start_mono_ns) / PSS_NS_PER_S);
+	else
+		fprintf(f, "event=none\n");
+	if (ferror(f)) {
+		why = "write error";
+		fclose(f);
+		goto fail_tmp;
+	}
+	if (fclose(f) != 0) {
+		why = strerror(errno);
+		goto fail_tmp;
+	}
+	if (rename(tmp, path) != 0) {
+		why = strerror(errno);
+		goto fail_tmp;
+	}
+	if (h->status_failing)
+		pss_log("status file %s written again", path);
+	h->status_failing = 0;
+	return;
+fail_tmp:
+	unlink(tmp);
+fail:
+	if (!h->status_failing)
+		pss_log("status file not written (%s); `pss status` will say the hub is not running", why);
+	h->status_failing = 1;
 }
 
 /* Stats record (1/min) doubles as the soak heartbeat line. 0 or -1. */
@@ -615,6 +692,7 @@ static int tick(struct hub *h, int64_t now)
 			return -1;
 		h->next_hb_ns = now + HB_EVERY_NS;
 	}
+	write_status(h, now);
 	return 0;
 }
 
@@ -830,6 +908,13 @@ out:
 		close(h->sig_fd);
 	if (h->store_open)
 		store_close(&h->store);
+	if (h->start_ns != 0) {	/* we may have written a status file: don't leave it looking live */
+		char path[512];
+
+		snprintf(path, sizeof path, "%s/status", pss_run_dir());
+		if (unlink(path) != 0 && errno != ENOENT)
+			pss_log("unlink %s: %s", path, strerror(errno));
+	}
 	pss_log("exit %d", code);
 	return code;
 }
