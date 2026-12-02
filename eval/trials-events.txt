@@ -1,0 +1,183 @@
+2026-10-23 18:51:33  BOOT    #1
+2026-10-23 18:55:27  BOOT    #2
+2026-10-23 19:18:24  BOOT    #3
+2026-10-23 19:19:25  SOUND   #1        31s  edges=0   images=17  clips/1.dir
+2026-10-23 19:20:42  SOUND   #2         0s  edges=0   images=18  clips/2.dir
+2026-10-23 19:33:09  BOOT    #4
+2026-10-23 19:33:26  SOUND   #3        17s  edges=0   images=18  clips/3.dir  [closed-at-shutdown]
+2026-11-13 16:12:41  BOOT    #5
+2026-11-13 16:17:44  BOOT    #6
+2026-11-13 16:19:14  MOTION  #4      1m02s  edges=9   images=18  clips/4.dir  [audio-offline]  [closed-at-shutdown]
+2026-11-13 16:45:02  BOOT    #7
+2026-11-13 16:47:28  MOTION  #5        50s  edges=11  images=0   -
+2026-11-13 16:49:29  MOTION  #6        14s  edges=1   images=0   -
+2026-11-13 16:50:29  ENTRY   #7        18s  edges=3   images=18  clips/7.dir  [closed-at-shutdown]
+2026-11-13 17:26:37  BOOT    #8
+2026-11-13 17:28:21  BOOT    #9
+2026-11-13 19:11:50  BOOT    #10
+2026-11-13 19:12:09  BOOT    #11
+2026-11-13 19:12:15  BOOT    #12
+2026-11-13 19:12:18  BOOT    #13
+2026-11-13 19:18:43  BOOT    #14
+2026-11-13 19:19:33  BOOT    #15
+2026-11-13 19:20:43  EXIT_DELAY
+2026-11-13 19:21:43  ARMED
+2026-11-13 19:21:58  GRACE
+2026-11-13 19:22:28  ARMED   #8    entry reported
+2026-11-13 19:23:18  DISARMED
+2026-11-13 19:21:54  ENTRY   #8      1m34s  edges=17  images=19  clips/8.dir  [closed-at-shutdown]
+2026-11-13 19:28:45  BOOT    #16
+2026-11-13 19:30:26  BOOT    #17
+2026-11-13 19:32:55  BOOT    #18
+2026-11-13 19:33:57  EXIT_DELAY
+2026-11-13 19:34:57  ARMED
+2026-11-13 19:35:27  GRACE
+2026-11-13 19:35:50  DISARMED #9    entry owner
+2026-11-13 19:36:02  EXIT_DELAY
+2026-11-13 19:35:09  ENTRY   #9        26s  edges=2   images=18  clips/9.dir
+2026-11-13 19:37:03  ARMED
+2026-11-13 19:37:17  GRACE
+2026-11-13 19:37:15  ENTRY   #10         ?  edges=0   images=18  clips/10.dir  [interrupted (power lost)]
+2026-11-13 19:37:59  BOOT    #19
+2026-11-13 19:37:59  ARMED   #10   entry reported
+2026-11-13 19:39:17  GRACE
+2026-11-13 19:39:44  ARMED   #11   entry reported
+2026-11-13 19:38:12  ENTRY   #11     6m57s  edges=56  images=18  clips/11.dir
+2026-11-13 19:45:55  GRACE
+2026-11-13 19:46:25  ARMED   #12   entry reported
+2026-11-13 19:45:51  ENTRY   #12     4m25s  edges=50  images=18  clips/12.dir
+2026-11-13 19:51:21  GRACE
+2026-11-13 19:51:51  ARMED   #13   entry reported
+2026-11-13 19:51:19  ENTRY   #13     2m15s  edges=14  images=18  clips/13.dir
+2026-11-13 19:54:07  GRACE
+2026-11-13 19:54:37  ARMED   #14   entry reported
+2026-11-13 19:54:07  ENTRY   #14         ?  edges=0   images=19  clips/14.dir  [interrupted (power lost)]
+2026-11-18 16:33:14  BOOT    #20
+2026-11-18 16:34:23  GRACE
+2026-11-18 16:34:54  ARMED   #15   entry reported
+2026-11-18 16:33:53  ENTRY   #15    16m55s  edges=199 images=18  clips/15.dir  [closed-at-shutdown]
+2026-11-18 16:50:48  BOOT    #21
+2026-11-18 16:51:50  GRACE
+2026-11-18 16:52:21  ARMED   #16   entry reported
+2026-11-18 16:54:09  DISARMED
+2026-11-18 16:56:47  EXIT_DELAY
+2026-11-18 16:57:36  DISARMED
+2026-11-18 16:51:06  ENTRY   #16     6m38s  edges=9   images=54  clips/16.dir
+2026-11-18 16:59:22  EXIT_DELAY
+2026-11-18 17:00:23  ARMED
+2026-11-18 17:00:30  GRACE
+2026-11-18 17:01:01  ARMED   #17   entry reported
+2026-11-18 17:05:26  DISARMED
+2026-11-18 17:00:30  ENTRY   #17    19m50s  edges=252 images=91  clips/17.dir
+2026-12-01 16:52:03  BOOT    #22
+2026-12-01 16:52:48  EXIT_DELAY
+2026-12-01 16:53:49  ARMED
+2026-12-01 16:54:22  GRACE
+2026-12-01 16:54:53  ARMED   #18   entry reported
+2026-12-01 16:55:53  DISARMED
+2026-12-01 16:54:20  ENTRY   #18         ?  edges=0   images=37  clips/18.dir  [interrupted (power lost)]
+2026-12-01 16:58:28  BOOT    #23
+2026-12-01 17:33:25  BOOT    #24
+2026-12-01 18:15:39  BOOT    #25
+2026-12-01 18:26:29  BOOT    #26
+2026-12-01 19:15:33  EXIT_DELAY
+2026-12-01 19:16:34  ARMED
+2026-12-01 19:17:14  MOTION  #19       49s  edges=9   images=0   -
+2026-12-01 19:19:15  MOTION  #20        0s  edges=1   images=0   -
+2026-12-01 19:20:32  GRACE
+2026-12-01 19:20:37  DISARMED #21   entry owner
+2026-12-01 19:20:30  ENTRY   #21     2m13s  edges=8   images=18  clips/21.dir
+2026-12-01 19:35:50  BOOT    #27
+2026-12-01 19:40:46  BOOT    #28
+2026-12-01 19:42:41  EXIT_DELAY
+2026-12-01 19:43:42  ARMED
+2026-12-01 19:44:06  GRACE
+2026-12-01 19:44:37  ARMED   #22   entry reported
+2026-12-01 19:44:03  ENTRY   #22       12s  edges=4   images=19  clips/22.dir
+2026-12-01 19:45:16  GRACE
+2026-12-01 19:45:22  DISARMED #23   entry owner
+2026-12-01 19:45:16  ENTRY   #23     4m14s  edges=11  images=18  clips/23.dir
+2026-12-01 19:58:35  EXIT_DELAY
+2026-12-01 19:59:35  ARMED
+2026-12-01 20:00:05  GRACE
+2026-12-01 20:00:35  ARMED   #24   entry reported
+2026-12-01 20:00:05  ENTRY   #24       20s  edges=4   images=18  clips/24.dir
+2026-12-01 20:01:25  GRACE
+2026-12-01 20:01:55  ARMED   #25   entry reported
+2026-12-01 20:01:12  ENTRY   #25       24s  edges=4   images=18  clips/25.dir
+2026-12-01 20:02:32  MOTION  #26       23s  edges=3   images=0   -
+2026-12-01 20:04:11  GRACE
+2026-12-01 20:04:41  ARMED   #27   entry reported
+2026-12-01 20:03:36  ENTRY   #27       40s  edges=5   images=18  clips/27.dir
+2026-12-01 20:05:15  GRACE
+2026-12-01 20:05:45  ARMED   #28   entry reported
+2026-12-01 20:05:08  ENTRY   #28       30s  edges=5   images=18  clips/28.dir
+2026-12-01 20:06:24  GRACE
+2026-12-01 20:06:55  ARMED   #29   entry reported
+2026-12-01 20:06:15  ENTRY   #29       25s  edges=3   images=19  clips/29.dir
+2026-12-01 20:07:38  GRACE
+2026-12-01 20:08:09  ARMED   #30   entry reported
+2026-12-01 20:07:38  ENTRY   #30       19s  edges=5   images=18  clips/30.dir
+2026-12-01 20:09:04  GRACE
+2026-12-01 20:09:34  ARMED   #31   entry reported
+2026-12-01 20:08:59  ENTRY   #31     1m24s  edges=9   images=38  clips/31.dir
+2026-12-01 20:11:57  GRACE
+2026-12-01 20:12:27  ARMED   #32   entry reported
+2026-12-01 20:11:40  ENTRY   #32     2m18s  edges=25  images=54  clips/32.dir
+2026-12-01 20:15:01  GRACE
+2026-12-01 20:15:31  ARMED   #33   entry reported
+2026-12-01 20:14:51  ENTRY   #33     2m03s  edges=28  images=55  clips/33.dir
+2026-12-01 20:17:55  GRACE
+2026-12-01 20:18:25  ARMED   #34   entry reported
+2026-12-01 20:17:43  ENTRY   #34     2m20s  edges=30  images=55  clips/34.dir
+2026-12-01 20:20:55  GRACE
+2026-12-01 20:21:26  ARMED   #35   entry reported
+2026-12-01 20:20:50  ENTRY   #35     2m12s  edges=30  images=55  clips/35.dir
+2026-12-01 20:24:00  GRACE
+2026-12-01 20:24:30  ARMED   #36   entry reported
+2026-12-01 20:23:46  ENTRY   #36     2m17s  edges=38  images=57  clips/36.dir
+2026-12-01 20:26:58  GRACE
+2026-12-01 20:27:28  ARMED   #37   entry reported
+2026-12-01 20:26:55  ENTRY   #37     2m08s  edges=33  images=54  clips/37.dir
+2026-12-01 20:30:08  GRACE
+2026-12-01 20:30:38  ARMED   #38   entry reported
+2026-12-01 20:29:49  ENTRY   #38     2m23s  edges=29  images=57  clips/38.dir
+2026-12-01 20:33:12  GRACE
+2026-12-01 20:33:43  ARMED   #39   entry reported
+2026-12-01 20:33:00  ENTRY   #39     2m19s  edges=32  images=57  clips/39.dir
+2026-12-01 20:35:52  MOTION  #40        0s  edges=1   images=0   -
+2026-12-01 20:37:01  GRACE
+2026-12-01 20:37:32  ARMED   #41   entry reported
+2026-12-01 20:36:39  ENTRY   #41     1m49s  edges=30  images=36  clips/41.dir
+2026-12-01 20:39:43  GRACE
+2026-12-01 20:40:14  ARMED   #42   entry reported
+2026-12-01 20:39:43  ENTRY   #42     2m13s  edges=37  images=56  clips/42.dir
+2026-12-01 20:43:27  MOTION  #43       30s  edges=1   images=0   -
+2026-12-01 20:44:31  SOUND   #44        9s  edges=0   images=0   -
+2026-12-01 20:45:40  MOTION  #45       18s  edges=1   images=0   -
+2026-12-01 20:46:40  SOUND   #46        9s  edges=0   images=0   -
+2026-12-01 20:47:58  GRACE
+2026-12-01 20:48:29  ARMED   #47   entry reported
+2026-12-01 20:47:48  ENTRY   #47       10s  edges=1   images=18  clips/47.dir
+2026-12-01 20:49:03  SOUND   #48       11s  edges=0   images=0   -
+2026-12-01 20:49:59  MOTION  #49       21s  edges=1   images=0   -
+2026-12-01 20:51:21  MOTION  #50       39s  edges=1   images=0   -
+2026-12-01 20:52:35  SOUND   #51       12s  edges=0   images=0   -
+2026-12-01 20:54:01  GRACE
+2026-12-01 20:54:32  ARMED   #52   entry reported
+2026-12-01 20:53:48  ENTRY   #52       14s  edges=1   images=19  clips/52.dir
+2026-12-01 20:56:02  MOTION  #53        0s  edges=1   images=0   -
+2026-12-01 20:58:03  MOTION  #54        0s  edges=1   images=0   -
+2026-12-01 21:00:04  MOTION  #55        0s  edges=1   images=0   -
+2026-12-01 21:02:05  MOTION  #56        0s  edges=1   images=0   -
+2026-12-01 21:04:06  MOTION  #57        0s  edges=1   images=0   -
+2026-12-01 21:06:07  MOTION  #58        0s  edges=1   images=0   -
+2026-12-01 21:08:08  MOTION  #59        0s  edges=1   images=0   -
+2026-12-01 21:10:09  MOTION  #60        0s  edges=1   images=0   -
+2026-12-01 21:12:10  MOTION  #61        0s  edges=1   images=0   -
+2026-12-01 21:14:11  MOTION  #62        0s  edges=1   images=0   -
+2026-12-01 21:15:52  GRACE
+2026-12-01 21:15:57  DISARMED #63   entry owner
+2026-12-01 21:15:47  ENTRY   #63     2m13s  edges=18  images=18  clips/63.dir  [closed-at-shutdown]
+2026-12-01 21:18:01  BOOT    #29
+-- 63 events, 29 boots, 0 stats records
