@@ -1,0 +1,24 @@
+System:        running (up 12m30s)
+Arm state:     DISARMED
+Motion (PIR):  ok (last motion 4 s ago)
+Camera:        ok
+Microphone:    ok
+Event:         none open
+System:        running (up 12m59s)
+Arm state:     DISARMED
+Motion (PIR):  ok (last motion 1 s ago)
+Camera:        ok
+Microphone:    NOT CONNECTED (last heard 25 s ago)
+Event:         none open
+System:        running (up 13m31s)
+Arm state:     DISARMED
+Motion (PIR):  ok (last motion 2 s ago)
+Camera:        ok
+Microphone:    NOT CONNECTED (last heard 57 s ago)
+Event:         none open
+System:        running (up 14m00s)
+Arm state:     DISARMED
+Motion (PIR):  ok (last motion 17 s ago)
+Camera:        ok
+Microphone:    ok
+Event:         none open

@@ -1,0 +1,96 @@
+lDec 01 18:29:51 raspberrypi supervisor[808]: 2026-12-01 18:29:51.760 pird: edge fall lat=29us
+Dec 01 18:30:05 raspberrypi supervisor[808]: 2026-12-01 18:30:05.113 pird: edge rise lat=40us
+Dec 01 18:30:05 raspberrypi supervisor[808]: 2026-12-01 18:30:05.568 pird: edge fall lat=29us
+Dec 01 18:30:08 raspberrypi supervisor[808]: 2026-12-01 18:30:08.021 pird: edge rise lat=31us
+Dec 01 18:30:08 raspberrypi supervisor[808]: 2026-12-01 18:30:08.477 pird: edge fall lat=32us
+Dec 01 18:30:11 raspberrypi supervisor[808]: 2026-12-01 18:30:11.307 pird: edge rise lat=26us
+Dec 01 18:30:11 raspberrypi supervisor[808]: 2026-12-01 18:30:11.763 pird: edge fall lat=26us
+Dec 01 18:30:14 raspberrypi supervisor[808]: 2026-12-01 18:30:14.954 pird: edge rise lat=30us
+Dec 01 18:30:15 raspberrypi supervisor[808]: 2026-12-01 18:30:15.409 pird: edge fall lat=31us
+Dec 01 18:30:36 raspberrypi supervisor[808]: 2026-12-01 18:30:36.265 pird: edge rise lat=30us
+Dec 01 18:30:36 raspberrypi supervisor[806]: 2026-12-01 18:30:36.536 hub: hb: up=246s pird=ok camd=ok micd=ok edges=59 events=0 bursts=0 cam_fail=0 mic_frames=12348 impulses=0 voices=0 imp_zmax=13.2 voice_zmax=2.0
+Dec 01 18:30:36 raspberrypi supervisor[808]: 2026-12-01 18:30:36.721 pird: edge fall lat=29us
+Dec 01 18:30:43 raspberrypi supervisor[808]: 2026-12-01 18:30:43.497 pird: edge rise lat=26us
+Dec 01 18:30:43 raspberrypi supervisor[808]: 2026-12-01 18:30:43.952 pird: edge fall lat=27us
+Dec 01 18:30:57 raspberrypi supervisor[808]: 2026-12-01 18:30:57.046 pird: edge rise lat=26us
+Dec 01 18:30:57 raspberrypi supervisor[808]: 2026-12-01 18:30:57.502 pird: edge fall lat=30us
+Dec 01 18:31:00 raspberrypi supervisor[808]: 2026-12-01 18:31:00.463 pird: edge rise lat=29us
+Dec 01 18:31:00 raspberrypi supervisor[808]: 2026-12-01 18:31:00.918 pird: edge fall lat=24us
+Dec 01 18:31:07 raspberrypi supervisor[808]: 2026-12-01 18:31:07.782 pird: edge rise lat=27us
+Dec 01 18:31:08 raspberrypi supervisor[808]: 2026-12-01 18:31:08.238 pird: edge fall lat=32us
+Dec 01 18:31:10 raspberrypi supervisor[808]: 2026-12-01 18:31:10.991 pird: edge rise lat=28us
+Dec 01 18:31:11 raspberrypi supervisor[808]: 2026-12-01 18:31:11.447 pird: edge fall lat=32us
+Dec 01 18:31:14 raspberrypi supervisor[808]: 2026-12-01 18:31:14.202 pird: edge rise lat=28us
+Dec 01 18:31:14 raspberrypi supervisor[808]: 2026-12-01 18:31:14.657 pird: edge fall lat=23us
+Dec 01 18:31:16 raspberrypi supervisor[808]: 2026-12-01 18:31:16.960 pird: edge rise lat=25us
+Dec 01 18:31:17 raspberrypi supervisor[808]: 2026-12-01 18:31:17.415 pird: edge fall lat=24us
+Dec 01 18:31:21 raspberrypi supervisor[808]: 2026-12-01 18:31:21.541 pird: edge rise lat=26us
+Dec 01 18:31:21 raspberrypi supervisor[808]: 2026-12-01 18:31:21.997 pird: edge fall lat=29us
+Dec 01 18:31:24 raspberrypi supervisor[808]: 2026-12-01 18:31:24.797 pird: edge rise lat=29us
+Dec 01 18:31:25 raspberrypi supervisor[808]: 2026-12-01 18:31:25.252 pird: edge fall lat=28us
+Dec 01 18:31:30 raspberrypi supervisor[808]: 2026-12-01 18:31:30.300 pird: edge rise lat=28us
+Dec 01 18:31:30 raspberrypi supervisor[808]: 2026-12-01 18:31:30.756 pird: edge fall lat=30us
+Dec 01 18:31:33 raspberrypi supervisor[808]: 2026-12-01 18:31:33.389 pird: edge rise lat=29us
+Dec 01 18:31:33 raspberrypi supervisor[808]: 2026-12-01 18:31:33.844 pird: edge fall lat=30us
+Dec 01 18:31:37 raspberrypi supervisor[808]: 2026-12-01 18:31:37.185 pird: edge rise lat=30us
+Dec 01 18:31:37 raspberrypi supervisor[806]: 2026-12-01 18:31:37.536 hub: hb: up=307s pird=ok camd=ok micd=ok edges=83 events=0 bursts=0 cam_fail=0 mic_frames=15395 impulses=0 voices=0 imp_zmax=9.0 voice_zmax=3.1
+Dec 01 18:31:37 raspberrypi supervisor[808]: 2026-12-01 18:31:37.640 pird: edge fall lat=28us
+Dec 01 18:31:38 raspberrypi supervisor[809]: 2026-12-01 18:31:38.196 micd: snd_pcm_readi: No such device; exit 3
+Dec 01 18:31:38 raspberrypi supervisor[809]: 2026-12-01 18:31:38.203 micd: snd_pcm_close: No such device
+Dec 01 18:31:38 raspberrypi supervisor[806]: 2026-12-01 18:31:38.204 hub: micd disconnected (EOF)
+Dec 01 18:31:38 raspberrypi supervisor[765]: 2026-12-01 18:31:38.204 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 01 18:31:43 raspberrypi supervisor[808]: 2026-12-01 18:31:43.572 pird: edge rise lat=31us
+Dec 01 18:31:44 raspberrypi supervisor[808]: 2026-12-01 18:31:44.027 pird: edge fall lat=27us
+Dec 01 18:31:55 raspberrypi supervisor[808]: 2026-12-01 18:31:55.337 pird: edge rise lat=59us
+Dec 01 18:31:55 raspberrypi supervisor[808]: 2026-12-01 18:31:55.792 pird: edge fall lat=32us
+Dec 01 18:31:58 raspberrypi supervisor[808]: 2026-12-01 18:31:58.038 pird: edge rise lat=29us
+Dec 01 18:31:58 raspberrypi supervisor[808]: 2026-12-01 18:31:58.493 pird: edge fall lat=35us
+Dec 01 18:32:01 raspberrypi supervisor[808]: 2026-12-01 18:32:01.566 pird: edge rise lat=30us
+Dec 01 18:32:02 raspberrypi supervisor[808]: 2026-12-01 18:32:02.021 pird: edge fall lat=34us
+Dec 01 18:32:04 raspberrypi supervisor[808]: 2026-12-01 18:32:04.492 pird: edge rise lat=19us
+Dec 01 18:32:04 raspberrypi supervisor[808]: 2026-12-01 18:32:04.948 pird: edge fall lat=31us
+Dec 01 18:32:08 raspberrypi supervisor[765]: 2026-12-01 18:32:08.355 sup: started micd pid 1762
+Dec 01 18:32:08 raspberrypi supervisor[1762]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 01 18:32:08 raspberrypi supervisor[1762]: 2026-12-01 18:32:08.357 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 01 18:32:08 raspberrypi supervisor[765]: 2026-12-01 18:32:08.358 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 01 18:32:08 raspberrypi supervisor[808]: 2026-12-01 18:32:08.746 pird: edge rise lat=33us
+Dec 01 18:32:09 raspberrypi supervisor[808]: 2026-12-01 18:32:09.202 pird: edge fall lat=34us
+Dec 01 18:32:11 raspberrypi supervisor[808]: 2026-12-01 18:32:11.411 pird: edge rise lat=33us
+Dec 01 18:32:11 raspberrypi supervisor[808]: 2026-12-01 18:32:11.867 pird: edge fall lat=31us
+Dec 01 18:32:15 raspberrypi supervisor[808]: 2026-12-01 18:32:15.659 pird: edge rise lat=31us
+Dec 01 18:32:16 raspberrypi supervisor[808]: 2026-12-01 18:32:16.115 pird: edge fall lat=29us
+Dec 01 18:32:20 raspberrypi supervisor[808]: 2026-12-01 18:32:20.155 pird: edge rise lat=31us
+Dec 01 18:32:20 raspberrypi supervisor[808]: 2026-12-01 18:32:20.610 pird: edge fall lat=33us
+Dec 01 18:32:28 raspberrypi supervisor[808]: 2026-12-01 18:32:28.804 pird: edge rise lat=29us
+Dec 01 18:32:29 raspberrypi supervisor[808]: 2026-12-01 18:32:29.259 pird: edge fall lat=32us
+Dec 01 18:32:32 raspberrypi supervisor[808]: 2026-12-01 18:32:32.584 pird: edge rise lat=30us
+Dec 01 18:32:33 raspberrypi supervisor[808]: 2026-12-01 18:32:33.039 pird: edge fall lat=29us
+Dec 01 18:32:37 raspberrypi supervisor[806]: 2026-12-01 18:32:37.535 hub: hb: up=367s pird=ok camd=ok micd=absent edges=106 events=0 bursts=0 cam_fail=0 mic_frames=15430 impulses=0 voices=0 imp_zmax=0.0 voice_zmax=0.0
+Dec 01 18:32:38 raspberrypi supervisor[765]: 2026-12-01 18:32:38.605 sup: started micd pid 1763
+Dec 01 18:32:38 raspberrypi supervisor[1763]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 01 18:32:38 raspberrypi supervisor[1763]: 2026-12-01 18:32:38.607 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 01 18:32:38 raspberrypi supervisor[765]: 2026-12-01 18:32:38.607 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 01 18:32:41 raspberrypi supervisor[808]: 2026-12-01 18:32:41.642 pird: edge rise lat=30us
+Dec 01 18:32:42 raspberrypi supervisor[808]: 2026-12-01 18:32:42.097 pird: edge fall lat=26us
+Dec 01 18:32:45 raspberrypi supervisor[808]: 2026-12-01 18:32:45.668 pird: edge rise lat=37us
+Dec 01 18:32:46 raspberrypi supervisor[808]: 2026-12-01 18:32:46.124 pird: edge fall lat=33us
+Dec 01 18:32:46 raspberrypi supervisor[808]: 2026-12-01 18:32:46.155 pird: edge fall lat=19us (duplicate, ignored)
+Dec 01 18:32:48 raspberrypi supervisor[808]: 2026-12-01 18:32:48.639 pird: edge rise lat=36us
+Dec 01 18:32:49 raspberrypi supervisor[808]: 2026-12-01 18:32:49.095 pird: edge fall lat=25us
+Dec 01 18:32:52 raspberrypi supervisor[808]: 2026-12-01 18:32:52.107 pird: edge rise lat=33us
+Dec 01 18:32:52 raspberrypi supervisor[808]: 2026-12-01 18:32:52.562 pird: edge fall lat=37us
+Dec 01 18:33:08 raspberrypi supervisor[765]: 2026-12-01 18:33:08.855 sup: started micd pid 1776
+Dec 01 18:33:08 raspberrypi supervisor[1776]: 2026-12-01 18:33:08.872 micd: start pid=1776 device=plughw:CARD=Snowball 44100 Hz mono, hop 882 / window 1024
+Dec 01 18:33:08 raspberrypi supervisor[1776]: 2026-12-01 18:33:08.872 micd: connected to hub
+Dec 01 18:33:08 raspberrypi supervisor[806]: 2026-12-01 18:33:08.872 hub: micd connected (pid 1776)
+Dec 01 18:33:15 raspberrypi supervisor[808]: 2026-12-01 18:33:15.850 pird: edge rise lat=26us
+Dec 01 18:33:16 raspberrypi supervisor[808]: 2026-12-01 18:33:16.305 pird: edge fall lat=30us
+Dec 01 18:33:19 raspberrypi supervisor[808]: 2026-12-01 18:33:19.690 pird: edge rise lat=27us
+Dec 01 18:33:20 raspberrypi supervisor[808]: 2026-12-01 18:33:20.146 pird: edge fall lat=26us
+Dec 01 18:33:22 raspberrypi supervisor[808]: 2026-12-01 18:33:22.413 pird: edge rise lat=30us
+Dec 01 18:33:22 raspberrypi supervisor[808]: 2026-12-01 18:33:22.868 pird: edge fall lat=29us
+Dec 01 18:33:25 raspberrypi supervisor[808]: 2026-12-01 18:33:25.792 pird: edge rise lat=29us
+Dec 01 18:33:26 raspberrypi supervisor[808]: 2026-12-01 18:33:26.247 pird: edge fall lat=29us
+Dec 01 18:33:38 raspberrypi supervisor[806]: 2026-12-01 18:33:38.535 hub: hb: up=428s pird=ok camd=ok micd=ok edges=122 events=0 bursts=0 cam_fail=0 mic_frames=16912 impulses=0 voices=0 imp_zmax=6.3 voice_zmax=2.8
+Dec 01 18:33:42 raspberrypi supervisor[808]: 2026-12-01 18:33:42.109 pird: edge rise lat=28us
+Dec 01 18:33:42 raspberrypi supervisor[808]: 2026-12-01 18:33:42.564 pird: edge fall lat=29us
