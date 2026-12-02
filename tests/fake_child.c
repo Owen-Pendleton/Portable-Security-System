@@ -7,6 +7,7 @@
  *   fake_child hang MS       beat for MS ms, then stop beating (still alive)
  *   fake_child silent        never beat
  *   fake_child stubborn      like ok, but ignore SIGTERM
+ *   fake_child spin          like ok, but busy-wait instead of sleeping
  */
 #include "common/log.h"
 #include "common/suphb.h"
@@ -62,7 +63,14 @@ int main(int argc, char **argv)
 			beat = 0;
 		if (beat)
 			suphb_beat(0, 0);
-		nanosleep(&ts, NULL);
+		if (strcmp(mode, "spin") == 0) {	/* busy for 100 ms instead of sleeping */
+			int64_t t0 = pss_mono_ns();
+
+			while (!term && pss_mono_ns() - t0 < 100 * PSS_NS_PER_MS)
+				;
+		} else {
+			nanosleep(&ts, NULL);
+		}
 	}
 	return 0;
 }

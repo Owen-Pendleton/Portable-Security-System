@@ -261,8 +261,9 @@ static void test_restart_rules(void)
 		 "crasher %s crash 50\n"
 		 "gone    %s gone\n"
 		 "hanger  %s hang 300   # beats, then stops\n"
-		 "silent  %s silent\n",
-		 e.fake, e.fake, e.fake, e.fake, e.fake);
+		 "silent  %s silent\n"
+		 "spinner %s spin\n",
+		 e.fake, e.fake, e.fake, e.fake, e.fake, e.fake);
 	write_conf(&e, conf);
 	sp = start_sup(&e, (char *[]){ "--hb-timeout-ms=600", "--first-hb-ms=1000", "--backoff-min-ms=100",
 				       "--backoff-max-ms=400", "--gone-retry-ms=700", "--soak-every-s=1",
@@ -290,6 +291,12 @@ static void test_restart_rules(void)
 	CHECK(pid_of(&e, "steady") == steady);
 	CHECK(soak_value(&e, "steady", ",hb:") > 10);
 	CHECK(soak_value(&e, "steady", ",fds:") == nfds(steady));
+	/* CPU time: a busy child shows seconds of it (but no more than the
+	 * ~3 s it has run); an idle one shows little. */
+	CHECK(soak_value(&e, "spinner", ",cpu:") > 1000);
+	CHECK(soak_value(&e, "spinner", ",cpu:") <= 4000);
+	CHECK(soak_value(&e, "steady", ",cpu:") >= 0);
+	CHECK(soak_value(&e, "steady", ",cpu:") < 300);
 
 	/* kill -9: restarted, with no fd leaked into the new process. */
 	fds1 = nfds(steady);

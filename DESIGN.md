@@ -57,7 +57,7 @@ Pi 5 22-pin cable) · arm button + LED (GPIO). PIR and microphone are the two
  SD card: /var/lib/pss/{events/, stats/, clips/}
 
  supervisor (E): fork/execs pird, micd, camd, hub, ui; 5 s heartbeats from
- each over AF_UNIX; hourly soak heartbeat (liveness, RSS, fds, counts).
+ each over AF_UNIX; hourly soak heartbeat (liveness, RSS, CPU, fds, counts).
 
  Macy's phone --Wi-Fi (hotspot, no uplink)--> ui (read-only page) --AF_UNIX--> hub
  pss (CLI, over SSH on the hotspot) --AF_UNIX query socket (~1/min)--> hub

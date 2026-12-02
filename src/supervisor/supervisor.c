@@ -441,6 +441,32 @@ static long rss_kb(pid_t pid)
 	return kb;
 }
 
+/* Total CPU time (user + system) the process has used so far, in ms, or -1.
+ * The soak line logs this running total; CPU % over an hour is the
+ * difference between two lines divided by the hour. */
+static long cpu_ms(pid_t pid)
+{
+	char path[64], line[1024], *p;
+	FILE *f;
+	unsigned long long ut, st;
+	long hz = sysconf(_SC_CLK_TCK);
+
+	if (hz <= 0)
+		return -1;
+	snprintf(path, sizeof path, "/proc/%d/stat", (int)pid);
+	f = fopen(path, "re");
+	if (f == NULL)
+		return -1;
+	p = fgets(line, sizeof line, f);
+	fclose(f);
+	/* The name (field 2) may hold spaces or ')', so parse after the last ')'.
+	 * Then: state, 10 fields we skip, utime (14), stime (15). */
+	if (p == NULL || (p = strrchr(line, ')')) == NULL ||
+	    sscanf(p + 1, " %*c %*d %*d %*d %*d %*d %*u %*u %*u %*u %*u %llu %llu", &ut, &st) != 2)
+		return -1;
+	return (long)((ut + st) * 1000ULL / (unsigned long long)hz);
+}
+
 static int count_fds(pid_t pid)
 {
 	char path[64];
@@ -464,16 +490,17 @@ static void soak_line(struct sup *s, int64_t now)
 	char buf[1024];
 	size_t off = 0;
 
-	off += (size_t)snprintf(buf, sizeof buf, "soak: up=%" PRId64 "s self_rss=%ldkB self_fds=%d",
-				(now - s->start_ns) / PSS_NS_PER_S, rss_kb(getpid()), count_fds(getpid()));
+	off += (size_t)snprintf(buf, sizeof buf, "soak: up=%" PRId64 "s self_rss=%ldkB self_cpu=%ldms self_fds=%d",
+				(now - s->start_ns) / PSS_NS_PER_S, rss_kb(getpid()), cpu_ms(getpid()),
+				count_fds(getpid()));
 	for (int i = 0; i < s->n && off < sizeof buf; i++) {
 		struct child *c = &s->kids[i];
 
 		if (c->pid > 0)
 			off += (size_t)snprintf(buf + off, sizeof buf - off,
-						" %s=pid:%d,rss:%ldkB,fds:%d,restarts:%" PRIu32 ",hb:%" PRIu64,
-						c->name, (int)c->pid, rss_kb(c->pid), count_fds(c->pid), c->restarts,
-						c->beats);
+						" %s=pid:%d,rss:%ldkB,cpu:%ldms,fds:%d,restarts:%" PRIu32 ",hb:%" PRIu64,
+						c->name, (int)c->pid, rss_kb(c->pid), cpu_ms(c->pid), count_fds(c->pid),
+						c->restarts, c->beats);
 		else
 			off += (size_t)snprintf(buf + off, sizeof buf - off, " %s=DOWN,restarts:%" PRIu32,
 						c->name, c->restarts);
