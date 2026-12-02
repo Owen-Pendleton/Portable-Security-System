@@ -4,6 +4,50 @@ Read CLAUDE.md, M4-Status.md and this file before starting. `git pull` first.
 M5 is due **Wed Dec 9**; demos Dec 9-16 in CSB120. **Demo signup closes
 Sun Dec 6** (link in the TPD3 announcement).
 
+## FOR OWEN (Dec 2): fill in the README blanks (about 5 min, at the Pi)
+Bryan's session wrote README.md (setup from a blank Pi, wiring, build,
+use). It has 3 spots marked **[CONFIRM: ...]** plus a package list that
+nobody has checked against our Pi. You don't need to remember anything:
+the Pi has the answers. Owen, paste this section to your Claude.
+
+**1. On the Pi, run these and save the output:**
+```sh
+zgrep -h "Commandline: apt" /var/log/apt/history.log*   # every apt install ever run
+cat /etc/os-release | head -3                          # OS release
+grep -i -E "ov5647|camera" /boot/firmware/config.txt   # camera config lines
+pkg-config --modversion libgpiod                       # must be 2.0 or higher
+```
+If the first command prints little or nothing (old logs get deleted), run
+this instead:
+```sh
+apt-mark showmanual | grep -E "gpiod|asound|alsa|rpicam|libcamera|build-essential|pkg-config|git"
+```
+
+**2. Look at the Pi board:** which connector is the camera ribbon in? The
+two connectors are printed **CAM/DISP 0** and **CAM/DISP 1** on the
+board. Look only; **do not unplug the ribbon** (never with power on).
+
+**3. Fix README.md with the answers** (Claude: edit only README.md):
+- Section 2, camera: replace `[CONFIRM: which connector, CAM0 or CAM1?]`
+  with the connector from step 2, e.g. "Use the CAM/DISP 0 connector."
+- Section 3, step 1: replace the `[CONFIRM: release ...]` text with the
+  `PRETTY_NAME` from `/etc/os-release` (keep "64-bit" if it says aarch64
+  / arm64).
+- Section 3, step 3: make the `apt install` line match what the apt
+  history shows was really installed for this project (gpiod, ALSA,
+  camera, build tools). Don't add tools that were only for debugging
+  unless the README uses them (it uses `gpiomon`, `arecord`,
+  `rpicam-still`).
+- Section 3, step 4: replace the `[CONFIRM: does the OV5647 need
+  dtoverlay=ov5647 ...]` text. If the grep found a `dtoverlay=ov5647`
+  line, tell the reader to add that line to `/boot/firmware/config.txt`
+  and reboot; if it found nothing (only `camera_auto_detect=1`), say the
+  camera is detected automatically and delete the note.
+- If `pkg-config --modversion libgpiod` printed below 2.0, stop and tell
+  Bryan: then our README's install steps are wrong.
+
+**4. Commit and push:** `M5: README blanks filled from the Pi`.
+
 ## TOMORROW (Wed Dec 2): the crunch day, in this order
 1. **Accuracy trials: confusion matrix.** Owen types the paper log into
    `eval/trials-paper.txt` (trial number, case, start time, notes) and
