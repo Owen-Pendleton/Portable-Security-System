@@ -1,172 +1,132 @@
-# DONEXT: where we stopped (updated 2026-12-01)
+# DONEXT: where we stopped (2026-12-01, end of day)
 
-Read CLAUDE.md, M4-Status.md and this file before starting. main was at
-the commit that added this file; `git pull` first.
+Read CLAUDE.md, M4-Status.md and this file before starting. `git pull` first.
+M5 is due **Wed Dec 9**; demos Dec 9-16 in CSB120. **Demo signup closes
+Sun Dec 6** (link in the TPD3 announcement).
 
-## PLAN TO THE END (agreed 2026-11-18; M5 due Wed Dec 9, demo day after)
-We resume **Tue Dec 1** and work each day as much as we can until done.
-Work in this order; each step needs the ones above it.
+## TOMORROW (Wed Dec 2): the crunch day, in this order
+1. **Accuracy trials: confusion matrix.** Owen types the paper log into
+   `eval/trials-paper.txt` (trial number, case, start time, notes) and
+   pushes it. Bryan's session matches each trial with `eval/trials-events.txt`
+   and `eval/trials-log.txt`.
+2. **Owen: `make asan` on the Pi** (5 min). pird and micd don't build on the
+   lab machines, so no sanitizer or valgrind has ever run on them.
+3. **kill -9 test** at the Pi (Pi step 7): `kill -9` camd, expect
+   `camd killed by signal 9, restart #1 in 1000ms` in the log; save it.
+4. **IRQ vs polling timing**, idle and under load (`stress-ng --cpu 4`):
+   pird already logs `edge rise lat=..us` per edge; run it in IRQ mode and
+   with `--poll=10`, save the logs. Required by the TPD3 announcement.
+5. **README.md**: clean Pi to running system, including wiring the sensors.
+   Currently empty.
+6. **Code freeze and start the 48 h soak, Wed evening** (Thu evening at the
+   latest). If behind, start it anyway and record the rest as cut.
 
-**Before code freeze (Pi + code):**
-1. Tuning: Owen runs the tuning session below, Bryan sets `--k-imp` /
-   `--k-voice` from `tune.txt`.
-2. `pss status` (honest sensor states) + `pss timeline`. Agree the hub
-   query message in `ipc.h` first (both of us). Owen does Pi steps 1, 6,
-   7, 8 meanwhile.
-3. Accuracy trials together (~30 x 5 cases): one acts, one logs on paper.
-4. Sensor health (PIR SUSPECT, audio DEGRADED/RECOVERED) + OFFLINE spans;
-   `make memcheck`.
-5. Pi measurements: IRQ vs poll (idle + loaded), power pulls, kill -9,
-   unplugs.
-6. README.md: a clean Pi to a running system, no help needed.
-7. **Code freeze and start the 48 h soak: Wed Dec 2 preferred, Thu Dec 3
-   evening at the latest** (so a failed run can be redone).
+## PLAN TO THE END (agreed 2026-11-18, updated 2026-12-01)
+**Before code freeze:**
+1. ~~Tuning~~ **DONE** (see below): thresholds kept at `--k-imp=6`,
+   `--k-voice=3`.
+2. ~~`pss status`~~ **DONE** (6fccb10), verified on the Pi.
+   `pss timeline`: **proposed cut** (our own plan, not a course requirement).
+3. Accuracy trials: **run** (40 trials, see below); analysis tomorrow.
+4. ~~`make memcheck`~~ **clean** (Dec 1, lab machine). Sensor health (PIR
+   SUSPECT, audio DEGRADED/RECOVERED, OFFLINE spans): **proposed cut**,
+   except see "PIR unplug" below.
+5. Pi measurements: mic unplug **done**; kill -9, IRQ vs poll, idle
+   CPU/RSS **tomorrow**; power pulls if time allows.
+6. README.md: tomorrow.
+7. Code freeze + 48 h soak start.
 
 **After freeze (no code changes):**
 8. Unplug the mic for 10 min during the soak (the required injected fault).
-9. EVALUATION.md; DESIGN.md changelog (including the cuts below).
+9. EVALUATION.md (3-4 pages); revise PROBLEM.md and DESIGN.md for what was
+   built, with a changelog listing every cut and why.
 10. PROMPTLOG.md and REFLECTION.md, each of us our own.
 11. Copy the raw soak logs and transcripts into the repo.
-12. Rehearse the demo: someone unplugs a sensor, `pss status` shows it;
-    each of us practises a small live change in our own code.
+12. Rehearse the demo; one team submission (.zip/.tar with `.git`).
 
-If behind on Wed evening: start the soak anyway and record the rest as cut.
+**Cut so far** (each goes in the DESIGN.md changelog with its reason):
+phone page and hotspot, audio WAV clips, routine/UNEXPECTED (`pss expect`),
+probably the LED; accuracy trials reduced from 30 x 5 (DESIGN.md Section 9)
+to 10 x 4 (time; fan-blown-curtain case dropped, no fan available).
 
-**Cut, per the course spec** (record each in the DESIGN.md changelog):
-phone page and hotspot (spec: a CLI is a valid interface), audio WAV
-clips (not in the spec; photos cover mechanism D), routine/UNEXPECTED
-times (`pss expect`), probably the LED.
+## DONE 2026-12-01
+- **Soak line CPU** (Bryan, e2f8c9a): the hourly `soak:` line has each
+  process's total CPU time (`cpu:..ms`); CPU % per hour = difference
+  between two lines / 3600 s.
+- **`pss status`** (Bryan, 6fccb10): the hub rewrites `/run/pss/status`
+  every second (in RAM, no SD wear); `pss status` prints it and says
+  NOT RUNNING if the file is missing or over 5 s old. Exit 0 only if all ok.
+- **Tuning session** (both, 17:39-18:05, evidence in `eval/tune-*`):
+  - Door counted (scores 14-23); normal talking counted; fan, footsteps,
+    phone beeps never counted.
+  - Limitations: a cough counts as a door-like sound (scores 7-42, overlaps
+    the door); far and quiet talking not counted as voice; fan and music
+    each counted as voice once, when they started, then were learned; AC
+    not tested (no control in the room).
+  - Decision (Bryan + Owen): keep 6 and 3. Raising k_imp doesn't separate
+    coughs and could lose doors.
+- **Mic unplug on the Pi** (Owen, evidence in `eval/mic-unplug-*`; the two
+  file names are swapped: `-log` holds the `pss status` text, `-stat` the
+  journal): unplug 18:31:38.196, hub saw it 8 ms later, supervisor retried
+  every 30 s, mic back at 18:33:08. `pss status` showed `NOT CONNECTED (last
+  heard 25 s ago)`, then `ok`.
+- **Accuracy trials** (both, about 19:15-21:15, raw files `eval/trials-*`):
+  10 entry, 10 long entry (~2 min inside), 10 hallway noise (door never
+  opened), 10 empty room (2 min each). `--tune` was ON for all of them.
+  - Mic moved from ~25 ft to **~17 ft from the door** before trial 1. The
+    first attempt (19:17, old spot, tune off) was MOTION only, no photos:
+    record it as a test run. Trial 1 = ENTRY #22 at 19:44, 19 images.
+    ENTRY #23 (19:45) was our check visit, not a trial.
+- `make memcheck` clean; `make test`, `make asan`, `make netcheck` pass.
+- Repo at 42 commits (40 needed).
 
-**Owen, before the break (5 min, optional):** `git pull && make`, then
-`sudo systemctl restart pss`, and leave the Pi plugged in. It soaks the
-current code until Dec 1; check `journalctl -u pss` then for leaks or
-crashes.
+## FINDINGS to write up (not fixed; no code changes mid-trials)
+- **Doors are mostly missed by the decay rule, not the threshold.** In
+  tuning and in trial 1 most door sounds scored 8-28 (k_imp 6) but were
+  rejected with "fell only 5-9 dB in 140 ms" (the rule needs 10 dB). This
+  is the main reason an entry can be logged as MOTION only. A possible fix
+  later is a smaller `AUDIO_DECAY_DB`; it is an algorithm change (plan +
+  approval first, and after the soak it can't go in).
+- **The heartbeat's `imp_zmax` / `voice_zmax` only cover time with no
+  motion event open** (`audio.c:173-177`, they update only while learning),
+  so they can't tell how loud a missed door was. Use `--tune` for that.
+- **Empty-room block: one MOTION event every ~2 min 1 s** (#56-#62 at
+  21:02:05, 21:04:06, 21:06:07, ...; 1 PIR edge each, no photos). Too
+  regular to be people. Check the paper log first (did anyone go near the
+  door every 2 min?), then look at the PIR edges in `trials-log.txt`. No
+  false ENTRY came from it.
+- **PIR unplug (from reading code, NOT confirmed on the Pi):** pird sets
+  pull-up on the PIR line, so an unplugged PIR should read as motion that
+  never ends: `pss status` would say `ok (motion now)` and an event would
+  never close. Owen to unplug it at its connector and send pird's log
+  before anyone proposes a fix.
 
-## Done today
-- **Arm button in pird** (Owen): GPIO27 debounced at 20 ms (kernel +
-  software), one `PSS_MSG_BUTTON` per press. Verified on the Pi: 20/20
-  presses in IRQ and `--poll=10` modes. Details in M4-Status.md.
-- **Arm state machine** (Bryan, `src/analysis/arm.c`) and **supervisor +
-  systemd service** (Bryan, `src/supervisor`, `deploy/`).
-- **camd quiet output** (Owen): `--verbose=0` and
-  `LIBCAMERA_LOG_LEVELS=*:WARN`. Verified on the Pi: an armed ENTRY gave
-  no INFO text, and its images were saved.
-- **Service installed on the Pi** with `deploy/install-service.sh`. It
-  starts at boot. Logs: `journalctl -u pss -f`. Stop it with
-  `sudo systemctl stop pss` before using `deploy/run-m3.sh`.
+## Pi test (Bryan's 10 steps)
+Confirmed Nov 13: steps 2, 3, 4, 5, 9, 10 (see M4-Status.md).
+Dec 1: step 6 (mic unplug and replug) **confirmed**, evidence in `eval/`.
+Still to do: step 1 (boot start) and step 7/8 (`kill -9 camd`).
 
-## Pi test (Bryan's 10 steps): what's confirmed, what's left
-Confirmed from the `build/pss events` output on the Pi:
+## Things to remember on the Pi
+- After every boot the PIR ignores motion for 60 s.
+- An event stays open until the room has been quiet for 30 s.
+- An ENTRY needs motion **and** a counted sound within 5 s.
+- After an ENTRY the system re-arms by itself after 30 s if nobody presses
+  the button; pressing it in those 30 s marks the entry `owner` and disarms.
+- The Pi can push to GitHub now (Owen's token, 30 days).
+- To turn tuning mode on: `hub    hub --tune` in `deploy/pss.conf`, then
+  `sudo systemctl restart pss`; off: `git checkout deploy/pss.conf` and
+  restart.
 
-| Step | Result |
-|---|---|
-| 2: press, 60 s exit delay | EXIT_DELAY -> ARMED after 60 s |
-| 3: ENTRY fires camera | ENTRY #8, #9, #10 got 18-19 images |
-| 4: press in GRACE | `DISARMED #9 entry owner` |
-| 5: no press | `ARMED #8 entry reported` after 30 s |
-| 9: power cut | Cut during GRACE; came back ARMED with `#10 entry reported`; #10 `interrupted (power lost)` but kept 18 images |
-| 10: `pss events` | Works (run it from `~/pss`) |
-
-**Still to do:**
-- **Steps 1, 6, 7, 8** (boot start, mic unplug and replug, `kill -9 camd`)
-  are not confirmed. These are the mechanism E evidence. Re-run them with
-  `journalctl -u pss -f 2>&1 | tee ~/pi-test.txt` and look for:
-  - supervisor starting all four daemons
-  - `micd exited 3 (device gone), retry in 30000ms`
-  - micd coming back after the replug
-  - `camd killed by signal 9, restart #1 in 1000ms`
-- **Optional:** a power cut while plainly ARMED (no entry). Expect it to
-  come back ARMED with no press.
-- **Send the log text files to Bryan, not photos.** His session records
-  the results in M4-Status.md. Copy them off the Pi with `scp`:
-  - `~/pi-test.txt`
-  - the previous boot's log: `journalctl -u pss -b -1 --no-pager > ~/pi-test-before-cut.txt`
-- **Things to remember on the Pi:**
-  - After every boot the PIR ignores motion for 60 s.
-  - Presses while the hub is down do nothing, and there is no LED yet.
-  - An event stays open (one burst) until the room has been quiet for
-    30 s.
-
-## Observation (Owen's area, no action yet)
-At 19:32:09-12 pird logged six PIR falling edges in a row with no rise
-between them. The filter dropped them as duplicates, so there was no
-false event. They are probably glitches from noise on the loose jumper
-wires. If it keeps happening, capture `gpiomon GPIO17` with the service
-stopped before proposing any fix.
-
-## DONE: repeat bursts during a long ENTRY (2026-11-18, commit c567880)
-Built from the plan that was here, with the three decisions settled:
-stop after a disarm in GRACE (first burst kept); cap at 5 bursts (0-4
-min); Bryan OK'd Owen's session doing it.
-
-- **Store** (`clip_append()`, `src/store/clip.c`): later bursts go into
-  the existing `clips/<id>.dir` as `b<n>-img*.jpg`; the first keeps its
-  plain names. A crash midway leaves a partial burst; earlier bursts are
-  untouched.
-- **Hub:** repeat burst while the ENTRY is open and the device is ARMED or
-  GRACE. Options `--reburst-ms=60000`, `--reburst-cap-ms=300000` (0 = one
-  burst). `no-images` is set at close only if the event's total is 0.
-- **Changed from the plan:** each burst is due at a fixed offset from the
-  first (first + n x 60 s), not "60 s after the last one", so the count
-  is always 5 whatever the 1 s tick phase. On the Pi a burst may be up to
-  1 s late.
-- **Changed from the plan:** the e2e test uses 1 s bursts and a 3.5 s cap
-  (4 bursts), not 200 ms / 1 s, because the hub ticks once a second.
-- **Tests:** `test_store.c` (append, interrupted append), `test_e2e.c`
-  `test_repeat_bursts` (cap, GRACE disarm, short event). make, make test,
-  make asan, make netcheck all pass.
-- **Known edge case (not handled):** if camd hangs past the burst timeout
-  and reports late while the next burst is running, that report is taken
-  as the new burst's result. Only possible if camd stalls for over ~30 s.
-
-**Verified on the Pi (Owen, 2026-11-18):** one long ENTRY gave 5 bursts
-over 4 minutes, as expected.
-
-## NEXT: tune the sound detectors on the Pi (Owen, then Bryan)
-The impulse (door) and voice detectors are in (`src/analysis/audio.c`,
-DESIGN.md Section 4). Their thresholds `--k-imp=6` and `--k-voice=3` are
-guesses. `hub --tune` logs a line for every sound that comes close, with
-its scores and why it did or didn't count, for example:
-```
-tune: impulse? flux z=9.1 (k_imp 6), 6/8 bands, fell 14 dB in 60 ms -> YES
-tune: impulse? flux z=7.4 (k_imp 6), 3/8 bands -> no (not broadband, needs 5)
-tune: voice? last 1 s: speech z max=4.2 (k_voice 3), low band z=1.0, 31 frames counted, 31/100 in 2 s (needs 20)
-```
-Steps:
-1. `git pull && make`. In `deploy/pss.conf` change the hub line to
-   `hub    hub --tune`, then `sudo systemctl restart pss`.
-2. Leave it **disarmed** (don't press the button): every sound is still
-   scored and logged, but nothing is recorded and the camera never fires.
-3. Wait 2 minutes in a quiet room so it learns the room.
-4. `journalctl -u pss -f 2>&1 | tee ~/tune.txt`
-5. Make each sound about 5 times, a few seconds apart, and write down the
-   clock time you start each kind:
-   - should count: open and close the room door; normal talking ~10 s,
-     near and across the room; quiet talking
-   - should not: heating/AC switching on (most important: it can also
-     fool the PIR); a fan; footsteps; a phone beep; music; a cough
-6. Send Bryan `~/tune.txt` and the list of times, as text files.
-7. Remove `--tune` from `pss.conf` and restart.
-
-Bryan's session then picks the thresholds from the scores, sets them in
-`pss.conf`, and asks for a short armed check (walk in through the door:
-ENTRY with photos; AC switching on: nothing).
-
-## Other open items (from M4-Status.md)
-- **LED** (GPIO22, pin 15, not bought): probably cut (see the plan
-  above). If kept: the hub sends an LED message (off / on / blink) and
-  pird does the blinking; needs a new message in `ipc.h`, agreed with
-  Bryan first.
-- **`pss arm` / `pss disarm`:** needs a new message or role in `ipc.h`;
-  agree it with Bryan first.
-- **18 of 20 frames per burst:** deferred (about 9 s of pictures per
-  burst).
-- The RTC cell type, and the full Pi log of the fusion cases (see
-  M4-Status.md). The impulse and voice detectors are in (commit 23274b5)
-  and wait on tuning.
-- **Soak CPU metric: done** (commit e2f8c9a). The hourly `soak:` line now
-  has each process's CPU time next to RSS and fds.
+## Older items (from M4-Status.md)
+- **LED** (GPIO22, not bought): probably cut.
+- **`pss arm` / `pss disarm`:** not planned (needs an `ipc.h` change).
+- **18 of 20 frames per burst:** deferred (about 9 s of pictures per burst).
+- **Repeat bursts** (c567880): verified on the Pi Nov 18 (5 bursts over
+  4 min). Known edge case: a camd stall over ~30 s could mix up two bursts'
+  results.
+- PIR falling edges in a row (Nov 13, probably loose jumper wires): the
+  filter drops them as duplicates. Capture `gpiomon GPIO17` if it recurs.
 
 ## Housekeeping
 - Copy session transcripts to `CLAUDE-TRANSCRIPTS/Owen-Pendleton/` and
-  `CLAUDE-TRANSCRIPTS/bryan-rosas/`.
+  `CLAUDE-TRANSCRIPTS/bryan-rosas/` at every milestone.
