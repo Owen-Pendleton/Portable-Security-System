@@ -1,0 +1,192 @@
+# Evaluation Report: Portable Security (Owen Pendleton, Bryan Rosas)
+
+**DRAFT (2026-12-02).** Sections marked **TODO** wait on measurements still
+to be run on the Pi (Owen, Dec 2) or on the 48 h soak. Every number below
+comes from a raw file in `eval/`; the file is named next to it.
+
+**Setup.** Raspberry Pi 5, HC-SR501 PIR on GPIO17, Blue Snowball USB mic,
+OV5647 camera, arm button on GPIO27 (wiring in README.md). Thresholds
+`K_imp` = 6, `K_voice` = 3, `T_co` = 5 s, `T_quiet` = 30 s (DESIGN.md
+Section 4). Test room: one door; mic about 17 ft from the door, PIR facing
+it.
+
+## 1. Domain metric: detection accuracy
+
+The product lives or dies by one question: did someone come in? We ran 40
+scripted trials on 2026-12-01 (19:44-21:15) with a paper log of what we did
+(`eval/trials-paper.txt`) and matched each trial to the system's own event
+log (`eval/trials-events.txt`, journal in `eval/trials-log.txt`). Matching,
+trial by trial: `eval/trials-matrix.txt`. "Alert" = an ENTRY (PIR motion
+and a counted door or voice sound within 5 s), which also takes photos.
+
+|                         | Alert | No alert |
+|---|---|---|
+| Someone entered (20)    | **19** | 1 |
+| Nobody entered (20)     | 2 | **18** |
+
+37/40 correct (92.5 %). Entry recall 19/20 = **95 %** (target ≥ 90 %, met).
+False ENTRY 2/20 = **10 %** (target ≤ 5 %, missed).
+
+| Case (10 trials each) | Result |
+|---|---|
+| Door opening, walk in | 9/10 alerted |
+| Long entry (~2 min inside, moving and talking) | 10/10 alerted |
+| Hallway noise, door never opened (5 jiggling, 5 knocking) | 2 false alerts |
+| Empty room, 2 min, nobody near | 0 false alerts |
+
+**The miss (trial 4)** was logged as MOTION with no photos: the door sound
+was not counted within 5 s of the motion. The tuning log (`eval/tune-*`)
+shows why doors get missed: most door sounds scored 8-28 (above `K_imp`),
+but failed the decay rule, which requires the sound to fall 10 dB within
+140 ms; doors fell only 5-9 dB. We did not change the rule mid-trials.
+
+**Both false alerts** (trials 25 and 30) were a hallway sound followed 1.3
+and 1.7 s later by a **phantom PIR pulse** (Section 6), not by real motion.
+Without the phantom pulses the hallway cases would have had 0 false alerts.
+
+**Trial 10** started while trial 9's event was still open (motion
+continued), so it got no separate alert; the open event's repeat burst
+photographed it. We count it as caught, but it was not independent.
+
+**Deviation from the plan:** DESIGN.md Section 9 planned ≥ 30 trials of 5
+cases. We ran 10 of 4 for time, and did not run the fan-blown-curtain case
+(no fan available), so false motion from non-human sources is untested.
+
+## 2. Latency
+
+**PIR edge to userspace (mechanism B, IRQ mode).** `pird` logs, for every
+edge, the time from the kernel's edge timestamp (`CLOCK_MONOTONIC`) to the
+moment `pird` read it. All edges in the trials and tuning logs:
+
+| n | min | p50 | p90 | p99 | max |
+|---|---|---|---|---|---|
+| 1358 | 15 µs | 31 µs | 36 µs | 83 µs | 1305 µs |
+
+These were recorded with the full system running (mic analysis, camera
+bursts), but without extra CPU load. **TODO (Owen): the same under
+`stress-ng --cpu 4`.**
+
+**Through the pipeline** (`eval/trials-log.txt`, log timestamps, 1 ms
+resolution):
+- PIR rise → hub declares ENTRY, when the rise is what confirmed it
+  (n = 14): 6-43 ms, median 14 ms.
+- ENTRY → camera burst started (n = 23): 1-11 ms, median 2 ms.
+- Each burst asks for 20 frames at 2 fps and gets 18-19.
+
+The PIR itself dominates end to end: it needs a person to move into its
+field and reacts in hundreds of milliseconds, so microseconds in our path
+do not matter to Macy. What does matter is that no edge is missed.
+
+## 3. Mechanism B: interrupt vs. polling
+
+**TODO (Owen, Dec 2).** Method, data and conclusion for: edge latency
+distribution and `pird` CPU, IRQ vs. `--poll=10` (and 1, 100 ms if time),
+idle and under `stress-ng --cpu 4`. Note for the method: in poll mode
+`pird` cannot log a latency (it only learns of an edge at the poll, so it
+has no earlier timestamp; `src/capture/pir/pird.c:191-196`). Poll latency
+needs a second observer of the edge, or the bound from the poll interval.
+
+## 4. Resource footprint
+
+One hour of the supervisor's soak line during the accuracy trials
+(19:40:46-20:40:46, `--tune` on, so the hub logged extra lines):
+
+| Process | RSS | CPU time in 1 h | CPU % of one core | fds | restarts |
+|---|---|---|---|---|---|
+| hub | 1712 kB | 1950 ms | 0.05 % | 17 | 0 |
+| micd | 3872 kB | 10390 ms | 0.29 % | 9 | 0 |
+| pird | 1632 kB | 40 ms | < 0.01 % | 9 | 0 |
+| camd | 1584 kB | 40 ms | < 0.01 % | 7 | 0 |
+| supervisor | 1600 kB | 220 ms | < 0.01 % | 11 | n/a |
+
+`micd` costs the most because it computes an FFT every 20 ms all the time.
+`camd`'s number excludes `rpicam-still`, which runs as its child only
+during bursts. **TODO: idle steady state (armed, empty room), and RSS and
+CPU per process over the full 48 h soak, plotted from the hourly lines.**
+
+## 5. Fault injection
+
+One row per failure mode in DESIGN.md Section 6.
+
+| Fault | What we did | What the system did | Evidence |
+|---|---|---|---|
+| Mic unplugged (offered demo fault) | Pulled the USB mic for 90 s, then replugged (Pi, 2026-12-01) | `micd` saw the error and exited 3 within the same read; hub saw the disconnect 8 ms later; supervisor retried every 30 s without a restart storm; `pss status` showed `NOT CONNECTED (last heard 25 s ago)`, then `ok` once the mic was back | `eval/mic-unplug-*` (note: the two file names are swapped) |
+| Mic unplugged 10 min during the soak | **TODO** (during the soak) | | |
+| `kill -9` of each child | **TODO (Owen)**: `camd` at least; expected log `sup: camd killed by signal 9, restart #1 in 1000ms` | | |
+| PIR unplugged | **TODO (Owen)**. Detection was cut (DESIGN.md Section 0); we record what happens | | |
+| Camera burst fails | Tested with a stand-in camera script that fails (`tests/test_e2e.c`); not injected on the Pi | Event kept, tagged `no-images` | `make test` |
+| Power cut mid-write | **TODO** on the Pi if time. Covered by tests: torn tail truncated, bad CRC stops recovery, open entry without close marked `interrupted`, `.tmp` clips deleted (`tests/test_store.c`) | | `make test` |
+| Supervisor killed | **TODO** if time | | |
+| Disk near full | Tests only: quota evicts the oldest clips (`tests/test_store.c`) | | `make test` |
+
+Example log excerpt (mic unplug, `eval/mic-unplug-stat-2026-12-01.txt`):
+```
+18:31:38.196 micd: snd_pcm_readi: No such device; exit 3
+18:31:38.204 hub: micd disconnected (EOF)
+18:31:38.204 sup: micd exited 3 (device gone), retry in 30000ms
+18:32:08.358 sup: micd exited 3 (device gone), retry in 30000ms
+18:33:08.872 micd: start pid=1776 device=plughw:CARD=Snowball 44100 Hz mono
+```
+
+## 6. Finding: phantom PIR pulse every 121 s
+
+During the trials, GPIO17 received a 0.46 s pulse (the same width as every
+real PIR pulse on this sensor) **every 121.000 s, to the millisecond**, with
+nobody moving (`eval/trials-log.txt`; all 10 "empty room" MOTION events,
+#53-#62, are these pulses). The rhythm did not change when the service was
+restarted at about 19:40:46, and one pulse arrived during `pird`'s 60 s
+warm-up, so it does not come from our code; nothing in our code runs on a
+121 s timer. It caused both false alerts in Section 1. **TODO (Owen, Dec 2):
+result of watching GPIO17 with our system stopped, and of removing likely
+sources one at a time** (procedure in DONEXT.md).
+
+## 7. Storage (mechanism D)
+
+Fsync discipline as built: an ENTRY's open record and every arm change are
+appended and `fdatasync`ed at once; an event's close is synced when it
+ends; stats are written and synced once a minute; clips go through tmp →
+fsync → rename → fsync dir. Recovery is tested in `tests/test_store.c`
+(list in Section 5). **TODO: power pulls on the Pi** (DESIGN.md Section 9
+planned 20; if not run, it is listed as cut with its reason), **bytes
+written per day** from the soak.
+
+## 8. The 48-hour soak
+
+**TODO:** start and end time, build commit, the hourly soak lines (raw log
+in `eval/`), the 10-minute mic unplug during it, final event counts and
+restart counts, RSS/CPU plot (Section 4).
+
+## 9. Memory safety
+
+`make asan` (AddressSanitizer + UBSan) and `make memcheck` (valgrind) are
+clean on the lab machines for every test binary (2026-12-01). `pird` and
+`micd` only build on the Pi; **TODO (Owen): `make asan` on the Pi.**
+
+## 10. Limitations
+
+Closing the loop on DESIGN.md Section 8:
+- **Doors are missed by the decay rule**, not the loudness threshold (trial
+  4; tuning). A smaller decay requirement might help; we did not change an
+  algorithm we had not re-tested.
+- **Coughs count as door sounds** (scores 7-42, overlapping doors).
+  Raising `K_imp` lost doors without separating coughs, so we kept 6.
+- **Far or quiet talking is not counted as voice.** Fan and music each
+  counted as voice once, when they started, and were then learned into the
+  background.
+- **Untested:** air conditioning (no control in the room), fan-blown
+  curtains (no fan), any room but ours; hotel acoustics will differ.
+- **Phantom PIR pulses** (Section 6) can turn a hallway sound into a false
+  ENTRY; an unplugged PIR is not detected.
+- **Images, not video:** the camera starts only once motion and sound have
+  both been seen, so the first seconds of an entry can be missed, and a
+  burst gives 18-19 of the 20 frames asked for.
+- **Cut features** (DESIGN.md Section 0): no phone page, no audio clips, no
+  `OFFLINE` spans or RTC check in the output, no LED.
+- **The button is not authentication:** anyone who finds it can disarm.
+
+## 11. Reproducing these results
+
+`make test` reproduces the storage, fusion, arm and supervisor behaviour
+above on any Linux machine. The Pi numbers come from the logs in `eval/`;
+`journalctl -u pss` on the Pi gives the same lines for a new run, and
+`hub --tune` (DONEXT.md) gives the sound scores used in tuning.

@@ -95,6 +95,59 @@ If the ticks are gone after a change that's safe to keep (e.g. a charger
 moved), keep it that way for the soak. If nothing makes them go away,
 start the soak anyway: it becomes a known limitation in EVALUATION.md.
 
+## FOR OWEN (Dec 2): IRQ vs. poll needs a method BEFORE you run it
+Owen, paste this section to your Claude. It is your subsystem
+(`src/capture/pir`), so the method is your call; this note only explains
+the problem Bryan's session found while drafting EVALUATION.md.
+
+**The problem.** The plan in "TOMORROW" step 4 below says: run `pird` in
+IRQ mode and with `--poll=10`, save the logs. But in poll mode `pird` logs
+**no latency**: `src/capture/pir/pird.c:191-196` logs `edge rise lat=..us`
+only when `irq` is set; in poll mode it logs `edge rise (poll)` because the
+poll only learns of an edge when it reads the line, so it has no earlier
+timestamp to subtract (the code comment says "In poll mode ts == now").
+So the logs alone would give IRQ numbers and nothing to compare them with.
+
+**What the course requires** (spec Section 3, mechanism B): "Event latency
+distribution and CPU utilization, both ways", "presented as experiments with
+method, data, and conclusion" (spec Section 9), idle and under load.
+
+**What we already have** (EVALUATION.md Section 2): IRQ edge-to-userspace
+latency from the trial logs, n = 1358, min 15 / p50 31 / p90 36 / p99 83 /
+max 1305 µs, without extra CPU load.
+
+**Options to discuss with your Claude** (plan first, no code until you
+choose; any change to pird is a code change, so it must land before the
+code freeze and the soak):
+- **(a) Loopback, the DESIGN.md Section 9 plan:** a jumper from a free GPIO
+  output to the input line (PIR detached), a small program toggles the
+  output and records when; latency = pird's detection time minus toggle
+  time, for both modes. Most honest numbers; needs wiring and a tool.
+- **(b) Second observer:** something else timestamps the real edge while
+  pird polls. Check first whether two processes can watch GPIO17 at once
+  with libgpiod v2 (Bryan's Claude believes a line can only be requested
+  by one process, but did not check).
+- **(c) Bound by reasoning plus CPU only:** poll latency is between 0 and
+  the poll interval plus read time by construction; measure only CPU both
+  ways (`/proc/<pid>/stat` of pird, 10 min per mode, idle and under
+  `stress-ng --cpu 4`), and say plainly in EVALUATION.md that poll latency
+  was bounded, not measured. Cheapest; weakest.
+
+**CPU is measurable either way:** `pird`'s CPU time is in the hourly
+`soak:` line (`cpu:..ms`), or read `/proc/$(pidof pird)/stat` fields 14+15
+before and after 10 minutes.
+
+**Where results go:** raw logs in `eval/` (e.g. `eval/irq-vs-poll-*.txt`),
+then EVALUATION.md Section 3 (method, data, conclusion) and the
+loaded-CPU row of Section 2. Both are marked TODO there.
+
+**Your other TODOs in EVALUATION.md** (all marked TODO in the file): kill
+-9 of each child (at least camd) with the log line, PIR unplug at its
+connector (what happens; detection was cut), `make asan` on the Pi, the
+phantom tick result (Section 6), and power pulls if time allows. Put each
+raw log in `eval/` and tell Bryan; his session will write them into
+EVALUATION.md and DESIGN.md.
+
 ## DESIGN.md: revised, NOT FINAL (Bryan, Dec 2)
 DESIGN.md now describes the system as built, with a changelog (Section 0)
 of every cut and change. **Still open:** power pulls, PIR unplug, and the
