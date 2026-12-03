@@ -4,6 +4,23 @@ Read CLAUDE.md, M4-Status.md and this file before starting. `git pull` first.
 M5 is due **Wed Dec 9**; demos Dec 9-16 in CSB120. **Demo signup closes
 Sun Dec 6** (link in the TPD3 announcement).
 
+## WHEN OWEN PUSHES: what each result unlocks (Bryan's session)
+Strike each line when done. "EVAL" = EVALUATION.md.
+
+| Owen's result | Then update |
+|---|---|
+| **Phantom tick, corrected** (Owen said one file/claim in 16848c2 was wrong) | EVAL Section 6 (TODO) and Limitations; `eval/trials-matrix.txt` "PHANTOM PIR TICK"; Bryan's PROMPTLOG episode 3 (facts step 4 + replace "Pi check isn't finished yet..."); soak checklist "Wi-Fi" line |
+| **IRQ vs. poll** | EVAL Section 3 (method, data, conclusion) and Section 2 (latency under load); DESIGN.md Section 0 "Measurements still to settle" and the Section 9 B rows |
+| **kill -9** (camd at least) | EVAL Section 5 row + log excerpt; check the log line quoted in DESIGN.md Section 6 matches |
+| **`make asan` on the Pi** | EVAL Section 9 |
+| **README blanks** (Owen edits README.md himself) | Bryan's session re-reads README.md: apt list, OS, camera connector, no [CONFIRM] left |
+| **PIR unplug** (if run) | EVAL Section 5 row; DESIGN.md Section 0, Section 6 PIR row, Section 9 row |
+| **Power pulls** (if run, or cut) | EVAL Sections 5 and 7; DESIGN.md Section 0 and Section 9 |
+| **Soak started** | Top of DONEXT (start time, commit); EVAL Section 8; idle footprint (EVAL Section 4) from the first soak lines |
+
+When the last of IRQ/poll, PIR unplug and power pulls is settled: remove the
+TODO in DESIGN.md Section 0 ("this document is not final").
+
 ## SOAK START CHECKLIST (both, at the Pi, tonight Dec 2)
 The 48 h soak is "the test suite of last resort" (CLAUDE.md) and the build
 we demo. A bad start costs two days, so do every step, in order, and paste
