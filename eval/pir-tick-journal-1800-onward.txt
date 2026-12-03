@@ -1,0 +1,427 @@
+Dec 02 18:00:30.759996 raspberrypi supervisor[816]: 2026-12-02 18:00:30.759 hub: voice: speech bands z=4.0, 20 of the last 100 frames
+Dec 02 18:00:32.410039 raspberrypi supervisor[816]: 2026-12-02 18:00:32.410 hub: voice: speech bands z=4.0, 20 of the last 100 frames
+Dec 02 18:00:32.685481 raspberrypi supervisor[816]: 2026-12-02 18:00:32.685 hub: hb: up=853s pird=ok camd=ok micd=ok edges=150 events=0 bursts=0 cam_fail=0 mic_frames=42683 impulses=27 voices=7 imp_zmax=9.9 voice_zmax=5.1
+Dec 02 18:00:53.661282 raspberrypi supervisor[816]: 2026-12-02 18:00:53.661 hub: impulse: flux z=12.1, decayed within 140 ms
+Dec 02 18:01:22.099802 raspberrypi systemd[1]: Starting systemd-tmpfiles-clean.service - Cleanup of Temporary Directories...
+Dec 02 18:01:22.132215 raspberrypi systemd-tmpfiles[1756]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+Dec 02 18:01:22.153095 raspberrypi systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
+Dec 02 18:01:22.153441 raspberrypi systemd[1]: Finished systemd-tmpfiles-clean.service - Cleanup of Temporary Directories.
+Dec 02 18:01:25.877530 raspberrypi NetworkManager[872]: <info>  [1796259685.8775] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 18:01:25.878921 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 18:01:25.882619 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 18:01:25.912243 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 18:01:25.912500 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 02 18:01:32.684903 raspberrypi supervisor[816]: 2026-12-02 18:01:32.684 hub: hb: up=913s pird=ok camd=ok micd=ok edges=150 events=0 bursts=0 cam_fail=0 mic_frames=45683 impulses=28 voices=7 imp_zmax=13.0 voice_zmax=5.3
+Dec 02 18:01:35.921085 raspberrypi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 02 18:01:36.161166 raspberrypi sudo[1766]: opendleton24 : TTY=pts/0 ; PWD=/home/opendleton24/pss ; USER=root ; COMMAND=/usr/bin/systemctl stop pss
+Dec 02 18:01:36.161668 raspberrypi sudo[1766]: pam_unix(sudo:session): session opened for user root(uid=0) by opendleton24(uid=1000)
+Dec 02 18:01:36.173862 raspberrypi supervisor[764]: 2026-12-02 18:01:36.173 sup: signal 15, stopping children
+Dec 02 18:01:36.174218 raspberrypi supervisor[817]: 2026-12-02 18:01:36.173 camd: signal 15, exiting (bursts=0 failures=0)
+Dec 02 18:01:36.174147 raspberrypi systemd[1]: Stopping pss.service - Portable Security System (supervisor and sensor daemons)...
+Dec 02 18:01:36.174461 raspberrypi supervisor[816]: 2026-12-02 18:01:36.173 hub: signal 15, shutting down
+Dec 02 18:01:36.177917 raspberrypi supervisor[818]: 2026-12-02 18:01:36.173 pird: signal 15, exiting (forwarded=150 presses=0 bounces=0 dropped=0)
+Dec 02 18:01:36.178028 raspberrypi supervisor[819]: 2026-12-02 18:01:36.173 micd: signal 15, exiting (frames=45895 xruns=0 overflow=0)
+Dec 02 18:01:36.178219 raspberrypi supervisor[764]: 2026-12-02 18:01:36.174 sup: camd stopped (exit 0)
+Dec 02 18:01:36.178253 raspberrypi supervisor[816]: 2026-12-02 18:01:36.174 hub: exit 0
+Dec 02 18:01:36.178283 raspberrypi supervisor[764]: 2026-12-02 18:01:36.174 sup: pird stopped (exit 0)
+Dec 02 18:01:36.178283 raspberrypi supervisor[764]: 2026-12-02 18:01:36.174 sup: hub stopped (exit 0)
+Dec 02 18:01:36.231815 raspberrypi supervisor[764]: 2026-12-02 18:01:36.231 sup: micd stopped (exit 0)
+Dec 02 18:01:36.231920 raspberrypi supervisor[764]: 2026-12-02 18:01:36.231 sup: exit 0
+Dec 02 18:01:36.232809 raspberrypi systemd[1]: pss.service: Deactivated successfully.
+Dec 02 18:01:36.233209 raspberrypi systemd[1]: Stopped pss.service - Portable Security System (supervisor and sensor daemons).
+Dec 02 18:01:36.233874 raspberrypi systemd[1]: pss.service: Consumed 3.104s CPU time.
+Dec 02 18:01:36.236944 raspberrypi sudo[1766]: pam_unix(sudo:session): session closed for user root
+Dec 02 18:05:22.421662 raspberrypi systemd[1]: Starting apt-daily-upgrade.service - Daily apt upgrade and clean activities...
+Dec 02 18:05:23.349344 raspberrypi systemd[1]: apt-daily-upgrade.service: Deactivated successfully.
+Dec 02 18:05:23.350664 raspberrypi systemd[1]: Finished apt-daily-upgrade.service - Daily apt upgrade and clean activities.
+Dec 02 18:06:25.896977 raspberrypi NetworkManager[872]: <info>  [1796259985.8969] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 18:06:25.898769 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 18:06:25.903783 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 18:06:25.944091 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 18:06:25.944350 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 02 18:06:35.953295 raspberrypi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 02 18:11:25.900691 raspberrypi NetworkManager[872]: <info>  [1796260285.9006] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 18:11:25.902058 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 18:11:25.905750 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 18:11:25.940074 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 18:11:25.940320 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 02 18:11:35.952798 raspberrypi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 02 18:16:25.891704 raspberrypi NetworkManager[872]: <info>  [1796260585.8916] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 18:16:25.893009 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 18:16:25.896730 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 18:16:25.943989 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 18:16:25.944241 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 02 18:16:35.956290 raspberrypi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 02 18:17:01.991329 raspberrypi CRON[1893]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 02 18:17:01.991717 raspberrypi CRON[1895]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec 02 18:17:01.994095 raspberrypi CRON[1893]: pam_unix(cron:session): session closed for user root
+Dec 02 18:21:22.101415 raspberrypi systemd[1]: Starting logrotate.service - Rotate log files...
+Dec 02 18:21:22.302604 raspberrypi systemd[1]: Stopping cups-browsed.service - Make remote CUPS printers available locally...
+Dec 02 18:21:22.314580 raspberrypi systemd[1]: cups-browsed.service: Deactivated successfully.
+Dec 02 18:21:22.318637 raspberrypi systemd[1]: Stopped cups-browsed.service - Make remote CUPS printers available locally.
+Dec 02 18:21:22.319528 raspberrypi systemd[1]: Stopping cups.service - CUPS Scheduler...
+Dec 02 18:21:22.344060 raspberrypi systemd[1]: cups.service: Deactivated successfully.
+Dec 02 18:21:22.344321 raspberrypi systemd[1]: Stopped cups.service - CUPS Scheduler.
+Dec 02 18:21:22.345252 raspberrypi systemd[1]: cups.path: Deactivated successfully.
+Dec 02 18:21:22.345424 raspberrypi systemd[1]: Stopped cups.path - CUPS Scheduler.
+Dec 02 18:21:22.345474 raspberrypi systemd[1]: Stopping cups.path - CUPS Scheduler...
+Dec 02 18:21:22.346387 raspberrypi systemd[1]: Started cups.path - CUPS Scheduler.
+Dec 02 18:21:22.346559 raspberrypi systemd[1]: cups.socket: Deactivated successfully.
+Dec 02 18:21:22.346827 raspberrypi systemd[1]: Closed cups.socket - CUPS Scheduler.
+Dec 02 18:21:22.346882 raspberrypi systemd[1]: Stopping cups.socket - CUPS Scheduler...
+Dec 02 18:21:22.347175 raspberrypi systemd[1]: Listening on cups.socket - CUPS Scheduler.
+Dec 02 18:21:22.349382 raspberrypi systemd[1]: Starting cups.service - CUPS Scheduler...
+Dec 02 18:21:22.399676 raspberrypi systemd[1]: Started cups.service - CUPS Scheduler.
+Dec 02 18:21:22.402194 raspberrypi systemd[1]: Started cups-browsed.service - Make remote CUPS printers available locally.
+Dec 02 18:21:22.413469 raspberrypi systemd[1]: logrotate.service: Deactivated successfully.
+Dec 02 18:21:22.413706 raspberrypi systemd[1]: Finished logrotate.service - Rotate log files.
+Dec 02 18:21:25.909008 raspberrypi NetworkManager[872]: <info>  [1796260885.9089] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 18:21:25.910083 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 18:21:25.914020 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 18:21:25.957544 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 18:21:25.957750 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 02 18:21:35.969391 raspberrypi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 02 18:26:25.875320 raspberrypi NetworkManager[872]: <info>  [1796261185.8752] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 18:26:25.876534 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 18:26:25.880317 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 18:26:25.916047 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 18:26:25.916304 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 02 18:26:35.928171 raspberrypi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 02 18:28:51.538628 raspberrypi kernel: usb 3-2: USB disconnect, device number 2
+Dec 02 18:31:25.898949 raspberrypi NetworkManager[872]: <info>  [1796261485.8989] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 18:31:25.900285 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 18:31:25.903899 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 18:31:25.947949 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 18:31:25.948206 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 02 18:31:35.960703 raspberrypi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 02 18:36:25.975341 raspberrypi NetworkManager[872]: <info>  [1796261785.9753] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 18:36:25.976665 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 18:36:25.980430 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 18:36:26.031906 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 18:36:26.032166 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 02 18:36:36.044361 raspberrypi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 02 18:37:48.109419 raspberrypi sudo[2000]: opendleton24 : TTY=pts/0 ; PWD=/home/opendleton24/pss ; USER=root ; COMMAND=/usr/bin/nmcli radio all off
+Dec 02 18:37:48.110127 raspberrypi sudo[2000]: pam_unix(sudo:session): session opened for user root(uid=0) by opendleton24(uid=1000)
+Dec 02 18:37:48.686742 raspberrypi NetworkManager[872]: <info>  [1796261868.6867] manager: rfkill: Wi-Fi hardware radio set disabled
+Dec 02 18:37:48.686783 raspberrypi NetworkManager[872]: <info>  [1796261868.6867] device (wlan0): state change: disconnected -> unavailable (reason 'none', managed-type: 'full')
+Dec 02 18:37:48.689165 raspberrypi systemd[1]: Starting systemd-rfkill.service - Load/Save RF Kill Switch Status...
+Dec 02 18:37:48.693102 raspberrypi wpa_supplicant[873]: rfkill: WLAN soft blocked
+Dec 02 18:37:48.693116 raspberrypi wpa_supplicant[873]: rfkill: WLAN soft blocked
+Dec 02 18:37:48.697883 raspberrypi wpa_supplicant[873]: p2p-dev-wlan0: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 02 18:37:48.698212 raspberrypi wpa_supplicant[873]: p2p-dev-wlan0: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 02 18:37:48.698256 raspberrypi wpa_supplicant[873]: nl80211: deinit ifname=p2p-dev-wlan0 disabled_11b_rates=0
+Dec 02 18:37:48.699319 raspberrypi NetworkManager[872]: <info>  [1796261868.6992] audit: op="radio-control" arg="wireless-enabled:off" pid=2003 uid=0 result="success"
+Dec 02 18:37:48.700048 raspberrypi NetworkManager[872]: <info>  [1796261868.7000] manager: rfkill: Wi-Fi now disabled by radio killswitch
+Dec 02 18:37:48.700460 raspberrypi NetworkManager[872]: <info>  [1796261868.7004] device (p2p-dev-wlan0): state change: disconnected -> unavailable (reason 'supplicant-failed', managed-type: 'full')
+Dec 02 18:37:48.720637 raspberrypi wpa_supplicant[873]: wlan0: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 02 18:37:48.722381 raspberrypi systemd[1]: Started systemd-rfkill.service - Load/Save RF Kill Switch Status.
+Dec 02 18:37:48.753425 raspberrypi NetworkManager[872]: <info>  [1796261868.7533] manager: rfkill: WWAN hardware radio set disabled
+Dec 02 18:37:48.753550 raspberrypi NetworkManager[872]: <info>  [1796261868.7535] audit: op="radio-control" arg="wwan-enabled:off" pid=2003 uid=0 result="success"
+Dec 02 18:37:48.756140 raspberrypi sudo[2000]: pam_unix(sudo:session): session closed for user root
+Dec 02 18:37:48.782951 raspberrypi wpa_supplicant[873]: wlan0: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 02 18:37:48.782976 raspberrypi wpa_supplicant[873]: nl80211: deinit ifname=wlan0 disabled_11b_rates=0
+Dec 02 18:37:53.728936 raspberrypi systemd[1]: systemd-rfkill.service: Deactivated successfully.
+Dec 02 18:41:25.882671 raspberrypi NetworkManager[872]: <info>  [1796262085.8826] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 18:41:25.883946 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 18:41:25.889947 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 18:41:25.928328 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 18:41:25.928586 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 02 18:41:35.940411 raspberrypi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 02 18:44:30.276820 raspberrypi sudo[2033]: opendleton24 : TTY=pts/0 ; PWD=/home/opendleton24/pss ; USER=root ; COMMAND=/usr/bin/nmcli radio all on
+Dec 02 18:44:30.277485 raspberrypi sudo[2033]: pam_unix(sudo:session): session opened for user root(uid=0) by opendleton24(uid=1000)
+Dec 02 18:44:30.333167 raspberrypi NetworkManager[872]: <info>  [1796262270.3331] manager: rfkill: Wi-Fi hardware radio set enabled
+Dec 02 18:44:30.334341 raspberrypi systemd[1]: Starting systemd-rfkill.service - Load/Save RF Kill Switch Status...
+Dec 02 18:44:30.338626 raspberrypi kernel: brcmfmac: brcmf_cfg80211_set_power_mgmt: power save enabled
+Dec 02 18:44:30.338542 raspberrypi NetworkManager[872]: <info>  [1796262270.3385] audit: op="radio-control" arg="wireless-enabled:on" pid=2036 uid=0 result="success"
+Dec 02 18:44:30.339757 raspberrypi NetworkManager[872]: <info>  [1796262270.3394] manager: rfkill: Wi-Fi now enabled by radio killswitch
+Dec 02 18:44:30.356239 raspberrypi NetworkManager[872]: <info>  [1796262270.3562] manager: rfkill: WWAN hardware radio set enabled
+Dec 02 18:44:30.356401 raspberrypi NetworkManager[872]: <info>  [1796262270.3563] audit: op="radio-control" arg="wwan-enabled:on" pid=2036 uid=0 result="success"
+Dec 02 18:44:30.359272 raspberrypi sudo[2033]: pam_unix(sudo:session): session closed for user root
+Dec 02 18:44:30.373573 raspberrypi systemd[1]: Started systemd-rfkill.service - Load/Save RF Kill Switch Status.
+Dec 02 18:44:30.395339 raspberrypi wpa_supplicant[873]: nl80211: kernel reports: Registration to specific type not supported
+Dec 02 18:44:30.400177 raspberrypi NetworkManager[872]: <info>  [1796262270.4001] device (wlan0): supplicant interface state: internal-starting -> disconnected
+Dec 02 18:44:30.400212 raspberrypi NetworkManager[872]: <info>  [1796262270.4002] device (p2p-dev-wlan0): state change: unavailable -> unmanaged (reason 'unmanaged-link-not-init', managed-type: 'removed')
+Dec 02 18:44:30.400719 raspberrypi NetworkManager[872]: <info>  [1796262270.4007] Wi-Fi P2P device controlled by interface wlan0 created
+Dec 02 18:44:30.400976 raspberrypi NetworkManager[872]: <info>  [1796262270.4009] manager: (p2p-dev-wlan0): new 802.11 Wi-Fi P2P device (/org/freedesktop/NetworkManager/Devices/5)
+Dec 02 18:44:30.401158 raspberrypi NetworkManager[872]: <info>  [1796262270.4011] device (p2p-dev-wlan0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 02 18:44:30.401490 raspberrypi NetworkManager[872]: <info>  [1796262270.4014] device (wlan0): state change: unavailable -> disconnected (reason 'supplicant-available', managed-type: 'full')
+Dec 02 18:44:30.401959 raspberrypi NetworkManager[872]: <info>  [1796262270.4019] device (p2p-dev-wlan0): state change: unavailable -> disconnected (reason 'none', managed-type: 'full')
+Dec 02 18:44:35.376153 raspberrypi systemd[1]: systemd-rfkill.service: Deactivated successfully.
+Dec 02 18:46:25.889392 raspberrypi NetworkManager[872]: <info>  [1796262385.8893] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 18:46:25.890872 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 18:46:25.894537 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 18:46:25.936021 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 18:46:25.936272 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 02 18:46:35.948104 raspberrypi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 02 18:50:31.314630 raspberrypi sudo[2072]: opendleton24 : TTY=pts/0 ; PWD=/home/opendleton24/pss ; USER=root ; COMMAND=/usr/bin/nmcli radio all off
+Dec 02 18:50:31.315351 raspberrypi sudo[2072]: pam_unix(sudo:session): session opened for user root(uid=0) by opendleton24(uid=1000)
+Dec 02 18:50:31.886759 raspberrypi NetworkManager[872]: <info>  [1796262631.8867] manager: rfkill: Wi-Fi hardware radio set disabled
+Dec 02 18:50:31.886802 raspberrypi NetworkManager[872]: <info>  [1796262631.8867] device (wlan0): state change: disconnected -> unavailable (reason 'none', managed-type: 'full')
+Dec 02 18:50:31.889111 raspberrypi systemd[1]: Starting systemd-rfkill.service - Load/Save RF Kill Switch Status...
+Dec 02 18:50:31.891231 raspberrypi wpa_supplicant[873]: rfkill: WLAN soft blocked
+Dec 02 18:50:31.892963 raspberrypi wpa_supplicant[873]: rfkill: WLAN soft blocked
+Dec 02 18:50:31.895597 raspberrypi wpa_supplicant[873]: p2p-dev-wlan0: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 02 18:50:31.895864 raspberrypi wpa_supplicant[873]: p2p-dev-wlan0: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 02 18:50:31.895886 raspberrypi wpa_supplicant[873]: nl80211: deinit ifname=p2p-dev-wlan0 disabled_11b_rates=0
+Dec 02 18:50:31.899904 raspberrypi NetworkManager[872]: <info>  [1796262631.8998] audit: op="radio-control" arg="wireless-enabled:off" pid=2075 uid=0 result="success"
+Dec 02 18:50:31.900383 raspberrypi NetworkManager[872]: <info>  [1796262631.9003] manager: rfkill: Wi-Fi now disabled by radio killswitch
+Dec 02 18:50:31.900570 raspberrypi NetworkManager[872]: <info>  [1796262631.9005] device (p2p-dev-wlan0): state change: disconnected -> unavailable (reason 'supplicant-failed', managed-type: 'full')
+Dec 02 18:50:31.916186 raspberrypi wpa_supplicant[873]: wlan0: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 02 18:50:31.922236 raspberrypi NetworkManager[872]: <info>  [1796262631.9222] manager: rfkill: WWAN hardware radio set disabled
+Dec 02 18:50:31.922512 raspberrypi NetworkManager[872]: <info>  [1796262631.9224] audit: op="radio-control" arg="wwan-enabled:off" pid=2075 uid=0 result="success"
+Dec 02 18:50:31.925969 raspberrypi sudo[2072]: pam_unix(sudo:session): session closed for user root
+Dec 02 18:50:31.937449 raspberrypi systemd[1]: Started systemd-rfkill.service - Load/Save RF Kill Switch Status.
+Dec 02 18:50:31.970695 raspberrypi wpa_supplicant[873]: wlan0: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 02 18:50:31.970710 raspberrypi wpa_supplicant[873]: nl80211: deinit ifname=wlan0 disabled_11b_rates=0
+Dec 02 18:50:36.943986 raspberrypi systemd[1]: systemd-rfkill.service: Deactivated successfully.
+Dec 02 18:50:52.291162 raspberrypi sudo[2090]: opendleton24 : TTY=pts/0 ; PWD=/home/opendleton24/pss ; USER=root ; COMMAND=/usr/bin/nmcli radio all on
+Dec 02 18:50:52.291869 raspberrypi sudo[2090]: pam_unix(sudo:session): session opened for user root(uid=0) by opendleton24(uid=1000)
+Dec 02 18:50:52.328476 raspberrypi NetworkManager[872]: <info>  [1796262652.3284] manager: rfkill: Wi-Fi hardware radio set enabled
+Dec 02 18:50:52.329456 raspberrypi systemd[1]: Starting systemd-rfkill.service - Load/Save RF Kill Switch Status...
+Dec 02 18:50:52.334617 raspberrypi kernel: brcmfmac: brcmf_cfg80211_set_power_mgmt: power save enabled
+Dec 02 18:50:52.335122 raspberrypi NetworkManager[872]: <info>  [1796262652.3350] audit: op="radio-control" arg="wireless-enabled:on" pid=2093 uid=0 result="success"
+Dec 02 18:50:52.336369 raspberrypi NetworkManager[872]: <info>  [1796262652.3363] manager: rfkill: Wi-Fi now enabled by radio killswitch
+Dec 02 18:50:52.349167 raspberrypi NetworkManager[872]: <info>  [1796262652.3491] manager: rfkill: WWAN hardware radio set enabled
+Dec 02 18:50:52.349321 raspberrypi NetworkManager[872]: <info>  [1796262652.3493] audit: op="radio-control" arg="wwan-enabled:on" pid=2093 uid=0 result="success"
+Dec 02 18:50:52.352602 raspberrypi sudo[2090]: pam_unix(sudo:session): session closed for user root
+Dec 02 18:50:52.377106 raspberrypi systemd[1]: Started systemd-rfkill.service - Load/Save RF Kill Switch Status.
+Dec 02 18:50:52.398767 raspberrypi wpa_supplicant[873]: nl80211: kernel reports: Registration to specific type not supported
+Dec 02 18:50:52.403037 raspberrypi NetworkManager[872]: <info>  [1796262652.4030] device (wlan0): supplicant interface state: internal-starting -> disconnected
+Dec 02 18:50:52.403071 raspberrypi NetworkManager[872]: <info>  [1796262652.4030] device (p2p-dev-wlan0): state change: unavailable -> unmanaged (reason 'unmanaged-link-not-init', managed-type: 'removed')
+Dec 02 18:50:52.403514 raspberrypi NetworkManager[872]: <info>  [1796262652.4035] Wi-Fi P2P device controlled by interface wlan0 created
+Dec 02 18:50:52.403742 raspberrypi NetworkManager[872]: <info>  [1796262652.4037] manager: (p2p-dev-wlan0): new 802.11 Wi-Fi P2P device (/org/freedesktop/NetworkManager/Devices/6)
+Dec 02 18:50:52.403897 raspberrypi NetworkManager[872]: <info>  [1796262652.4038] device (p2p-dev-wlan0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 02 18:50:52.404231 raspberrypi NetworkManager[872]: <info>  [1796262652.4042] device (wlan0): state change: unavailable -> disconnected (reason 'supplicant-available', managed-type: 'full')
+Dec 02 18:50:52.404694 raspberrypi NetworkManager[872]: <info>  [1796262652.4046] device (p2p-dev-wlan0): state change: unavailable -> disconnected (reason 'none', managed-type: 'full')
+Dec 02 18:50:57.383956 raspberrypi systemd[1]: systemd-rfkill.service: Deactivated successfully.
+Dec 02 18:51:05.268066 raspberrypi sudo[2110]: opendleton24 : TTY=pts/0 ; PWD=/home/opendleton24/pss ; USER=root ; COMMAND=/usr/bin/nmcli radio wifi off
+Dec 02 18:51:05.268755 raspberrypi sudo[2110]: pam_unix(sudo:session): session opened for user root(uid=0) by opendleton24(uid=1000)
+Dec 02 18:51:05.838756 raspberrypi NetworkManager[872]: <info>  [1796262665.8387] manager: rfkill: Wi-Fi hardware radio set disabled
+Dec 02 18:51:05.838801 raspberrypi NetworkManager[872]: <info>  [1796262665.8387] device (wlan0): state change: disconnected -> unavailable (reason 'none', managed-type: 'full')
+Dec 02 18:51:05.841022 raspberrypi systemd[1]: Starting systemd-rfkill.service - Load/Save RF Kill Switch Status...
+Dec 02 18:51:05.842533 raspberrypi wpa_supplicant[873]: rfkill: WLAN soft blocked
+Dec 02 18:51:05.842562 raspberrypi wpa_supplicant[873]: rfkill: WLAN soft blocked
+Dec 02 18:51:05.849507 raspberrypi NetworkManager[872]: <info>  [1796262665.8494] audit: op="radio-control" arg="wireless-enabled:off" pid=2113 uid=0 result="success"
+Dec 02 18:51:05.849937 raspberrypi wpa_supplicant[873]: p2p-dev-wlan0: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 02 18:51:05.850198 raspberrypi wpa_supplicant[873]: p2p-dev-wlan0: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 02 18:51:05.850219 raspberrypi wpa_supplicant[873]: nl80211: deinit ifname=p2p-dev-wlan0 disabled_11b_rates=0
+Dec 02 18:51:05.851283 raspberrypi NetworkManager[872]: <info>  [1796262665.8512] manager: rfkill: Wi-Fi now disabled by radio killswitch
+Dec 02 18:51:05.851666 raspberrypi NetworkManager[872]: <info>  [1796262665.8516] device (p2p-dev-wlan0): state change: disconnected -> unavailable (reason 'supplicant-failed', managed-type: 'full')
+Dec 02 18:51:05.880016 raspberrypi wpa_supplicant[873]: wlan0: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 02 18:51:05.882252 raspberrypi sudo[2110]: pam_unix(sudo:session): session closed for user root
+Dec 02 18:51:05.887882 raspberrypi systemd[1]: Started systemd-rfkill.service - Load/Save RF Kill Switch Status.
+Dec 02 18:51:05.938867 raspberrypi wpa_supplicant[873]: wlan0: CTRL-EVENT-DSCP-POLICY clear_all
+Dec 02 18:51:05.938881 raspberrypi wpa_supplicant[873]: nl80211: deinit ifname=wlan0 disabled_11b_rates=0
+Dec 02 18:51:10.894309 raspberrypi systemd[1]: systemd-rfkill.service: Deactivated successfully.
+Dec 02 18:51:19.358665 raspberrypi sudo[2127]: opendleton24 : TTY=pts/0 ; PWD=/home/opendleton24/pss ; USER=root ; COMMAND=/usr/bin/systemctl start pss
+Dec 02 18:51:19.359336 raspberrypi sudo[2127]: pam_unix(sudo:session): session opened for user root(uid=0) by opendleton24(uid=1000)
+Dec 02 18:51:19.373127 raspberrypi systemd[1]: Started pss.service - Portable Security System (supervisor and sensor daemons).
+Dec 02 18:51:19.378891 raspberrypi sudo[2127]: pam_unix(sudo:session): session closed for user root
+Dec 02 18:51:19.414457 raspberrypi supervisor[2132]: 2026-12-02 18:51:19.413 sup: start pid=2132 config=/home/opendleton24/pss/deploy/pss.conf children=4, cleaned 0 stale children
+Dec 02 18:51:19.414457 raspberrypi supervisor[2132]: 2026-12-02 18:51:19.413 sup: started hub pid 2135 (first start)
+Dec 02 18:51:19.414457 raspberrypi supervisor[2132]: 2026-12-02 18:51:19.413 sup: started camd pid 2136 (first start)
+Dec 02 18:51:19.414457 raspberrypi supervisor[2132]: 2026-12-02 18:51:19.413 sup: started pird pid 2137 (first start)
+Dec 02 18:51:19.415120 raspberrypi supervisor[2136]: 2026-12-02 18:51:19.414 camd: start pid=2136 clips=/var/lib/pss/clips rpicam=rpicam-still 1296x972
+Dec 02 18:51:19.415120 raspberrypi supervisor[2136]: 2026-12-02 18:51:19.414 camd: hub /run/pss/hub.sock unreachable (No such file or directory); retrying
+Dec 02 18:51:19.415366 raspberrypi supervisor[2135]: 2026-12-02 18:51:19.414 hub: store: recovered events seg=1 valid=218 truncated_bytes=0
+Dec 02 18:51:19.415366 raspberrypi supervisor[2135]: 2026-12-02 18:51:19.414 hub: store: recovered stats seg=27 valid=16 truncated_bytes=0
+Dec 02 18:51:19.415567 raspberrypi supervisor[2132]: 2026-12-02 18:51:19.414 sup: started micd pid 2138 (first start)
+Dec 02 18:51:19.415601 raspberrypi supervisor[2137]: 2026-12-02 18:51:19.414 pird: start pid=2137 chip=/dev/gpiochip0 line=17 mode=irq level=0; warm-up, edges ignored until T+60s
+Dec 02 18:51:19.415601 raspberrypi supervisor[2137]: 2026-12-02 18:51:19.414 pird: button line=27 level=1 debounce=20ms (kernel+software), no warm-up
+Dec 02 18:51:19.415601 raspberrypi supervisor[2137]: 2026-12-02 18:51:19.414 pird: hub /run/pss/hub.sock unreachable (No such file or directory); retrying
+Dec 02 18:51:19.416531 raspberrypi supervisor[2138]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 18:51:19.416531 raspberrypi supervisor[2138]: 2026-12-02 18:51:19.416 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 18:51:19.416904 raspberrypi supervisor[2132]: 2026-12-02 18:51:19.416 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 18:51:19.418461 raspberrypi supervisor[2135]: 2026-12-02 18:51:19.418 hub: store: stats rolled over to seg=28
+Dec 02 18:51:19.432623 raspberrypi supervisor[2135]: 2026-12-02 18:51:19.432 hub: boot #31 recorded; next event id 64
+Dec 02 18:51:19.432720 raspberrypi supervisor[2135]: 2026-12-02 18:51:19.432 hub: arm: DISARMED (restored)
+Dec 02 18:51:19.432844 raspberrypi supervisor[2135]: 2026-12-02 18:51:19.432 hub: start pid=2135 data=/var/lib/pss sock=/run/pss/hub.sock quiet=30000ms burst=20x500ms k_imp=6 k_voice=3 warmup=250 t_co=5000ms reburst=60000ms cap=300000ms
+Dec 02 18:51:19.664777 raspberrypi supervisor[2136]: 2026-12-02 18:51:19.664 camd: connected to hub
+Dec 02 18:51:19.664852 raspberrypi supervisor[2135]: 2026-12-02 18:51:19.664 hub: camd connected (pid 2136)
+Dec 02 18:51:19.665272 raspberrypi supervisor[2137]: 2026-12-02 18:51:19.665 pird: connected to hub
+Dec 02 18:51:19.665345 raspberrypi supervisor[2135]: 2026-12-02 18:51:19.665 hub: pird connected (pid 2137)
+Dec 02 18:51:25.443244 raspberrypi supervisor[2135]: 2026-12-02 18:51:25.443 hub: hb: up=6s pird=ok camd=ok micd=absent edges=0 events=0 bursts=0 cam_fail=0 mic_frames=0 impulses=0 voices=0 imp_zmax=0.0 voice_zmax=0.0
+Dec 02 18:51:25.875040 raspberrypi NetworkManager[872]: <info>  [1796262685.8750] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 18:51:25.876819 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 18:51:25.882242 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 18:51:25.927899 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 18:51:25.928218 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 02 18:51:35.940171 raspberrypi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 02 18:51:49.663538 raspberrypi supervisor[2132]: 2026-12-02 18:51:49.663 sup: started micd pid 2149
+Dec 02 18:51:49.665719 raspberrypi supervisor[2149]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 18:51:49.665719 raspberrypi supervisor[2149]: 2026-12-02 18:51:49.665 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 18:51:49.666172 raspberrypi supervisor[2132]: 2026-12-02 18:51:49.666 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 18:52:19.414960 raspberrypi supervisor[2137]: 2026-12-02 18:52:19.414 pird: warm-up over, armed (line level=0)
+Dec 02 18:52:19.913481 raspberrypi supervisor[2132]: 2026-12-02 18:52:19.913 sup: started micd pid 2161
+Dec 02 18:52:19.915604 raspberrypi supervisor[2161]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 18:52:19.915604 raspberrypi supervisor[2161]: 2026-12-02 18:52:19.915 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 18:52:19.916054 raspberrypi supervisor[2132]: 2026-12-02 18:52:19.915 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 18:52:26.438069 raspberrypi supervisor[2135]: 2026-12-02 18:52:26.437 hub: hb: up=66s pird=ok camd=ok micd=absent edges=0 events=0 bursts=0 cam_fail=0 mic_frames=0 impulses=0 voices=0 imp_zmax=0.0 voice_zmax=0.0
+Dec 02 18:52:50.163578 raspberrypi supervisor[2132]: 2026-12-02 18:52:50.163 sup: started micd pid 2168
+Dec 02 18:52:50.165544 raspberrypi supervisor[2168]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 18:52:50.165544 raspberrypi supervisor[2168]: 2026-12-02 18:52:50.165 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 18:52:50.165900 raspberrypi supervisor[2132]: 2026-12-02 18:52:50.165 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 18:53:20.413608 raspberrypi supervisor[2132]: 2026-12-02 18:53:20.413 sup: started micd pid 2178
+Dec 02 18:53:20.415780 raspberrypi supervisor[2178]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 18:53:20.415780 raspberrypi supervisor[2178]: 2026-12-02 18:53:20.415 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 18:53:20.416223 raspberrypi supervisor[2132]: 2026-12-02 18:53:20.416 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 18:53:26.456125 raspberrypi supervisor[2135]: 2026-12-02 18:53:26.455 hub: hb: up=126s pird=ok camd=ok micd=absent edges=0 events=0 bursts=0 cam_fail=0 mic_frames=0 impulses=0 voices=0 imp_zmax=0.0 voice_zmax=0.0
+Dec 02 18:53:50.663874 raspberrypi supervisor[2132]: 2026-12-02 18:53:50.663 sup: started micd pid 2199
+Dec 02 18:53:50.665743 raspberrypi supervisor[2199]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 18:53:50.665743 raspberrypi supervisor[2199]: 2026-12-02 18:53:50.665 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 18:53:50.666196 raspberrypi supervisor[2132]: 2026-12-02 18:53:50.666 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 18:54:20.913618 raspberrypi supervisor[2132]: 2026-12-02 18:54:20.913 sup: started micd pid 2201
+Dec 02 18:54:20.915822 raspberrypi supervisor[2201]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 18:54:20.915822 raspberrypi supervisor[2201]: 2026-12-02 18:54:20.915 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 18:54:20.916274 raspberrypi supervisor[2132]: 2026-12-02 18:54:20.916 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 18:54:26.447024 raspberrypi supervisor[2135]: 2026-12-02 18:54:26.446 hub: hb: up=187s pird=ok camd=ok micd=absent edges=0 events=0 bursts=0 cam_fail=0 mic_frames=0 impulses=0 voices=0 imp_zmax=0.0 voice_zmax=0.0
+Dec 02 18:54:51.163518 raspberrypi supervisor[2132]: 2026-12-02 18:54:51.163 sup: started micd pid 2210
+Dec 02 18:54:51.165674 raspberrypi supervisor[2210]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 18:54:51.165674 raspberrypi supervisor[2210]: 2026-12-02 18:54:51.165 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 18:54:51.166097 raspberrypi supervisor[2132]: 2026-12-02 18:54:51.166 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 18:55:21.413787 raspberrypi supervisor[2132]: 2026-12-02 18:55:21.413 sup: started micd pid 2213
+Dec 02 18:55:21.415654 raspberrypi supervisor[2213]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 18:55:21.415654 raspberrypi supervisor[2213]: 2026-12-02 18:55:21.415 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 18:55:21.416116 raspberrypi supervisor[2132]: 2026-12-02 18:55:21.416 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 18:55:27.445976 raspberrypi supervisor[2135]: 2026-12-02 18:55:27.445 hub: hb: up=247s pird=ok camd=ok micd=absent edges=0 events=0 bursts=0 cam_fail=0 mic_frames=0 impulses=0 voices=0 imp_zmax=0.0 voice_zmax=0.0
+Dec 02 18:55:51.663531 raspberrypi supervisor[2132]: 2026-12-02 18:55:51.663 sup: started micd pid 2214
+Dec 02 18:55:51.665745 raspberrypi supervisor[2214]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 18:55:51.665745 raspberrypi supervisor[2214]: 2026-12-02 18:55:51.665 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 18:55:51.666195 raspberrypi supervisor[2132]: 2026-12-02 18:55:51.666 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 18:56:21.913498 raspberrypi supervisor[2132]: 2026-12-02 18:56:21.913 sup: started micd pid 2222
+Dec 02 18:56:21.915424 raspberrypi supervisor[2222]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 18:56:21.915707 raspberrypi supervisor[2222]: 2026-12-02 18:56:21.915 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 18:56:21.915743 raspberrypi supervisor[2132]: 2026-12-02 18:56:21.915 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 18:56:25.880643 raspberrypi NetworkManager[872]: <info>  [1796262985.8806] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 18:56:25.881997 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 18:56:25.885648 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 18:56:25.932134 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 18:56:25.932388 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 02 18:56:27.439326 raspberrypi supervisor[2135]: 2026-12-02 18:56:27.439 hub: hb: up=307s pird=ok camd=ok micd=absent edges=0 events=0 bursts=0 cam_fail=0 mic_frames=0 impulses=0 voices=0 imp_zmax=0.0 voice_zmax=0.0
+Dec 02 18:56:35.944181 raspberrypi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 02 18:56:52.163490 raspberrypi supervisor[2132]: 2026-12-02 18:56:52.163 sup: started micd pid 2229
+Dec 02 18:56:52.165710 raspberrypi supervisor[2229]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 18:56:52.165710 raspberrypi supervisor[2229]: 2026-12-02 18:56:52.165 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 18:56:52.166125 raspberrypi supervisor[2132]: 2026-12-02 18:56:52.166 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 18:57:22.413505 raspberrypi supervisor[2132]: 2026-12-02 18:57:22.413 sup: started micd pid 2230
+Dec 02 18:57:22.415610 raspberrypi supervisor[2230]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 18:57:22.415610 raspberrypi supervisor[2230]: 2026-12-02 18:57:22.415 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 18:57:22.416071 raspberrypi supervisor[2132]: 2026-12-02 18:57:22.415 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 18:57:28.450991 raspberrypi supervisor[2135]: 2026-12-02 18:57:28.450 hub: hb: up=368s pird=ok camd=ok micd=absent edges=0 events=0 bursts=0 cam_fail=0 mic_frames=0 impulses=0 voices=0 imp_zmax=0.0 voice_zmax=0.0
+Dec 02 18:57:52.663504 raspberrypi supervisor[2132]: 2026-12-02 18:57:52.663 sup: started micd pid 2231
+Dec 02 18:57:52.665649 raspberrypi supervisor[2231]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 18:57:52.665649 raspberrypi supervisor[2231]: 2026-12-02 18:57:52.665 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 18:57:52.666088 raspberrypi supervisor[2132]: 2026-12-02 18:57:52.666 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 18:58:22.913755 raspberrypi supervisor[2132]: 2026-12-02 18:58:22.913 sup: started micd pid 2233
+Dec 02 18:58:22.915598 raspberrypi supervisor[2233]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 18:58:22.915598 raspberrypi supervisor[2233]: 2026-12-02 18:58:22.915 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 18:58:22.916061 raspberrypi supervisor[2132]: 2026-12-02 18:58:22.915 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 18:58:29.437384 raspberrypi supervisor[2135]: 2026-12-02 18:58:29.437 hub: hb: up=429s pird=ok camd=ok micd=absent edges=0 events=0 bursts=0 cam_fail=0 mic_frames=0 impulses=0 voices=0 imp_zmax=0.0 voice_zmax=0.0
+Dec 02 18:58:53.163515 raspberrypi supervisor[2132]: 2026-12-02 18:58:53.163 sup: started micd pid 2234
+Dec 02 18:58:53.165570 raspberrypi supervisor[2234]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 18:58:53.165570 raspberrypi supervisor[2234]: 2026-12-02 18:58:53.165 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 18:58:53.166018 raspberrypi supervisor[2132]: 2026-12-02 18:58:53.165 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 18:59:23.413531 raspberrypi supervisor[2132]: 2026-12-02 18:59:23.413 sup: started micd pid 2242
+Dec 02 18:59:23.415677 raspberrypi supervisor[2242]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 18:59:23.415677 raspberrypi supervisor[2242]: 2026-12-02 18:59:23.415 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 18:59:23.416102 raspberrypi supervisor[2132]: 2026-12-02 18:59:23.416 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 18:59:30.440950 raspberrypi supervisor[2135]: 2026-12-02 18:59:30.440 hub: hb: up=490s pird=ok camd=ok micd=absent edges=0 events=0 bursts=0 cam_fail=0 mic_frames=0 impulses=0 voices=0 imp_zmax=0.0 voice_zmax=0.0
+Dec 02 18:59:53.663779 raspberrypi supervisor[2132]: 2026-12-02 18:59:53.663 sup: started micd pid 2245
+Dec 02 18:59:53.665669 raspberrypi supervisor[2245]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 18:59:53.665669 raspberrypi supervisor[2245]: 2026-12-02 18:59:53.665 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 18:59:53.666097 raspberrypi supervisor[2132]: 2026-12-02 18:59:53.666 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 19:00:04.762416 raspberrypi sudo[2247]: opendleton24 : TTY=pts/0 ; PWD=/home/opendleton24/pss ; USER=root ; COMMAND=/usr/bin/nmcli radio wifi on
+Dec 02 19:00:04.763150 raspberrypi sudo[2247]: pam_unix(sudo:session): session opened for user root(uid=0) by opendleton24(uid=1000)
+Dec 02 19:00:04.805939 raspberrypi NetworkManager[872]: <info>  [1796263204.8059] manager: rfkill: Wi-Fi hardware radio set enabled
+Dec 02 19:00:04.808076 raspberrypi systemd[1]: Starting systemd-rfkill.service - Load/Save RF Kill Switch Status...
+Dec 02 19:00:04.810624 raspberrypi kernel: brcmfmac: brcmf_cfg80211_set_power_mgmt: power save enabled
+Dec 02 19:00:04.812411 raspberrypi NetworkManager[872]: <info>  [1796263204.8123] audit: op="radio-control" arg="wireless-enabled:on" pid=2250 uid=0 result="success"
+Dec 02 19:00:04.814824 raspberrypi NetworkManager[872]: <info>  [1796263204.8145] manager: rfkill: Wi-Fi now enabled by radio killswitch
+Dec 02 19:00:04.816073 raspberrypi sudo[2247]: pam_unix(sudo:session): session closed for user root
+Dec 02 19:00:04.849925 raspberrypi systemd[1]: Started systemd-rfkill.service - Load/Save RF Kill Switch Status.
+Dec 02 19:00:04.871529 raspberrypi wpa_supplicant[873]: nl80211: kernel reports: Registration to specific type not supported
+Dec 02 19:00:04.877168 raspberrypi NetworkManager[872]: <info>  [1796263204.8771] device (wlan0): supplicant interface state: internal-starting -> disconnected
+Dec 02 19:00:04.877345 raspberrypi NetworkManager[872]: <info>  [1796263204.8773] device (p2p-dev-wlan0): state change: unavailable -> unmanaged (reason 'unmanaged-link-not-init', managed-type: 'removed')
+Dec 02 19:00:04.877930 raspberrypi NetworkManager[872]: <info>  [1796263204.8779] Wi-Fi P2P device controlled by interface wlan0 created
+Dec 02 19:00:04.878982 raspberrypi NetworkManager[872]: <info>  [1796263204.8789] manager: (p2p-dev-wlan0): new 802.11 Wi-Fi P2P device (/org/freedesktop/NetworkManager/Devices/7)
+Dec 02 19:00:04.879310 raspberrypi NetworkManager[872]: <info>  [1796263204.8792] device (p2p-dev-wlan0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 02 19:00:04.879896 raspberrypi NetworkManager[872]: <info>  [1796263204.8798] device (wlan0): state change: unavailable -> disconnected (reason 'supplicant-available', managed-type: 'full')
+Dec 02 19:00:04.880541 raspberrypi NetworkManager[872]: <info>  [1796263204.8805] device (p2p-dev-wlan0): state change: unavailable -> disconnected (reason 'none', managed-type: 'full')
+Dec 02 19:00:09.856317 raspberrypi systemd[1]: systemd-rfkill.service: Deactivated successfully.
+Dec 02 19:00:23.913648 raspberrypi supervisor[2132]: 2026-12-02 19:00:23.913 sup: started micd pid 2268
+Dec 02 19:00:23.915802 raspberrypi supervisor[2268]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 19:00:23.915802 raspberrypi supervisor[2268]: 2026-12-02 19:00:23.915 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 19:00:23.916245 raspberrypi supervisor[2132]: 2026-12-02 19:00:23.916 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 19:00:30.452880 raspberrypi supervisor[2135]: 2026-12-02 19:00:30.452 hub: hb: up=551s pird=ok camd=ok micd=absent edges=0 events=0 bursts=0 cam_fail=0 mic_frames=0 impulses=0 voices=0 imp_zmax=0.0 voice_zmax=0.0
+Dec 02 19:00:54.163521 raspberrypi supervisor[2132]: 2026-12-02 19:00:54.163 sup: started micd pid 2274
+Dec 02 19:00:54.165604 raspberrypi supervisor[2274]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 19:00:54.165604 raspberrypi supervisor[2274]: 2026-12-02 19:00:54.165 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 19:00:54.166062 raspberrypi supervisor[2132]: 2026-12-02 19:00:54.165 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 19:01:24.413758 raspberrypi supervisor[2132]: 2026-12-02 19:01:24.413 sup: started micd pid 2275
+Dec 02 19:01:24.415610 raspberrypi supervisor[2275]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 19:01:24.415610 raspberrypi supervisor[2275]: 2026-12-02 19:01:24.415 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 19:01:24.416094 raspberrypi supervisor[2132]: 2026-12-02 19:01:24.416 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 19:01:25.931183 raspberrypi NetworkManager[872]: <info>  [1796263285.9311] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 19:01:25.932449 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 19:01:25.938056 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 19:01:25.979729 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 19:01:25.979964 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 02 19:01:31.474764 raspberrypi supervisor[2135]: 2026-12-02 19:01:31.474 hub: hb: up=611s pird=ok camd=ok micd=absent edges=0 events=0 bursts=0 cam_fail=0 mic_frames=0 impulses=0 voices=0 imp_zmax=0.0 voice_zmax=0.0
+Dec 02 19:01:35.992419 raspberrypi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 02 19:01:54.663524 raspberrypi supervisor[2132]: 2026-12-02 19:01:54.663 sup: started micd pid 2283
+Dec 02 19:01:54.665694 raspberrypi supervisor[2283]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 02 19:01:54.665694 raspberrypi supervisor[2283]: 2026-12-02 19:01:54.665 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 02 19:01:54.666158 raspberrypi supervisor[2132]: 2026-12-02 19:01:54.666 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 02 19:02:01.698367 raspberrypi sudo[2285]: opendleton24 : TTY=pts/0 ; PWD=/home/opendleton24/pss ; USER=root ; COMMAND=/usr/bin/systemctl stop pss
+Dec 02 19:02:01.698918 raspberrypi sudo[2285]: pam_unix(sudo:session): session opened for user root(uid=0) by opendleton24(uid=1000)
+Dec 02 19:02:01.709171 raspberrypi supervisor[2132]: 2026-12-02 19:02:01.709 sup: signal 15, stopping children
+Dec 02 19:02:01.709610 raspberrypi supervisor[2135]: 2026-12-02 19:02:01.709 hub: signal 15, shutting down
+Dec 02 19:02:01.709610 raspberrypi supervisor[2135]: 2026-12-02 19:02:01.709 hub: exit 0
+Dec 02 19:02:01.709845 raspberrypi supervisor[2137]: 2026-12-02 19:02:01.709 pird: signal 15, exiting (forwarded=0 presses=0 bounces=0 dropped=0)
+Dec 02 19:02:01.710184 raspberrypi supervisor[2132]: 2026-12-02 19:02:01.710 sup: hub stopped (exit 0)
+Dec 02 19:02:01.710152 raspberrypi systemd[1]: Stopping pss.service - Portable Security System (supervisor and sensor daemons)...
+Dec 02 19:02:01.710632 raspberrypi supervisor[2136]: 2026-12-02 19:02:01.710 camd: signal 15, exiting (bursts=0 failures=0)
+Dec 02 19:02:01.710742 raspberrypi supervisor[2132]: 2026-12-02 19:02:01.710 sup: camd stopped (exit 0)
+Dec 02 19:02:01.711722 raspberrypi supervisor[2132]: 2026-12-02 19:02:01.711 sup: pird stopped (exit 0)
+Dec 02 19:02:01.711722 raspberrypi supervisor[2132]: 2026-12-02 19:02:01.711 sup: exit 0
+Dec 02 19:02:01.712763 raspberrypi systemd[1]: pss.service: Deactivated successfully.
+Dec 02 19:02:01.713113 raspberrypi systemd[1]: Stopped pss.service - Portable Security System (supervisor and sensor daemons).
+Dec 02 19:02:01.716710 raspberrypi sudo[2285]: pam_unix(sudo:session): session closed for user root
+Dec 02 19:03:38.815392 raspberrypi sudo[2296]: opendleton24 : TTY=pts/0 ; PWD=/home/opendleton24/pss ; USER=root ; COMMAND=/usr/bin/nmcli radio wifi on
+Dec 02 19:03:38.816133 raspberrypi sudo[2296]: pam_unix(sudo:session): session opened for user root(uid=0) by opendleton24(uid=1000)
+Dec 02 19:03:38.840902 raspberrypi NetworkManager[872]: <info>  [1796263418.8408] audit: op="radio-control" arg="wireless-enabled:on" pid=2299 uid=0 result="success"
+Dec 02 19:03:38.843534 raspberrypi sudo[2296]: pam_unix(sudo:session): session closed for user root
+Dec 02 19:06:25.896475 raspberrypi NetworkManager[872]: <info>  [1796263585.8964] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 19:06:25.897955 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 19:06:25.901735 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 19:06:25.944143 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 19:06:25.944734 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 02 19:06:35.956349 raspberrypi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 02 19:10:19.382598 raspberrypi kernel: usb 3-2: new full-speed USB device number 3 using xhci-hcd
+Dec 02 19:10:19.550616 raspberrypi kernel: usb 3-2: New USB device found, idVendor=0d8c, idProduct=0005, bcdDevice= 1.00
+Dec 02 19:10:19.550930 raspberrypi kernel: usb 3-2: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+Dec 02 19:10:19.551083 raspberrypi kernel: usb 3-2: Product: Blue Snowball 
+Dec 02 19:10:19.551219 raspberrypi kernel: usb 3-2: Manufacturer: BLUE MICROPHONE
+Dec 02 19:10:19.551356 raspberrypi kernel: usb 3-2: SerialNumber: SUGA_2023/08/09_77130
+Dec 02 19:10:19.650601 raspberrypi kernel: hid-generic 0003:0D8C:0005.0008: No inputs registered, leaving
+Dec 02 19:10:19.650925 raspberrypi kernel: hid-generic 0003:0D8C:0005.0008: hidraw0: USB HID v1.11 Device [BLUE MICROPHONE Blue Snowball ] on usb-xhci-hcd.1-2/input2
+Dec 02 19:10:19.650930 raspberrypi mtp-probe[2328]: checking bus 3, device 3: "/sys/devices/platform/axi/1000120000.pcie/1f00300000.usb/xhci-hcd.1/usb3/3-2"
+Dec 02 19:10:19.651291 raspberrypi mtp-probe[2328]: bus: 3, device: 3 was not an MTP device
+Dec 02 19:10:19.676541 raspberrypi mtp-probe[2335]: checking bus 3, device 3: "/sys/devices/platform/axi/1000120000.pcie/1f00300000.usb/xhci-hcd.1/usb3/3-2"
+Dec 02 19:10:19.677246 raspberrypi mtp-probe[2335]: bus: 3, device: 3 was not an MTP device
+Dec 02 19:10:19.677360 raspberrypi systemd[1045]: Reached target sound.target - Sound Card.
+Dec 02 19:11:25.881603 raspberrypi NetworkManager[872]: <info>  [1796263885.8815] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 19:11:25.882903 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 19:11:25.887072 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 19:11:25.920168 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 19:11:25.920746 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 02 19:11:35.929256 raspberrypi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 02 19:16:25.881805 raspberrypi NetworkManager[872]: <info>  [1796264185.8817] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 19:16:25.883190 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 19:16:25.886945 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 19:16:25.936040 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 19:16:25.936297 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 02 19:16:35.948235 raspberrypi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 02 19:17:02.004828 raspberrypi CRON[2368]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 02 19:17:02.005214 raspberrypi CRON[2370]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec 02 19:17:02.006941 raspberrypi CRON[2368]: pam_unix(cron:session): session closed for user root
