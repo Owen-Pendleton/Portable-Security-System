@@ -343,6 +343,12 @@ So the real evidence for pird/micd is a live run:
   1000ms`; started pid 2455 at 20:07:54.757; `hub: camd connected` at
   20:07:54.758 (**1.19 s** kill to back in service); next heartbeat
   `camd=ok`. `pss status` before: all sensors ok.
+- **PIR unplug: CUT** (Owen's call, Dec 2). Reason: the deployed unit
+  never has its PIR unplugged; time before the soak goes to IRQ vs. poll.
+  For DESIGN.md Section 0 "Cut" and EVAL Limitations: untested; from
+  reading pird (pull-up on the line), a disconnected or loose PIR wire is
+  predicted to read as motion that never ends (`ok (motion now)`, event
+  never closes). Loose PIR jumpers were seen Nov 13, so it is plausible.
 
 ## TOMORROW (Wed Dec 2): the crunch day, in this order
 1. ~~**Accuracy trials: confusion matrix.**~~ **DONE** (Dec 2):
