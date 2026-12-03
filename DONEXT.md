@@ -155,6 +155,59 @@ IRQ vs. poll method (Section 0 "Measurements still to settle", and the
 Section 9 rows). After Owen's Pi work, each one is either described as run
 or moved to "Cut" with its reason. Then remove the TODO in Section 0.
 
+## FOR BRYAN (Dec 2): corrections after re-checking the trial logs (Owen)
+Bryan, paste this section to your Claude. Checked `eval/trials-matrix.txt`
+and the EVALUATION.md draft against `eval/trials-log.txt`. 37/40 and both
+false-alarm explanations hold up. Two things need fixing, plus two
+suggestions.
+
+**1. Trial 4 was missed because of the 5 s window, not the decay rule.**
+Affects trials-matrix.txt note (a), EVALUATION.md lines 37-40 and 168, and
+the FINDINGS entry "Doors are mostly missed by the decay rule". The door
+sound *passed* the decay rule; the PIR fired too late:
+```
+20:02:37.711  tune: impulse? flux z=29.2 (k_imp 6), 7/8 bands, fell 11 dB in 120 ms -> YES
+20:02:43.059  pird: edge rise          <- 5.35 s after the counted door sound
+20:02:46.752  pird: edge rise
+20:02:49.635  pird: edge rise          <- last edge of event 26
+20:02:55.462  tune: impulse? flux z=25.0 (k_imp 6), 7/8 bands, fell 11 dB in 100 ms -> YES
+                                       <- 5.83 s after the last edge
+20:03:25.592  hub: event 26 closed: MOTION_ONLY dur=23.0s edges=3 images=0
+```
+The paper log puts trial 4 at 20:02:37, matching the z=29.2 impulse. Both
+counted door sounds fell just outside `--t-co-ms=5000`. Some other sounds
+in the event did fail decay (20:02:48.662 fell 7 dB; 20:02:50.862 printed
+"fell only 10 dB"), but the main cause is the window. Suggested wording:
+"The door sound was counted, but the PIR's first edge came 5.35 s later,
+just outside the 5 s window." A wider window might catch this, but that is
+untested and would also widen the room for phantom-tick false alarms.
+Side note: `fell only 10 dB in 140 ms -> no (needs 10 dB)` is probably the
+printout rounding e.g. 9.7 dB; worth knowing before quoting it.
+
+**2. Second log gap: 19:46:33 to 19:57:32 (659 s, no lines at all).**
+trials-matrix.txt lists only 19:25:05 to 19:38:58. No trial falls in it,
+but it matters for the phantom tick: of the 48 ticks expected from
+19:39:24 to 21:14:11, 34 are in the log (each within 0.1 s of the 121 s
+timing). Missing: 7 in this gap (not recorded, not proven absent), and 7
+during long-scene trials (20:13:41, 20:15:42, 20:19:44, 20:25:47, 20:27:48,
+20:31:50, 20:39:54) where real PIR edges were already happening seconds
+either side. The early ticks (19:17:14.067, 19:19:15.072, 19:21:16.111,
+19:23:17.084) jitter ~40 ms; the later ones are steady to a few ms, so the
+timing changed somewhere in 19:23-19:39.
+
+**3. Phantom tick check: adding a dome-cover test.** During step 2 (pss
+stopped, `gpiomon GPIO17`), one 5-minute run with the PIR dome covered by a
+cup or cardboard. Pulses stop = thermal/optical (lab full of PCs and
+vents); pulses continue = electrical/radio. Touches no wiring.
+
+**4. IRQ vs. poll option (b) probably won't work.** The GPIO character
+device lets only one process request a line at a time (a second request
+gets EBUSY), so gpiomon can't watch GPIO17 while pird holds it. From how
+the interface works; not tested on our Pi. Owen is choosing between (a) and
+(c). For (a), pird may need no code change: it already logs a ms wall-clock
+timestamp per edge, comparable with a loopback tool's toggle times on the
+same Pi.
+
 ## TOMORROW (Wed Dec 2): the crunch day, in this order
 1. ~~**Accuracy trials: confusion matrix.**~~ **DONE** (Dec 2):
    `eval/trials-matrix.txt`, 37/40 correct, 1 missed entry (trial 4), 2
