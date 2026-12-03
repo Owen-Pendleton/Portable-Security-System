@@ -49,10 +49,10 @@ board. Look only; **do not unplug the ribbon** (never with power on).
 **4. Commit and push:** `M5: README blanks filled from the Pi`.
 
 ## TOMORROW (Wed Dec 2): the crunch day, in this order
-1. **Accuracy trials: confusion matrix.** Owen types the paper log into
-   `eval/trials-paper.txt` (trial number, case, start time, notes) and
-   pushes it. Bryan's session matches each trial with `eval/trials-events.txt`
-   and `eval/trials-log.txt`.
+1. ~~**Accuracy trials: confusion matrix.**~~ **DONE** (Dec 2):
+   `eval/trials-matrix.txt`, 37/40 correct, 1 missed entry (trial 4), 2
+   false alarms (trials 25, 30), both caused by a phantom PIR pulse every
+   121 s (see that file). Paper log typed in `eval/trials-paper.txt`.
 2. **Owen: `make asan` on the Pi** (5 min). pird and micd don't build on the
    lab machines, so no sanitizer or valgrind has ever run on them.
 3. **kill -9 test** at the Pi (Pi step 7): `kill -9` camd, expect

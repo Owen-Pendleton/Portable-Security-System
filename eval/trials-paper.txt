@@ -1,0 +1,50 @@
+Accuracy trials, paper log (Bryan + Owen, 2026-12-01 evening)
+Typed from the sheet written during the trials (accuracy-tests.pdf).
+Times on the sheet are 12-hour; 7:44 = 19:44, 8:00 = 20:00, 9:13 = 21:13.
+Start times are hand-written and approximate (some to the minute only).
+The case name is written on the first trial of each block.
+
+Trial  Case            Start     Notes
+ 1     Door opening    19:44:00
+ 2     Door opening    20:00
+ 3     Door opening    20:01:12
+ 4     Door opening    20:02:37
+ 5     Door opening    20:03:57
+ 6     Door opening    20:05:10
+ 7     Door opening    20:06:19
+ 8     Door opening    20:07:38
+ 9     Door opening    20:08:59
+10     Door opening    20:10:04
+11     Long scene      20:11:52
+12     Long scene      20:14:55
+13     Long scene      20:17
+14     Long scene      20:20
+15     Long scene      20:23
+16     Long scene      20:26     vents turn on in the room
+17     Long scene      20:30
+18     Long scene      20:33
+19     Long scene      20:36
+20     Long scene      20:39
+21     Door jiggling   20:43
+22     Door jiggling   20:44
+23     Door jiggling   20:45
+24     Door jiggling   20:46
+25     Door jiggling   20:47
+26     Knocking        20:49
+27     Knocking        20:50
+28     Knocking        20:51
+29     Knocking        20:52
+30     Knocking        20:53
+31     Silence         20:55
+32     Silence         20:57
+33     Silence         20:59
+34     Silence         21:01
+35     Silence         21:03
+36     Silence         21:05
+37     Silence         21:07
+38     Silence         21:09
+39     Silence         21:11
+40     Silence         21:13
+
+Not trials: the 19:17 attempt (old mic spot, test run) and ENTRY #23 at
+19:45 (our check visit, disarmed as owner).

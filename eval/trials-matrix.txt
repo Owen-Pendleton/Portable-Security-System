@@ -1,0 +1,79 @@
+Accuracy trials: each trial matched to the system's events (2026-12-01)
+Sources: trials-paper.txt (what we did), trials-events.txt (`pss events`),
+trials-log.txt (journal). Thresholds k_imp=6, k_voice=3; mic ~17 ft from
+the door; --tune on. Matched 2026-12-02 (Bryan's Claude session).
+
+"Alert" = the system logged an ENTRY (motion + a counted sound within 5 s)
+and took photos. Trials 1-20: someone entered. Trials 21-40: nobody did.
+
+CONFUSION MATRIX (40 trials)
+                          Alert    No alert
+  Someone entered (20)      19        1
+  Nobody entered  (20)       2       18
+
+  Correct: 37/40 (92.5 %)   Entries caught: 19/20 (95 %)
+  Alerts that were real: 19/21 (90.5 %)
+
+PER TRIAL
+Trial Case           Start     Event(s)                      Result
+ 1    Door opening   19:44:00  ENTRY #22 19:44:03, 19 imgs    caught
+ 2    Door opening   20:00     ENTRY #24 20:00:05, 18 imgs    caught
+ 3    Door opening   20:01:12  ENTRY #25 20:01:12, 18 imgs    caught
+ 4    Door opening   20:02:37  MOTION #26 20:02:32, 0 imgs    MISSED (a)
+ 5    Door opening   20:03:57  ENTRY #27 confirmed 20:04:11   caught (c)
+ 6    Door opening   20:05:10  ENTRY #28 20:05:08, 18 imgs    caught
+ 7    Door opening   20:06:19  ENTRY #29 20:06:15, 19 imgs    caught
+ 8    Door opening   20:07:38  ENTRY #30 20:07:38, 18 imgs    caught
+ 9    Door opening   20:08:59  ENTRY #31 confirmed 20:09:04   caught
+10    Door opening   20:10:04  #31 still open: repeat burst  caught (b)
+                               2 at 20:10:04, 19 more imgs
+11    Long scene     20:11:52  ENTRY #32 confirmed 20:11:57   caught (c)
+12    Long scene     20:14:55  ENTRY #33 confirmed 20:15:01   caught
+13    Long scene     20:17     ENTRY #34 confirmed 20:17:55   caught (c)
+14    Long scene     20:20     ENTRY #35 confirmed 20:20:55   caught
+15    Long scene     20:23     ENTRY #36 confirmed 20:24:00   caught (c)
+16    Long scene     20:26     ENTRY #37 confirmed 20:26:58   caught
+17    Long scene     20:30     ENTRY #38 confirmed 20:30:08   caught (c)
+18    Long scene     20:33     ENTRY #39 confirmed 20:33:12   caught
+19    Long scene     20:36     ENTRY #41 confirmed 20:37:01   caught
+                               (MOTION #40 at 20:35:52 = phantom tick)
+20    Long scene     20:39     ENTRY #42 confirmed 20:39:43   caught
+21    Door jiggling  20:43     #43 sound 20:43:27, MOTION     correct
+22    Door jiggling  20:44     SOUND #44 20:44:31             correct
+23    Door jiggling  20:45     #45 sound 20:45:40, MOTION     correct
+24    Door jiggling  20:46     SOUND #46 20:46:40             correct
+25    Door jiggling  20:47     ENTRY #47 confirmed 20:47:58   FALSE ALARM (d)
+26    Knocking       20:49     SOUND #48 20:49:03             correct
+27    Knocking       20:50     MOTION #49 20:49:59 (tick)     correct
+28    Knocking       20:51     #50 sound 20:51:21, MOTION     correct
+29    Knocking       20:52     SOUND #51 20:52:35             correct
+30    Knocking       20:53     ENTRY #52 confirmed 20:54:01   FALSE ALARM (d)
+31-40 Silence        20:55-    MOTION #53-#62, one every      correct (no
+                     21:13     121 s, 1 edge, 0 imgs (tick)   alert)
+
+NOTES
+(a) Trial 4: sound and motion were not counted within 5 s of each other,
+    so MOTION only. Most likely the door sound failing the decay rule
+    (must fall 10 dB within 140 ms); see DONEXT.md findings.
+(b) Trial 10: trial 9's event (#31) was still open (motion continued), so
+    no separate ENTRY. The event's repeat burst photographed it. Counted
+    as caught; it was not independent of trial 9.
+(c) The event was opened by a phantom PIR tick (below) a few seconds
+    before the person arrived; the real entry then confirmed it.
+    Harmless.
+(d) Both false alarms = hallway sound + a phantom PIR tick within 5 s:
+    #47: sound 20:47:48.9, tick 20:47:58.658 ("sound -1.7s from motion")
+    #52: sound 20:53:48.6, tick 20:54:01.658 ("sound -1.3s from motion")
+    The door was never opened. Without the tick: 0 false alarms.
+
+PHANTOM PIR TICK
+GPIO17 shows a real 0.46 s pulse (same width as every real PIR pulse)
+every 121.000 s, phase-locked to the millisecond (.656-.660 s) from
+19:39:24 to 21:14:11, and continuing unchanged through the ~19:40:46
+service restart (one fired during pird's 60 s warm-up). The same ~121 s
+pattern appears earlier (19:17:14, 19:19:15, 19:21:16, 19:23:17; events
+#19, #20) at a different phase. Nothing in our code runs on a 121 s
+timer (heartbeats are 5 s), so the source is outside our program. It
+is not yet explained; Pi evidence (full journal at the tick times,
+`gpiomon GPIO17` with the service stopped) is needed before any fix.
+The log has a gap from 19:25:05 to 19:38:58 (no lines at all).
