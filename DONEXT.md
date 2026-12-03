@@ -10,7 +10,7 @@ Strike each line when done. "EVAL" = EVALUATION.md.
 | Owen's result | Then update |
 |---|---|
 | ~~**Phantom tick, corrected**~~ **DONE** (Dec 2, from `eval/pir-tick-summary.txt`) | ~~EVAL Section 6 and Limitations; trials-matrix; PROMPTLOG episode 3 facts~~. **Still open:** Bryan replaces "Pi check isn't finished yet..." in his episode 3 judgment; Wi-Fi state decided together at soak start (Owen suggests off) |
-| **IRQ vs. poll** | EVAL Section 3 (method, data, conclusion) and Section 2 (latency under load); DESIGN.md Section 0 "Measurements still to settle" and the Section 9 B rows |
+| **IRQ vs. poll**: AFTER the soak (Owen, Dec 2). Must need NO code change (soaked build = submitted build), i.e. the bound+CPU method with the existing poll mode; a loopback method needing new pird code would have had to land before the freeze | EVAL Section 3 (method, data, conclusion) and Section 2 (latency under load); DESIGN.md Section 0 "Measurements still to settle" and the Section 9 B rows |
 | ~~**kill -9** (camd)~~ **DONE** (Dec 2) | ~~EVAL Section 5 row + log excerpt; DESIGN.md Section 6 line matches~~. Only camd, once: listed as reduced in DESIGN Section 0 (Bryan, Dec 2). Optional if Pi time: kill pird/micd/hub once each before the soak |
 | ~~**`make asan` on the Pi**~~ **DONE** (Dec 2) | ~~EVAL Section 9~~ (incl. the live sanitized run, since `make asan` doesn't cover real pird/micd) |
 | ~~**README blanks**~~ **DONE** (Dec 2) | ~~re-read README.md~~: no [CONFIRM] left. apt list still not checked against the Pi |
