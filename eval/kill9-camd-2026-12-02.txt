@@ -1,0 +1,8 @@
+Dec 02 20:07:28.064785 raspberrypi supervisor[2436]: 2026-12-02 20:07:28.064 hub: hb: up=65s pird=ok camd=ok micd=ok edges=0 events=0 bursts=0 cam_fail=0 mic_frames=3297 impulses=3 voices=1 imp_zmax=27.0 voice_zmax=11.9
+Dec 02 20:07:53.572940 raspberrypi supervisor[2436]: 2026-12-02 20:07:53.572 hub: camd disconnected (EOF)
+Dec 02 20:07:53.573261 raspberrypi supervisor[2433]: 2026-12-02 20:07:53.572 sup: camd killed by signal 9, restart #1 in 1000ms
+Dec 02 20:07:54.757689 raspberrypi supervisor[2433]: 2026-12-02 20:07:54.757 sup: started camd pid 2455
+Dec 02 20:07:54.758287 raspberrypi supervisor[2455]: 2026-12-02 20:07:54.758 camd: start pid=2455 clips=/var/lib/pss/clips rpicam=rpicam-still 1296x972
+Dec 02 20:07:54.758287 raspberrypi supervisor[2455]: 2026-12-02 20:07:54.758 camd: connected to hub
+Dec 02 20:07:54.758571 raspberrypi supervisor[2436]: 2026-12-02 20:07:54.758 hub: camd connected (pid 2455)
+Dec 02 20:08:29.064218 raspberrypi supervisor[2436]: 2026-12-02 20:08:29.064 hub: hb: up=126s pird=ok camd=ok micd=ok edges=0 events=0 bursts=0 cam_fail=0 mic_frames=6347 impulses=11 voices=2 imp_zmax=17.5 voice_zmax=5.6

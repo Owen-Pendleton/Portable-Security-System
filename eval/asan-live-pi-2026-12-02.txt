@@ -1,0 +1,89 @@
+2026-12-02 19:58:30.204 sup: start pid=2355 config=deploy/pss.conf children=4, cleaned 0 stale children
+2026-12-02 19:58:30.205 sup: started hub pid 2357 (first start)
+2026-12-02 19:58:30.207 sup: started camd pid 2358 (first start)
+2026-12-02 19:58:30.208 sup: started pird pid 2359 (first start)
+2026-12-02 19:58:30.210 sup: started micd pid 2360 (first start)
+2026-12-02 19:58:30.223 camd: start pid=2358 clips=/tmp/pss-asan/data/clips rpicam=rpicam-still 1296x972
+2026-12-02 19:58:30.223 hub: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:58:30.225 camd: hub /tmp/pss-asan/run/hub.sock unreachable (No such file or directory); retrying
+2026-12-02 19:58:30.225 hub: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:58:30.226 hub: boot #1 recorded; next event id 1
+2026-12-02 19:58:30.226 hub: arm: DISARMED (restored)
+2026-12-02 19:58:30.226 hub: start pid=2357 data=/tmp/pss-asan/data sock=/tmp/pss-asan/run/hub.sock quiet=30000ms burst=20x500ms k_imp=6 k_voice=3 warmup=250 t_co=5000ms reburst=60000ms cap=300000ms
+2026-12-02 19:58:30.235 pird: start pid=2359 chip=/dev/gpiochip0 line=17 mode=irq level=0; warm-up, edges ignored until T+60s
+2026-12-02 19:58:30.236 pird: button line=27 level=1 debounce=20ms (kernel+software), no warm-up
+2026-12-02 19:58:30.236 pird: connected to hub
+2026-12-02 19:58:30.236 hub: pird connected (pid 2359)
+2026-12-02 19:58:30.249 micd: start pid=2360 device=plughw:CARD=Snowball 44100 Hz mono, hop 882 / window 1024
+2026-12-02 19:58:30.249 micd: connected to hub
+2026-12-02 19:58:30.249 hub: micd connected (pid 2360)
+2026-12-02 19:58:30.475 camd: connected to hub
+2026-12-02 19:58:30.475 hub: camd connected (pid 2358)
+2026-12-02 19:58:36.226 hub: hb: up=5s pird=ok camd=ok micd=ok edges=0 events=0 bursts=0 cam_fail=0 mic_frames=297 impulses=0 voices=0 imp_zmax=2.2 voice_zmax=0.9
+2026-12-02 19:58:56.054 hub: voice: speech bands z=6.0, 20 of the last 100 frames
+2026-12-02 19:58:56.155 hub: impulse: flux z=9.5, decayed within 140 ms
+2026-12-02 19:59:07.306 hub: voice: speech bands z=3.8, 20 of the last 100 frames
+2026-12-02 19:59:08.456 hub: voice: speech bands z=3.0, 20 of the last 100 frames
+2026-12-02 19:59:08.706 hub: voice: speech bands z=4.4, 20 of the last 100 frames
+2026-12-02 19:59:10.556 hub: voice: speech bands z=3.2, 20 of the last 100 frames
+2026-12-02 19:59:10.856 hub: voice: speech bands z=3.2, 20 of the last 100 frames
+2026-12-02 19:59:11.106 hub: voice: speech bands z=3.5, 20 of the last 100 frames
+2026-12-02 19:59:30.235 pird: warm-up over, armed (line level=0)
+2026-12-02 19:59:36.226 hub: hb: up=65s pird=ok camd=ok micd=ok edges=0 events=0 bursts=0 cam_fail=0 mic_frames=3297 impulses=1 voices=7 imp_zmax=12.4 voice_zmax=7.6
+2026-12-02 19:59:38.731 pird: edge rise lat=38us
+2026-12-02 19:59:39.187 pird: edge fall lat=35us
+2026-12-02 19:59:42.816 pird: edge rise lat=37us
+2026-12-02 19:59:43.109 hub: impulse: flux z=40.9, decayed within 140 ms
+2026-12-02 19:59:43.272 pird: edge fall lat=40us
+2026-12-02 19:59:44.859 hub: impulse: flux z=11.0, decayed within 140 ms
+2026-12-02 19:59:45.060 hub: voice: speech bands z=4.8, 20 of the last 100 frames
+2026-12-02 19:59:45.159 hub: impulse: flux z=6.3, decayed within 140 ms
+2026-12-02 19:59:45.615 pird: edge rise lat=28us
+2026-12-02 19:59:46.071 pird: edge fall lat=32us
+2026-12-02 19:59:47.760 hub: impulse: flux z=35.9, decayed within 140 ms
+2026-12-02 19:59:53.689 pird: edge rise lat=37us
+2026-12-02 19:59:54.146 pird: edge fall lat=37us
+2026-12-02 19:59:54.624 pird: button fall lat=23us +84388995us press #1
+2026-12-02 19:59:54.624 hub: arm button press #1
+2026-12-02 19:59:54.624 hub: arm: DISARMED -> EXIT_DELAY (button)
+2026-12-02 19:59:54.624 hub: arm: LED blink (not wired yet)
+2026-12-02 19:59:54.928 pird: button rise lat=22us +303996us (release)
+2026-12-02 19:59:55.211 hub: impulse: flux z=7.6, decayed within 140 ms
+2026-12-02 20:00:12.062 hub: impulse: flux z=20.7, decayed within 140 ms
+2026-12-02 20:00:12.144 pird: edge rise lat=38us
+2026-12-02 20:00:12.600 pird: edge fall lat=34us
+2026-12-02 20:00:12.860 micd: snd_pcm_readi: No such device; exit 3
+2026-12-02 20:00:12.866 micd: snd_pcm_close: No such device
+2026-12-02 20:00:12.866 hub: micd disconnected (EOF)
+2026-12-02 20:00:12.876 sup: micd exited 3 (device gone), retry in 30000ms
+2026-12-02 20:00:16.222 pird: edge rise lat=39us
+2026-12-02 20:00:16.679 pird: edge fall lat=37us
+2026-12-02 20:00:36.226 hub: hb: up=125s pird=ok camd=ok micd=absent edges=12 events=0 bursts=0 cam_fail=0 mic_frames=5127 impulses=7 voices=8 imp_zmax=0.0 voice_zmax=0.0
+2026-12-02 20:00:42.955 sup: started micd pid 2370
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+2026-12-02 20:00:42.970 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+2026-12-02 20:00:42.976 sup: micd exited 3 (device gone), retry in 30000ms
+2026-12-02 20:00:55.226 hub: arm: EXIT_DELAY -> ARMED (exit delay over)
+2026-12-02 20:00:55.226 hub: arm: LED off (not wired yet)
+2026-12-02 20:01:05.251 pird: edge rise lat=31us
+2026-12-02 20:01:05.251 hub: event 1 opened (PIR rise)
+2026-12-02 20:01:05.707 pird: edge fall lat=39us
+2026-12-02 20:01:08.180 pird: edge rise lat=41us
+2026-12-02 20:01:08.637 pird: edge fall lat=38us
+2026-12-02 20:01:13.205 sup: started micd pid 2381
+2026-12-02 20:01:13.230 micd: start pid=2381 device=plughw:CARD=Snowball 44100 Hz mono, hop 882 / window 1024
+2026-12-02 20:01:13.231 micd: connected to hub
+2026-12-02 20:01:13.231 hub: micd connected (pid 2381)
+2026-12-02 20:01:37.226 hub: hb: up=186s pird=ok camd=ok micd=ok edges=16 events=0 bursts=0 cam_fail=0 mic_frames=6324 impulses=7 voices=8 imp_zmax=0.0 voice_zmax=0.0
+2026-12-02 20:01:39.226 hub: event 1 closed: MOTION_ONLY dur=3.4s edges=2 images=0 audio-offline
+2026-12-02 20:01:42.257 sup: signal 15, stopping children
+2026-12-02 20:01:42.257 camd: signal 15, exiting (bursts=0 failures=0)
+2026-12-02 20:01:42.257 pird: signal 15, exiting (forwarded=16 presses=1 bounces=0 dropped=0)
+2026-12-02 20:01:42.257 micd: signal 15, exiting (frames=1450 xruns=0 overflow=0)
+2026-12-02 20:01:42.257 hub: signal 15, shutting down
+2026-12-02 20:01:42.257 hub: exit 0
+2026-12-02 20:01:42.263 sup: camd stopped (exit 0)
+2026-12-02 20:01:42.264 sup: pird stopped (exit 0)
+2026-12-02 20:01:42.266 sup: hub stopped (exit 0)
+2026-12-02 20:01:42.302 sup: micd stopped (exit 0)
+2026-12-02 20:01:42.305 sup: exit 0
