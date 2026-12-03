@@ -48,6 +48,53 @@ board. Look only; **do not unplug the ribbon** (never with power on).
 
 **4. Commit and push:** `M5: README blanks filled from the Pi`.
 
+## FOR OWEN (Dec 2): phantom PIR pulse check, BEFORE the soak (~25 min)
+Owen, paste this section to your Claude too. Background in
+`eval/trials-matrix.txt` (section "PHANTOM PIR TICK"). In short: during
+last night's trials GPIO17 got a 0.46 s pulse **every 121.0 s, like a
+clock**, with nobody moving. Our code has no 121 s timer and the rhythm
+didn't change when the service restarted, so the cause is outside our
+program. It caused both false alarms in the trials (37/40). If it is
+still there, the 48 h soak fills with fake MOTION events. **No code
+changes for this** (team rule: Pi evidence first, then a plan).
+
+Do this with **nobody moving in front of the PIR** (sit behind it or
+leave the room). Each test needs 5 minutes so at least 2 ticks can show.
+
+**1. Save the full system journal at two tick times from last night**
+(not just pss: we want to see what else on the Pi happened then):
+```sh
+journalctl --since "2026-12-01 20:56:00" --until "2026-12-01 20:56:05" -o short-precise > ~/tick-journal.txt
+journalctl --since "2026-12-01 21:02:03" --until "2026-12-01 21:02:08" -o short-precise >> ~/tick-journal.txt
+```
+(The ticks were at 20:56:02.657 and 21:02:05.657.)
+
+**2. Stop our system and watch the PIR wire alone, 5 min:**
+```sh
+sudo systemctl stop pss
+date; timeout 300 gpiomon GPIO17 | tee ~/tick-gpiomon-stopped.txt
+```
+Pulses about 121 s apart = the source is not our program at all.
+
+**3. Only if step 2 showed the ticks**, repeat step 2 once per change,
+5 min each, saving to a new file each time (`~/tick-gpiomon-<what>.txt`):
+- **Mic unplugged** (the USB mic is safe to unplug; PIR and camera: do
+  not touch). Plug it back in after.
+- **Chargers, phones, laptops moved away** (2 m or more from the PIR and
+  its wires). Write down what was near it.
+- **PIR wires:** look only. Note if any jumper is loose; don't rewire.
+
+Stop at the first change that makes the ticks go away and write down
+which one it was.
+
+**4. Restart our system:** `sudo systemctl start pss`, then `pss status`.
+
+**5. Copy the files into `eval/` as `pir-tick-*.txt`, commit
+`M5: PIR phantom tick check on the Pi`, push, and tell Bryan the result.**
+If the ticks are gone after a change that's safe to keep (e.g. a charger
+moved), keep it that way for the soak. If nothing makes them go away,
+start the soak anyway: it becomes a known limitation in EVALUATION.md.
+
 ## TOMORROW (Wed Dec 2): the crunch day, in this order
 1. ~~**Accuracy trials: confusion matrix.**~~ **DONE** (Dec 2):
    `eval/trials-matrix.txt`, 37/40 correct, 1 missed entry (trial 4), 2
