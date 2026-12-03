@@ -39,7 +39,7 @@ numbering).
 - **Camera:** connect the ribbon to the Pi's camera connector (contacts
   facing the right way, latch closed). **Never unplug the camera ribbon
   while the Pi is powered**: it can damage the camera or the Pi.
-  **[CONFIRM: which connector, CAM0 or CAM1?]**
+  Use the connector printed **CAM/DISP 0** on the board.
 - **Microphone:** any USB port. It is safe to unplug and replug while
   the system runs (the system reports it and recovers).
 - **PIR:** leave its two knobs at factory settings. Unplug it only at
@@ -50,10 +50,10 @@ numbering).
 
 ## 3. Set up the Pi (once)
 
-1. Flash Raspberry Pi OS with Raspberry Pi Imager. **[CONFIRM: release,
-   e.g. "Raspberry Pi OS (64-bit), Trixie". It must ship libgpiod 2.0 or
-   newer.]** In the Imager settings, set a user name and password and
-   enable SSH.
+1. Flash Raspberry Pi OS based on Debian 13 (Trixie) with Raspberry Pi
+   Imager (our Pi: `Debian GNU/Linux 13 (trixie)`, libgpiod 2.2.1; the
+   OS must ship libgpiod 2.0 or newer). In the Imager settings, set a
+   user name and password and enable SSH.
 2. Boot the Pi and log in (keyboard + screen, or SSH).
 3. Install the build tools and libraries:
    ```sh
@@ -73,8 +73,8 @@ numbering).
    gpiomon --bias=pull-up GPIO27   # button: "falling" on press, "rising" on release
    timedatectl                     # RTC: "RTC time" should be set
    ```
-   **[CONFIRM: does the OV5647 need `dtoverlay=ov5647` in
-   `/boot/firmware/config.txt`, or does auto-detect find it?]**
+   The OV5647 is detected automatically (`camera_auto_detect=1`, the
+   default in `/boot/firmware/config.txt`); no `dtoverlay` line is needed.
 
 ## 4. Build and test
 
