@@ -322,6 +322,28 @@ Full write-up with every run and clock time: `eval/pir-tick-summary.txt`.
   Ethernet, hotspot cut, costs nothing, and it is the one change that
   coincided with the pulses stopping). Decide together at soak start.
 
+## FOR BRYAN (Dec 2): ASan on the Pi and kill -9 results (Owen)
+**`make asan` does NOT cover pird or micd, on any machine.** `Makefile:90`
+`TEST_PROGS` is hub, camd, pss, supervisor, fake_child; `tests/test_e2e.c`
+plays pird and micd itself over the hub socket (the Pi run's "pird
+connected (pid 1991)" and "micd connected (pid 1991)" are the test process).
+`make asan` on the Pi: all tests passed, no reports (output not committed).
+So the real evidence for pird/micd is a live run:
+- **ASan+UBSan live run** (`eval/asan-live-pi-2026-12-02.txt`): all four
+  daemons built with `-fsanitize=address,undefined -fno-sanitize-recover=all`
+  (`make BUILD=build-asan SAN=...`, no code change), run under
+  `build-asan/supervisor` with `PSS_DATA_DIR`/`PSS_RUN_DIR` in /tmp,
+  19:58:30-20:01:42 (**~3 min 12 s**). Exercised: PIR (pird forwarded=16),
+  arm button (presses=1), sound, and a **mic unplug** (micd exit 3 "device
+  gone" at 20:00:12.860, restarted pid 2381 at 20:01:13 after replug).
+  Stopped with SIGTERM: every child and the supervisor logged `exit 0`, so
+  LeakSanitizer ran at exit. **No sanitizer reports.**
+- **kill -9 camd** (`eval/kill9-camd-2026-12-02.txt`, Pi step 7): camd pid
+  2437 killed at 20:07:53.572; `sup: camd killed by signal 9, restart #1 in
+  1000ms`; started pid 2455 at 20:07:54.757; `hub: camd connected` at
+  20:07:54.758 (**1.19 s** kill to back in service); next heartbeat
+  `camd=ok`. `pss status` before: all sensors ok.
+
 ## TOMORROW (Wed Dec 2): the crunch day, in this order
 1. ~~**Accuracy trials: confusion matrix.**~~ **DONE** (Dec 2):
    `eval/trials-matrix.txt`, 37/40 correct, 1 missed entry (trial 4), 2
