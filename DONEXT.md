@@ -4,6 +4,83 @@ Read CLAUDE.md, M4-Status.md and this file before starting. `git pull` first.
 M5 is due **Wed Dec 9**; demos Dec 9-16 in CSB120. **Demo signup closes
 Sun Dec 6** (link in the TPD3 announcement).
 
+## SOAK START CHECKLIST (both, at the Pi, tonight Dec 2)
+The 48 h soak is "the test suite of last resort" (CLAUDE.md) and the build
+we demo. A bad start costs two days, so do every step, in order, and paste
+the output of each into `eval/soak-start-2026-12-02.txt`.
+
+**Before: code freeze.** Everything that changes code (Owen's IRQ/poll
+method if it needs a pird change) is merged and pushed first. After step 2,
+**no code changes until the soak ends** (docs and `eval/` files are fine).
+
+1. **Lab machine (Bryan): green state.** `git pull`, then `make && make test
+   && make asan && make netcheck` all pass. Owen: `make asan` on the Pi too.
+2. **Record the freeze commit:** `git log --oneline -1`. This exact commit
+   is the soak build and the demo build.
+3. **Pi: same commit, clean tree, fresh build.**
+   ```sh
+   cd ~/pss          # or wherever the Pi's clone is
+   git status        # must say "nothing to commit"; if deploy/pss.conf
+                     # still has --tune: git checkout deploy/pss.conf
+   git pull && git log --oneline -1    # must match step 2
+   make
+   ```
+4. **Make sure the logs survive 48 h.** Last night's journal entries were
+   gone (`eval/pir-tick-journal.txt`: "-- No entries --"), so check:
+   ```sh
+   journalctl --list-boots | tail -3   # only 1 boot listed = journal is NOT kept
+   ```
+   If only one boot is listed, make it persistent (one time):
+   ```sh
+   sudo mkdir -p /var/log/journal
+   sudo systemd-tmpfiles --create --prefix /var/log/journal
+   sudo systemctl restart systemd-journald
+   ```
+   **And keep a second copy regardless** (survives journal rotation):
+   ```sh
+   nohup journalctl -u pss -f -o short-precise > ~/soak-2026-12-02.log 2>&1 &
+   ```
+5. **Restart the service on the new build** (this is the soak start):
+   ```sh
+   sudo systemctl restart pss
+   date                               # write down: SOAK START
+   systemctl status pss | head -5     # active (running)
+   ```
+6. **Check it after 60 s** (PIR warm-up): `build/pss status`. All four
+   lines ok (System running, Motion, Camera, Microphone).
+7. **Arm it** (team decision; recommended: armed, so the soak runs the
+   system doing its real job, including camera bursts and the clip quota):
+   press the button, `pss status` shows EXIT_DELAY, then ARMED after 60 s.
+8. **Wait for the first hourly soak line** (1 h after step 5):
+   `journalctl -u pss | grep "soak:" | tail -1`. If it's there, the soak
+   is recording. Paste it into the start file.
+9. **Commit `eval/soak-start-2026-12-02.txt`** (`M5: soak started`) and
+   write the start time and commit at the top of DONEXT.md.
+
+**Wi-Fi:** keep the radio in whatever state Owen's tick test ends up
+recommending, and write that state in the start file.
+
+**During the soak, do NOT:** restart the service, reboot, unplug anything
+except the planned mic test, run `make` on the Pi, or `git pull` on the Pi.
+Looking is fine: `pss status`, `pss events`, `journalctl`.
+
+**Thursday: the injected fault (required).** Someone at the Pi: unplug the
+USB mic for **10 minutes**. Save `pss status` at the start, middle and end,
+and the journal lines (`micd ... exit 3`, `sup: micd exited 3 ...`, the
+restart when it's back) into `eval/soak-mic-unplug-2026-12-03.txt`.
+Write the exact unplug and replug times. (The PIR and camera: never.)
+
+**Friday evening (48 h after start): end and save.**
+```sh
+date
+journalctl -u pss --since "<SOAK START>" -o short-precise > ~/soak-journal-full.log
+build/pss events > ~/soak-events.txt
+```
+Copy `~/soak-2026-12-02.log`, `~/soak-journal-full.log` and
+`~/soak-events.txt` into `eval/` **unedited** (the spec: "raw, unedited
+logs"). Bryan's session then writes the soak section and the RSS/CPU plot
+in EVALUATION.md from the hourly `soak:` lines.
+
 ## FOR OWEN (Dec 2): fill in the README blanks (about 5 min, at the Pi)
 Bryan's session wrote README.md (setup from a blank Pi, wiring, build,
 use). It has 3 spots marked **[CONFIRM: ...]** plus a package list that
