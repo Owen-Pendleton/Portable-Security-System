@@ -305,6 +305,23 @@ the interface works; not tested on our Pi. Owen is choosing between (a) and
 timestamp per edge, comparable with a loopback tool's toggle times on the
 same Pi.
 
+## FOR BRYAN (Dec 2): phantom tick result, corrected (Owen)
+Full write-up with every run and clock time: `eval/pir-tick-summary.txt`.
+- **Cause NOT found.** Pulses continued with pss stopped, dome covered, and
+  mic unplugged, so it is not our software, not heat/IR, not the mic.
+- **It stopped between 18:34 and 18:40 on Dec 2** and did not come back in
+  ~1 h of watching (WiFi on or off, after a reboot: one stray pulse, not on
+  the 121 s rhythm).
+- **16848c2's "caused by WiFi radio" is wrong.** The "radio on" files are
+  empty because pss was running and held GPIO17 (EBUSY). WiFi went off
+  inside the 18:34-18:40 window, but WiFi on again gave no pulses, so it is
+  undecided.
+- For EVAL Section 6 and Limitations: source outside our program, not
+  identified, gone since Dec 2 ~18:40; the soak log is the monitor.
+- Soak checklist "Wi-Fi" line: Owen's suggestion is **WiFi off** (Pi uses
+  Ethernet, hotspot cut, costs nothing, and it is the one change that
+  coincided with the pulses stopping). Decide together at soak start.
+
 ## TOMORROW (Wed Dec 2): the crunch day, in this order
 1. ~~**Accuracy trials: confusion matrix.**~~ **DONE** (Dec 2):
    `eval/trials-matrix.txt`, 37/40 correct, 1 missed entry (trial 4), 2

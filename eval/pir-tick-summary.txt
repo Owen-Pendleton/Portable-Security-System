@@ -1,0 +1,85 @@
+Phantom PIR tick: check on the Pi (Owen, 2026-12-02, 18:00-19:45)
+Raw files: eval/pir-tick-gpiomon-*.txt (gpiomon -e both -F "%e %S" GPIO17;
+1 = rise, 2 = fall, time = seconds since boot), eval/pir-tick-journal-*.txt.
+
+RESULT: CAUSE NOT FOUND. The 121 s pulse was present with pss stopped, with
+the PIR dome covered, and with the mic unplugged. It stopped between 18:34
+and 18:40 and has not come back (WiFi on or off, after a reboot). The
+commit message of 16848c2 ("caused by WiFi radio") is NOT supported; see
+"Correction" below.
+
+Clock conversion: first boot 17:46:09.67 (from `date` 18:14:58 with uptime
+1728.33). Checked against file mtimes: every non-empty file's mtime equals
+its last pulse's computed clock time to the ms (e.g. covered: last fall
+2032.069 s = 18:20:01.74; mtime 18:20:01.74). For an empty file the mtime
+is when the run started (tee created it and never wrote).
+
+STATE CHANGES (from eval/pir-tick-journal-1800-onward.txt)
+  18:01:36  pss stopped
+  18:28:51  USB mic unplugged (usb 3-2 disconnect)
+  18:37:48  nmcli radio all off   (WiFi off)
+  18:44:30  nmcli radio all on
+  18:50:31  off / 18:50:52 on / 18:51:05 wifi off
+  18:51:19  pss started  -> gpiomon cannot get GPIO17 (EBUSY) until:
+  19:02:01  pss stopped
+  19:00:04, 19:03:38  nmcli radio wifi on (wlan0 "disconnected", i.e. on,
+            not associated, scanning)
+  19:10:19  USB mic plugged back in
+  ~19:18:57 reboot (uptime 174.319 at 19:21:51.57); WiFi on, mic in
+
+RUNS (pss stopped unless noted; nobody in front of the PIR)
+File                      Window (clock)       Conditions            Pulses
+gpiomon-stopped           ..-18:07:55          baseline              18:05:54.3, 18:07:55.3
+gpiomon-covered           ~18:15-18:20         dome covered (cloth,  18:17:59.2, 18:20:00.3
+                                               folded)
+gpiomon-nomic             ~18:30-18:35         mic unplugged         18:30:06.3, 18:32:07.2,
+                                                                     18:34:08.2
+gpiomon-noradio           18:38:35-18:43:35    WiFi off (18:37:48),  none (due 18:40:11,
+                                               mic unplugged         18:42:12)
+gpiomon-radio-on-test-    started 18:51:55     INVALID: pss held     (empty: never ran)
+  again                                        GPIO17
+gpiomon-radio-on          started 18:52:17     INVALID: pss held     (empty: never ran)
+                                               GPIO17
+gpiomon-wifi-on           19:04:14-19:09:14    WiFi on, disconnected none
+                                               mic unplugged
+gpiomon-handwarve         ~19:18:2x-19:18:32   hand waved (control)  5 pulses: PIR works
+gpiomon-after-reboot      ..-19:21:51.6        after reboot, WiFi    1 pulse 19:21:51.1
+                                               on, mic in            (0.456 s), not on the
+                                                                     old 121 s grid
+gpiomon-after-reboot-2    from 19:27:01, 10min same                  none
+gpiomon-after-reboot-3    from 19:34:25        same (may have        none
+                                               overlapped run 2)
+
+Pulse width every time: 0.454-0.456 s (same as last night's ticks and as
+real PIR pulses). Spacing: 120.95, 121.05, 120.90, 121.06 s (about +-50 ms).
+
+WHAT IS RULED OUT
+- Our software: pulses with pss stopped (runs 1-3).
+- Heat / IR in the PIR's view: pulses with the dome covered (run 2).
+- The USB mic: pulses with it unplugged (run 3).
+- Anything on the Pi logged in the journal: nothing at any pulse time in
+  journal-stopped / journal-covered (nearest: eth0 DHCP renew 18:06:25.9,
+  cron.hourly 18:17:01, logrotate 18:21:22).
+
+WHAT IS NOT DECIDED
+- WiFi. The pulses stopped somewhere between 18:34:08 (last seen) and
+  18:40:11 (first expected pulse missing in a valid run); WiFi went off at
+  18:37:48, inside that window. But WiFi on again (19:04-19:09, scanning)
+  gave no pulses, and so did WiFi on after a reboot. Either the radio
+  off/on reset something that a reboot didn't re-create, or a source
+  outside the Pi stopped at about the same time. The data can't separate
+  these.
+
+CORRECTION to 16848c2
+Its message says "caused by WiFi radio" based on the report that pulses
+came back with the radio on. The two radio-on files are empty and were
+created at 18:51:55 and 18:52:17, while pss was running (18:51:19-19:02:01)
+and holding GPIO17, so gpiomon could not run. No recorded run shows pulses
+after 18:34:08 except the single post-reboot pulse.
+
+FOR THE WRITE-UP
+- Trials (Dec 1): both false alarms (trials 25, 30) = hallway sound + this
+  pulse. Its source is outside our program; not identified; it stopped on
+  Dec 2 at about 18:35-18:40 and did not recur in ~1 h of watching.
+- The soak log is the monitor: pird logs every edge, so a returning 121 s
+  pattern (single 0.46 s pulses, ~121 s apart, no other edges) will show.
