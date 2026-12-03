@@ -30,6 +30,10 @@ the M2 design and why.
 - **Replay harness (`tools/replay`).** Thresholds were tuned live on the
   Pi instead, with `hub --tune` printing every sound's score and the
   reason it did or didn't count (session of 2026-12-01, `eval/tune-*`).
+- **PIR unplug test** (Owen, 2026-12-02). The deployed unit never has
+  its PIR unplugged, and the Pi time before the soak went to IRQ vs.
+  poll. Behaviour is predicted from the code only (Section 6) and listed
+  as a limitation in EVALUATION.md.
 - **Accuracy trials: 30 x 5 cases reduced to 10 x 4.** Time; and the
   fan-blown-curtain case was not run (no fan available), so motion from
   non-human sources is untested.
@@ -53,7 +57,7 @@ the M2 design and why.
 
 **Measurements still to settle** (TODO: this document is not final until
 these are moved to "Cut" or described as run; waiting on Owen's Pi work,
-2026-12-02): power pulls, PIR unplug, and the IRQ vs. poll method.
+2026-12-02): power pulls and the IRQ vs. poll method.
 
 ## 1. Summary
 
@@ -334,10 +338,10 @@ have them. Rows marked **not built** were in the M2 plan and cut (Section 0).
 | `micd` | crash / `kill -9` | `SIGCHLD` + `waitpid` | restart with backoff | `sup: micd killed by signal 9, restart #N in 1000ms` |
 | `micd` | ALSA overrun | `-EPIPE` | `snd_pcm_prepare`, count, continue | `micd: xrun #N recovered` |
 | `pird` | crash / hang | `SIGCHLD` / 15 s missed heartbeat | SIGKILL + restart | `sup: pird heartbeat missed 15000ms, SIGKILL` |
-| PIR | unplugged at its connector | **not built** (SUSPECT detection cut). Expected from the code, not yet checked on the Pi: the pull-up reads high, i.e. motion that never ends | an open event would not close | n/a |
+| PIR | unplugged at its connector | **not built** (SUSPECT detection cut). Expected from the code, not tested (test cut, Section 0): the pull-up reads high, i.e. motion that never ends | an open event would not close | n/a |
 | PIR | warm-up false triggers | 60 s after `pird` starts | ignore edges | `pird: edge rise ... (warm-up, ignored)` |
 | `camd` | `rpicam-still` fails | non-zero exit or 0 frames | event kept, tagged `no-images` | `hub: event N: burst M failed (status S, F frames)` |
-| `camd` | crash / `kill -9` | `SIGCHLD` | restart; stale `.tmp` removed at hub start | `sup: camd killed by signal 9, restart #N in 1000ms` |
+| `camd` | crash / `kill -9` | `SIGCHLD` | restart; stale `.tmp` removed at hub start | `sup: camd killed by signal 9, restart #1 in 1000ms`, back 1.19 s after the kill (Pi, 2026-12-02) |
 | camera | ribbon unplugged | n/a | **not a supported fault**: CSI must never be hot-unplugged | n/a |
 | `hub` | crash / `kill -9` | `SIGCHLD` | restart; recovery runs; daemons reconnect | `store: recovered events seg=N valid=R truncated_bytes=B` |
 | storage | power cut mid-write | CRC/length at startup | truncate torn tail; delete `.tmp`; close open entry as `interrupted (power lost)` | as above |
@@ -420,7 +424,7 @@ The soak and the demo run on live sensors.
 | **D: power-cut recovery** | 20 power pulls at random during clip and log writes | 0 corrupt records accepted; 0 dangling clip refs |
 | **D: write volume** | `/proc/<pid>/io`, `/sys/block/mmcblk0/stat` | < 1 GB/day at 20 entries/day |
 | **E: fault recovery** | `kill -9` each child 10×; unplug mic 10× for 10 min | detection < 1 s (crash) / < 15 s (hang); restart < 5 s; no fd growth |
-| **PIR unplug** | Detection was cut (Section 0). Unplug the PIR at its connector and record what the system does | Report the behaviour honestly as a limitation |
+| **PIR unplug** | **Cut** (Section 0): not run | Behaviour predicted from the code and reported as a limitation |
 | **Camera start latency** | PIR edge → first JPEG mtime | report distribution (~1 s expected) |
 | **Resource footprint** | hourly soak heartbeats | flat RSS (< 1 MB drift after warm-up); plotted |
 

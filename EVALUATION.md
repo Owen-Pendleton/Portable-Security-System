@@ -112,8 +112,8 @@ One row per failure mode in DESIGN.md Section 6.
 |---|---|---|---|
 | Mic unplugged (offered demo fault) | Pulled the USB mic for 90 s, then replugged (Pi, 2026-12-01) | `micd` saw the error and exited 3 within the same read; hub saw the disconnect 8 ms later; supervisor retried every 30 s without a restart storm; `pss status` showed `NOT CONNECTED (last heard 25 s ago)`, then `ok` once the mic was back | `eval/mic-unplug-*` (note: the two file names are swapped) |
 | Mic unplugged 10 min during the soak | **TODO** (during the soak) | | |
-| `kill -9` of each child | **TODO (Owen)**: `camd` at least; expected log `sup: camd killed by signal 9, restart #1 in 1000ms` | | |
-| PIR unplugged | **TODO (Owen)**. Detection was cut (DESIGN.md Section 0); we record what happens | | |
+| `kill -9` of `camd` | `kill -9` of the running `camd` with the service up (Pi, 2026-12-02 20:07:53); once, `camd` only | Supervisor saw it at once and restarted it after its 1 s backoff; `camd` was reconnected to the hub **1.19 s** after the kill; next heartbeat `camd=ok` | `eval/kill9-camd-2026-12-02.txt` |
+| PIR unplugged | **Not run** (test cut, DESIGN.md Section 0) | Predicted from the code, untested: the line has a pull-up, so it reads high, i.e. motion that never ends (Section 10) | `src/capture/pir/pird.c:85` |
 | Camera burst fails | Tested with a stand-in camera script that fails (`tests/test_e2e.c`); not injected on the Pi | Event kept, tagged `no-images` | `make test` |
 | Power cut mid-write | **TODO** on the Pi if time. Covered by tests: torn tail truncated, bad CRC stops recovery, open entry without close marked `interrupted`, `.tmp` clips deleted (`tests/test_store.c`) | | `make test` |
 | Supervisor killed | **TODO** if time | | |
@@ -126,6 +126,15 @@ Example log excerpt (mic unplug, `eval/mic-unplug-stat-2026-12-01.txt`):
 18:31:38.204 sup: micd exited 3 (device gone), retry in 30000ms
 18:32:08.358 sup: micd exited 3 (device gone), retry in 30000ms
 18:33:08.872 micd: start pid=1776 device=plughw:CARD=Snowball 44100 Hz mono
+```
+
+Log excerpt (`kill -9` of `camd`, `eval/kill9-camd-2026-12-02.txt`):
+```
+20:07:53.572 hub: camd disconnected (EOF)
+20:07:53.572 sup: camd killed by signal 9, restart #1 in 1000ms
+20:07:54.757 sup: started camd pid 2455
+20:07:54.758 hub: camd connected (pid 2455)
+20:08:29.064 hub: hb: up=126s pird=ok camd=ok micd=ok ...
 ```
 
 ## 6. Finding: phantom PIR pulse every 121 s
@@ -186,8 +195,21 @@ restart counts, RSS/CPU plot (Section 4).
 ## 9. Memory safety
 
 `make asan` (AddressSanitizer + UBSan) and `make memcheck` (valgrind) are
-clean on the lab machines for every test binary (2026-12-01). `pird` and
-`micd` only build on the Pi; **TODO (Owen): `make asan` on the Pi.**
+clean on the lab machines for every test binary (2026-12-01), and `make
+asan` passes on the Pi with no reports (2026-12-02; output not saved).
+
+**What `make asan` does not cover:** the real `pird` and `micd`. The test
+programs are `hub`, `camd`, `pss`, `supervisor` and a fake child
+(`Makefile:90`); the end-to-end test plays `pird` and `micd` itself over
+the hub socket. So on the Pi we also ran the **whole system built with
+sanitizers** (`-fsanitize=address,undefined -fno-sanitize-recover=all`,
+no code change) under the sanitized supervisor, data in /tmp, for 3 min
+12 s (2026-12-02 19:58:30-20:01:42, `eval/asan-live-pi-2026-12-02.txt`).
+It exercised the PIR (16 edges forwarded), the arm button (1 press),
+sounds, and a mic unplug and replug (`micd` exit 3, restarted at
+20:01:13). Stopped with SIGTERM: every daemon and the supervisor logged
+exit 0, so LeakSanitizer ran at exit. **No sanitizer reports.** It was a
+short run; the 48 h soak runs the normal build.
 
 ## 10. Limitations
 
@@ -209,8 +231,11 @@ Closing the loop on DESIGN.md Section 8:
 - **Phantom PIR pulses** (Section 6) can turn a hallway sound into a false
   ENTRY. Their source was not identified; they stopped on Dec 2 and our
   system has no defence against them if they return (it cannot tell a
-  real PIR pulse from a fake one of the same width). An unplugged PIR is
-  not detected either.
+  real PIR pulse from a fake one of the same width).
+- **An unplugged PIR is not detected, and was not tested** (test cut).
+  From the code, the pin's pull-up would read as motion that never ends,
+  so an open event would not close. Loose PIR jumpers were seen on Nov 13,
+  so this can happen.
 - **Images, not video:** the camera starts only once motion and sound have
   both been seen, so the first seconds of an entry can be missed, and a
   burst gives 18-19 of the 20 frames asked for.

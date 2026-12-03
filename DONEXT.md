@@ -11,14 +11,14 @@ Strike each line when done. "EVAL" = EVALUATION.md.
 |---|---|
 | ~~**Phantom tick, corrected**~~ **DONE** (Dec 2, from `eval/pir-tick-summary.txt`) | ~~EVAL Section 6 and Limitations; trials-matrix; PROMPTLOG episode 3 facts~~. **Still open:** Bryan replaces "Pi check isn't finished yet..." in his episode 3 judgment; Wi-Fi state decided together at soak start (Owen suggests off) |
 | **IRQ vs. poll** | EVAL Section 3 (method, data, conclusion) and Section 2 (latency under load); DESIGN.md Section 0 "Measurements still to settle" and the Section 9 B rows |
-| **kill -9** (camd at least) | EVAL Section 5 row + log excerpt; check the log line quoted in DESIGN.md Section 6 matches |
-| **`make asan` on the Pi** | EVAL Section 9 |
-| **README blanks** (Owen edits README.md himself) | Bryan's session re-reads README.md: apt list, OS, camera connector, no [CONFIRM] left |
-| **PIR unplug** (if run) | EVAL Section 5 row; DESIGN.md Section 0, Section 6 PIR row, Section 9 row |
+| ~~**kill -9** (camd)~~ **DONE** (Dec 2) | ~~EVAL Section 5 row + log excerpt; DESIGN.md Section 6 line matches~~. **Open:** only camd, once; DESIGN Section 9 planned each child 10x. Decide: kill pird/micd/hub too before the soak starts (service up, about a minute each), or list it as reduced in DESIGN Section 0 |
+| ~~**`make asan` on the Pi**~~ **DONE** (Dec 2) | ~~EVAL Section 9~~ (incl. the live sanitized run, since `make asan` doesn't cover real pird/micd) |
+| ~~**README blanks**~~ **DONE** (Dec 2) | ~~re-read README.md~~: no [CONFIRM] left. apt list still not checked against the Pi |
+| ~~**PIR unplug**~~ **CUT** (Owen, Dec 2) | ~~EVAL Section 5 row and Limitations; DESIGN.md Section 0, Section 6 PIR row, Section 9 row~~ |
 | **Power pulls** (if run, or cut) | EVAL Sections 5 and 7; DESIGN.md Section 0 and Section 9 |
 | **Soak started** | Top of DONEXT (start time, commit); EVAL Section 8; idle footprint (EVAL Section 4) from the first soak lines |
 
-When the last of IRQ/poll, PIR unplug and power pulls is settled: remove the
+When the last of IRQ/poll and power pulls is settled: remove the
 TODO in DESIGN.md Section 0 ("this document is not final").
 
 ## SOAK START CHECKLIST (both, at the Pi, tonight Dec 2)
