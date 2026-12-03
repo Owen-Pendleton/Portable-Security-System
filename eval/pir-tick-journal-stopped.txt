@@ -1,0 +1,9 @@
+Dec 02 18:05:22.421662 raspberrypi systemd[1]: Starting apt-daily-upgrade.service - Daily apt upgrade and clean activities...
+Dec 02 18:05:23.349344 raspberrypi systemd[1]: apt-daily-upgrade.service: Deactivated successfully.
+Dec 02 18:05:23.350664 raspberrypi systemd[1]: Finished apt-daily-upgrade.service - Daily apt upgrade and clean activities.
+Dec 02 18:06:25.896977 raspberrypi NetworkManager[872]: <info>  [1796259985.8969] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 18:06:25.898769 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 18:06:25.903783 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 18:06:25.944091 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 18:06:25.944350 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 02 18:06:35.953295 raspberrypi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.

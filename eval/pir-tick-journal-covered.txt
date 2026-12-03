@@ -1,0 +1,34 @@
+Dec 02 18:16:25.891704 raspberrypi NetworkManager[872]: <info>  [1796260585.8916] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 18:16:25.893009 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 18:16:25.896730 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 18:16:25.943989 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 18:16:25.944241 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+Dec 02 18:16:35.956290 raspberrypi systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+Dec 02 18:17:01.991329 raspberrypi CRON[1893]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 02 18:17:01.991717 raspberrypi CRON[1895]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec 02 18:17:01.994095 raspberrypi CRON[1893]: pam_unix(cron:session): session closed for user root
+Dec 02 18:21:22.101415 raspberrypi systemd[1]: Starting logrotate.service - Rotate log files...
+Dec 02 18:21:22.302604 raspberrypi systemd[1]: Stopping cups-browsed.service - Make remote CUPS printers available locally...
+Dec 02 18:21:22.314580 raspberrypi systemd[1]: cups-browsed.service: Deactivated successfully.
+Dec 02 18:21:22.318637 raspberrypi systemd[1]: Stopped cups-browsed.service - Make remote CUPS printers available locally.
+Dec 02 18:21:22.319528 raspberrypi systemd[1]: Stopping cups.service - CUPS Scheduler...
+Dec 02 18:21:22.344060 raspberrypi systemd[1]: cups.service: Deactivated successfully.
+Dec 02 18:21:22.344321 raspberrypi systemd[1]: Stopped cups.service - CUPS Scheduler.
+Dec 02 18:21:22.345252 raspberrypi systemd[1]: cups.path: Deactivated successfully.
+Dec 02 18:21:22.345424 raspberrypi systemd[1]: Stopped cups.path - CUPS Scheduler.
+Dec 02 18:21:22.345474 raspberrypi systemd[1]: Stopping cups.path - CUPS Scheduler...
+Dec 02 18:21:22.346387 raspberrypi systemd[1]: Started cups.path - CUPS Scheduler.
+Dec 02 18:21:22.346559 raspberrypi systemd[1]: cups.socket: Deactivated successfully.
+Dec 02 18:21:22.346827 raspberrypi systemd[1]: Closed cups.socket - CUPS Scheduler.
+Dec 02 18:21:22.346882 raspberrypi systemd[1]: Stopping cups.socket - CUPS Scheduler...
+Dec 02 18:21:22.347175 raspberrypi systemd[1]: Listening on cups.socket - CUPS Scheduler.
+Dec 02 18:21:22.349382 raspberrypi systemd[1]: Starting cups.service - CUPS Scheduler...
+Dec 02 18:21:22.399676 raspberrypi systemd[1]: Started cups.service - CUPS Scheduler.
+Dec 02 18:21:22.402194 raspberrypi systemd[1]: Started cups-browsed.service - Make remote CUPS printers available locally.
+Dec 02 18:21:22.413469 raspberrypi systemd[1]: logrotate.service: Deactivated successfully.
+Dec 02 18:21:22.413706 raspberrypi systemd[1]: Finished logrotate.service - Rotate log files.
+Dec 02 18:21:25.909008 raspberrypi NetworkManager[872]: <info>  [1796260885.9089] dhcp4 (eth0): state changed new lease, address=129.82.45.251
+Dec 02 18:21:25.910083 raspberrypi dbus-daemon[739]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=872 comm="/usr/sbin/NetworkManager --no-daemon")
+Dec 02 18:21:25.914020 raspberrypi systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+Dec 02 18:21:25.957544 raspberrypi dbus-daemon[739]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 02 18:21:25.957750 raspberrypi systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
