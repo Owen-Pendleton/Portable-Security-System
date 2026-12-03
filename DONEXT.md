@@ -95,6 +95,13 @@ If the ticks are gone after a change that's safe to keep (e.g. a charger
 moved), keep it that way for the soak. If nothing makes them go away,
 start the soak anyway: it becomes a known limitation in EVALUATION.md.
 
+## DESIGN.md: revised, NOT FINAL (Bryan, Dec 2)
+DESIGN.md now describes the system as built, with a changelog (Section 0)
+of every cut and change. **Still open:** power pulls, PIR unplug, and the
+IRQ vs. poll method (Section 0 "Measurements still to settle", and the
+Section 9 rows). After Owen's Pi work, each one is either described as run
+or moved to "Cut" with its reason. Then remove the TODO in Section 0.
+
 ## TOMORROW (Wed Dec 2): the crunch day, in this order
 1. ~~**Accuracy trials: confusion matrix.**~~ **DONE** (Dec 2):
    `eval/trials-matrix.txt`, 37/40 correct, 1 missed entry (trial 4), 2
