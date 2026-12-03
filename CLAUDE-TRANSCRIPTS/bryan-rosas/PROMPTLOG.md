@@ -5,7 +5,7 @@ this folder; times are UTC as stored in the transcripts (local time is UTC-7).
 The required kinds are marked: **[revised plan]**, **[modified diff]**,
 **[hardware debug loop]**, **[partner review]**.
 
-> DRAFT: the facts and quotes below were gathered by Claude from the
+> The facts and quotes below were gathered by Claude from the
 > transcripts. Each "My judgment" part is mine to write, in my own words.
 
 ---
@@ -96,7 +96,7 @@ if it was a bug in our code, the 48 h soak would fill with fake events
 
 **Where the agent was wrong along the way:** see episode 5.
 
-**My judgment.** Owen wanted to skip solving the phantom tick and offered to ignore it. Because Claude gave me that number of 1400 false motion detections it made me consider that checking it would be worth it since these false motions could lead to false positives. I also thought because we were at the homestretch of our project that a subtle test for our product was nothing compared to the work we had already previously put into it. Pi check isn't finished yet...
+**My judgment.** Owen wanted to skip solving the phantom tick and offered to ignore it. Because Claude gave me that number of 1400 false motion detections it made me consider that checking it would be worth it since these false motions could lead to false positives. I also thought because we were at the homestretch of our project that a subtle test for our product was nothing compared to the work we had already previously put into it. Unfortunately, the experiment took longer than expected and the results were underwhelming. We figured out that it wasn't our code, it wasn't heat, light or the mic. We never found what caused this phantom tick. The pulses stopped on Dec 2 between 6:34 and 6:40pm around the time the wifi was turned off. But we turned wifi back on and they didn't come back. At least we know it wasn't a bug in our software, and we're aware of this limitation.
 
 ---
 
