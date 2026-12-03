@@ -1,0 +1,548 @@
+make CC=cc BUILD=build-asan SAN="-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all" test
+make[1]: Entering directory '/home/opendleton24/pss'
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c tests/test_store.c -o build-asan/obj/tests/test_store.o
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/common/log.c -o build-asan/obj/common/log.o
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/common/time.c -o build-asan/obj/common/time.o
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/common/util.c -o build-asan/obj/common/util.o
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/common/ipc.c -o build-asan/obj/common/ipc.o
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/common/client.c -o build-asan/obj/common/client.o
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/common/suphb.c -o build-asan/obj/common/suphb.o
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/store/crc32.c -o build-asan/obj/store/crc32.o
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/store/dirlist.c -o build-asan/obj/store/dirlist.o
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/store/evlog.c -o build-asan/obj/store/evlog.o
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/store/clip.c -o build-asan/obj/store/clip.o
+cc -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all build-asan/obj/tests/test_store.o build-asan/obj/common/log.o build-asan/obj/common/time.o build-asan/obj/common/util.o build-asan/obj/common/ipc.o build-asan/obj/common/client.o build-asan/obj/common/suphb.o build-asan/obj/store/crc32.o build-asan/obj/store/dirlist.o build-asan/obj/store/evlog.o build-asan/obj/store/clip.o -o build-asan/tests/test_store -lm
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c tests/test_ipc.c -o build-asan/obj/tests/test_ipc.o
+cc -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all build-asan/obj/tests/test_ipc.o build-asan/obj/common/log.o build-asan/obj/common/time.o build-asan/obj/common/util.o build-asan/obj/common/ipc.o build-asan/obj/common/client.o build-asan/obj/common/suphb.o -o build-asan/tests/test_ipc -lm
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c tests/test_pir_logic.c -o build-asan/obj/tests/test_pir_logic.o
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/capture/pir/pir_logic.c -o build-asan/obj/capture/pir/pir_logic.o
+cc -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all build-asan/obj/tests/test_pir_logic.o build-asan/obj/capture/pir/pir_logic.o build-asan/obj/common/log.o build-asan/obj/common/time.o build-asan/obj/common/util.o build-asan/obj/common/ipc.o build-asan/obj/common/client.o build-asan/obj/common/suphb.o -o build-asan/tests/test_pir_logic -lm
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c tests/test_button_logic.c -o build-asan/obj/tests/test_button_logic.o
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/capture/pir/button_logic.c -o build-asan/obj/capture/pir/button_logic.o
+cc -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all build-asan/obj/tests/test_button_logic.o build-asan/obj/capture/pir/button_logic.o build-asan/obj/common/log.o build-asan/obj/common/time.o build-asan/obj/common/util.o build-asan/obj/common/ipc.o build-asan/obj/common/client.o build-asan/obj/common/suphb.o -o build-asan/tests/test_button_logic -lm
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c tests/test_features.c -o build-asan/obj/tests/test_features.o
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/capture/mic/features.c -o build-asan/obj/capture/mic/features.o
+cc -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all build-asan/obj/tests/test_features.o build-asan/obj/capture/mic/features.o build-asan/obj/common/log.o build-asan/obj/common/time.o build-asan/obj/common/util.o build-asan/obj/common/ipc.o build-asan/obj/common/client.o build-asan/obj/common/suphb.o -o build-asan/tests/test_features -lm
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c tests/test_fusion.c -o build-asan/obj/tests/test_fusion.o
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/analysis/fusion.c -o build-asan/obj/analysis/fusion.o
+cc -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all build-asan/obj/tests/test_fusion.o build-asan/obj/analysis/fusion.o build-asan/obj/common/log.o build-asan/obj/common/time.o build-asan/obj/common/util.o build-asan/obj/common/ipc.o build-asan/obj/common/client.o build-asan/obj/common/suphb.o -o build-asan/tests/test_fusion -lm
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c tests/test_audio.c -o build-asan/obj/tests/test_audio.o
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/analysis/audio.c -o build-asan/obj/analysis/audio.o
+cc -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all build-asan/obj/tests/test_audio.o build-asan/obj/analysis/audio.o build-asan/obj/common/log.o build-asan/obj/common/time.o build-asan/obj/common/util.o build-asan/obj/common/ipc.o build-asan/obj/common/client.o build-asan/obj/common/suphb.o -o build-asan/tests/test_audio -lm
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c tests/test_arm.c -o build-asan/obj/tests/test_arm.o
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/analysis/arm.c -o build-asan/obj/analysis/arm.o
+cc -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all build-asan/obj/tests/test_arm.o build-asan/obj/analysis/arm.o build-asan/obj/common/log.o build-asan/obj/common/time.o build-asan/obj/common/util.o build-asan/obj/common/ipc.o build-asan/obj/common/client.o build-asan/obj/common/suphb.o -o build-asan/tests/test_arm -lm
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c tests/test_sup_policy.c -o build-asan/obj/tests/test_sup_policy.o
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/supervisor/policy.c -o build-asan/obj/supervisor/policy.o
+cc -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all build-asan/obj/tests/test_sup_policy.o build-asan/obj/supervisor/policy.o build-asan/obj/common/log.o build-asan/obj/common/time.o build-asan/obj/common/util.o build-asan/obj/common/ipc.o build-asan/obj/common/client.o build-asan/obj/common/suphb.o -o build-asan/tests/test_sup_policy -lm
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c tests/test_e2e.c -o build-asan/obj/tests/test_e2e.o
+cc -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all build-asan/obj/tests/test_e2e.o build-asan/obj/analysis/arm.o build-asan/obj/common/log.o build-asan/obj/common/time.o build-asan/obj/common/util.o build-asan/obj/common/ipc.o build-asan/obj/common/client.o build-asan/obj/common/suphb.o build-asan/obj/store/crc32.o build-asan/obj/store/dirlist.o build-asan/obj/store/evlog.o build-asan/obj/store/clip.o -o build-asan/tests/test_e2e -lm
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c tests/test_supervisor.c -o build-asan/obj/tests/test_supervisor.o
+cc -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all build-asan/obj/tests/test_supervisor.o build-asan/obj/common/log.o build-asan/obj/common/time.o build-asan/obj/common/util.o build-asan/obj/common/ipc.o build-asan/obj/common/client.o build-asan/obj/common/suphb.o -o build-asan/tests/test_supervisor -lm
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/hub/hub.c -o build-asan/obj/hub/hub.o
+cc -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all build-asan/obj/hub/hub.o build-asan/obj/analysis/fusion.o build-asan/obj/analysis/arm.o build-asan/obj/analysis/audio.o build-asan/obj/common/log.o build-asan/obj/common/time.o build-asan/obj/common/util.o build-asan/obj/common/ipc.o build-asan/obj/common/client.o build-asan/obj/common/suphb.o build-asan/obj/store/crc32.o build-asan/obj/store/dirlist.o build-asan/obj/store/evlog.o build-asan/obj/store/clip.o -o build-asan/hub -lm
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/capture/cam/camd.c -o build-asan/obj/capture/cam/camd.o
+cc -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all build-asan/obj/capture/cam/camd.o build-asan/obj/common/log.o build-asan/obj/common/time.o build-asan/obj/common/util.o build-asan/obj/common/ipc.o build-asan/obj/common/client.o build-asan/obj/common/suphb.o build-asan/obj/store/dirlist.o build-asan/obj/store/clip.o -o build-asan/camd
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/cli/pss.c -o build-asan/obj/cli/pss.o
+cc -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all build-asan/obj/cli/pss.o build-asan/obj/analysis/arm.o build-asan/obj/common/log.o build-asan/obj/common/time.o build-asan/obj/common/util.o build-asan/obj/common/ipc.o build-asan/obj/common/client.o build-asan/obj/common/suphb.o build-asan/obj/store/crc32.o build-asan/obj/store/dirlist.o build-asan/obj/store/evlog.o build-asan/obj/store/clip.o -o build-asan/pss
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c src/supervisor/supervisor.c -o build-asan/obj/supervisor/supervisor.o
+cc -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all build-asan/obj/supervisor/supervisor.o build-asan/obj/supervisor/policy.o build-asan/obj/common/log.o build-asan/obj/common/time.o build-asan/obj/common/util.o build-asan/obj/common/ipc.o build-asan/obj/common/client.o build-asan/obj/common/suphb.o -o build-asan/supervisor
+cc -std=c17 -D_GNU_SOURCE -Wall -Wextra -Werror -Wvla -O2 -g -Isrc -MMD -MP -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all -c tests/fake_child.c -o build-asan/obj/tests/fake_child.o
+cc -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all build-asan/obj/tests/fake_child.o build-asan/obj/common/log.o build-asan/obj/common/time.o build-asan/obj/common/util.o build-asan/obj/common/ipc.o build-asan/obj/common/client.o build-asan/obj/common/suphb.o -o build-asan/tests/fake_child -lm
+== build-asan/tests/test_store
+  test_crc_known_value
+  test_append_and_scan
+2026-12-02 19:48:46.429 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.429 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.430 pss: store: recovered events seg=1 valid=3 truncated_bytes=0
+2026-12-02 19:48:46.430 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+  test_torn_tail_is_truncated
+2026-12-02 19:48:46.431 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.431 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.431 pss: store: recovered events seg=1 valid=2 truncated_bytes=11
+2026-12-02 19:48:46.431 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+  test_bad_crc_stops_recovery
+2026-12-02 19:48:46.431 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.431 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.432 pss: store: recovered events seg=1 valid=1 truncated_bytes=120
+2026-12-02 19:48:46.432 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+  test_zero_filled_tail
+2026-12-02 19:48:46.432 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.432 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.433 pss: store: recovered events seg=1 valid=1 truncated_bytes=512
+2026-12-02 19:48:46.433 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+  test_rollover
+2026-12-02 19:48:46.433 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.433 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.449 pss: store: stats rolled over to seg=2
+  test_stats_kept_apart_from_events
+2026-12-02 19:48:46.469 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.469 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.469 pss: store: record type 3 does not belong in the events log
+2026-12-02 19:48:46.469 pss: store: record type 2 does not belong in the stats log
+2026-12-02 19:48:46.469 pss: store: recovered events seg=1 valid=1 truncated_bytes=0
+2026-12-02 19:48:46.470 pss: store: recovered stats seg=1 valid=2 truncated_bytes=9
+2026-12-02 19:48:46.470 pss: store: stats rolled over to seg=2
+  test_open_without_close_is_interrupted
+2026-12-02 19:48:46.470 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.470 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.470 pss: store: recovered events seg=1 valid=1 truncated_bytes=0
+2026-12-02 19:48:46.470 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.470 pss: store: event 1 was open when power was lost; closed as interrupted (1 images kept)
+2026-12-02 19:48:46.470 pss: store: recovered events seg=1 valid=2 truncated_bytes=0
+2026-12-02 19:48:46.470 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+  test_open_and_close_not_interrupted
+2026-12-02 19:48:46.471 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.471 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.471 pss: store: recovered events seg=1 valid=2 truncated_bytes=0
+2026-12-02 19:48:46.471 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+  test_stats_prune_old_segments
+2026-12-02 19:48:46.471 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.471 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.471 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.471 pss: store: recovered stats seg=1 valid=1 truncated_bytes=0
+2026-12-02 19:48:46.471 pss: store: stats rolled over to seg=2
+2026-12-02 19:48:46.472 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.472 pss: store: recovered stats seg=2 valid=1 truncated_bytes=0
+2026-12-02 19:48:46.472 pss: store: stats rolled over to seg=3
+2026-12-02 19:48:46.472 pss: store: pruned stats/seg-000001.pel (older than 7 days)
+  test_stats_roll_by_age
+2026-12-02 19:48:46.472 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.472 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.472 pss: store: stats rolled over to seg=2
+2026-12-02 19:48:46.472 pss: store: stats rolled over to seg=3
+  test_clip_commit
+2026-12-02 19:48:46.472 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.472 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.473 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.473 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+  test_clip_append
+2026-12-02 19:48:46.473 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.473 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.473 pss: clip: open 6.dir.tmp: No such file or directory
+  test_clip_append_interrupted
+2026-12-02 19:48:46.473 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.474 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.474 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.474 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.474 pss: store: removed interrupted clip 8.dir.tmp
+  test_tmp_cleanup_on_open
+2026-12-02 19:48:46.474 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.474 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.474 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.474 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.474 pss: store: removed interrupted clip 7.wav.tmp
+2026-12-02 19:48:46.474 pss: store: removed interrupted clip 3.dir.tmp
+  test_quota_evicts_oldest
+2026-12-02 19:48:46.475 pss: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.475 pss: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.475 pss: clip: quota: evicted 1.dir (1000 bytes)
+2026-12-02 19:48:46.475 pss: clip: quota: evicted 2.dir (1000 bytes)
+2026-12-02 19:48:46.475 pss: store: free 100.0% < floor 101%, clips disabled
+ok
+== build-asan/tests/test_ipc
+  test_roundtrip_and_eof
+  test_rejects_bad_size_and_version
+  test_listen_connect
+ok
+== build-asan/tests/test_pir_logic
+  test_warmup_suppresses_then_forwards
+  test_level_tracked_through_warmup
+  test_duplicates_dropped
+ok
+== build-asan/tests/test_button_logic
+  test_clean_press
+  test_bounce_on_press_and_release
+  test_two_presses
+  test_no_warmup
+  test_held_at_startup
+  test_duplicates_no_phantom_press
+  test_debounce_zero_counts_every_fall
+ok
+== build-asan/tests/test_features
+  test_band_edges_cover_100hz_to_8khz
+  test_sine_lands_in_its_band
+  test_flux_is_onset
+ok
+== build-asan/tests/test_fusion
+  test_rise_then_onset
+  test_onset_then_rise
+  test_boundary_inclusive
+  test_out_of_order_arrival
+  test_latest_signal_is_used
+  test_forget
+ok
+== build-asan/tests/test_audio
+  test_nothing_before_warmup
+  test_steady_room_is_silent
+  test_door_click
+  test_click_peak_is_the_time
+  test_slow_decay_is_not_impulse
+  test_narrowband_is_not_impulse
+  test_click_after_beep
+  test_slow_swell_is_not_impulse
+  test_voice
+  test_cough_is_not_voice
+  test_rumble_is_not_voice
+  test_learning
+  test_tune_impulse_reasons
+  test_tune_voice_summary
+  test_non_finite_frame
+ok
+== build-asan/tests/test_arm
+  test_starts_disarmed
+  test_exit_delay_to_armed
+  test_button_cancels_exit_delay
+  test_button_while_armed_disarms
+  test_grace_button_is_owner
+  test_grace_runs_out_is_reported
+  test_restore
+  test_names
+ok
+== build-asan/tests/test_sup_policy
+  test_backoff_doubles_to_cap
+  test_healthy_run_resets_backoff
+  test_device_gone_retries_every_30s
+  test_hung
+ok
+== build-asan/tests/test_e2e
+  test_pir_to_storage
+2026-12-02 19:48:46.581 hub: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.582 hub: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:46.582 hub: boot #1 recorded; next event id 1
+2026-12-02 19:48:46.582 hub: arm: DISARMED (restored)
+2026-12-02 19:48:46.582 hub: start pid=1992 data=/tmp/pss-test-PwjrR0/data sock=/tmp/pss-test-PwjrR0/run/hub.sock quiet=300ms burst=3x20ms k_imp=6 k_voice=3 warmup=250 t_co=5000ms reburst=60000ms cap=300000ms
+2026-12-02 19:48:46.585 hub: pird connected (pid 1991)
+2026-12-02 19:48:46.592 camd: start pid=1993 clips=/tmp/pss-test-PwjrR0/data/clips rpicam=/home/opendleton24/pss/tests/fake-rpicam-still.sh 1296x972
+2026-12-02 19:48:46.593 camd: connected to hub
+2026-12-02 19:48:46.593 hub: camd connected (pid 1993)
+2026-12-02 19:48:47.586 hub: arm button press #1
+2026-12-02 19:48:47.586 hub: arm: DISARMED -> EXIT_DELAY (button)
+2026-12-02 19:48:47.586 hub: arm: LED blink (not wired yet)
+2026-12-02 19:48:48.582 hub: arm: EXIT_DELAY -> ARMED (exit delay over)
+2026-12-02 19:48:48.582 hub: arm: LED off (not wired yet)
+2026-12-02 19:48:48.583 hub: event 1 opened (PIR rise)
+2026-12-02 19:48:49.582 hub: event 1 closed: MOTION_ONLY dur=0.1s edges=1 images=0 audio-offline
+2026-12-02 19:48:49.635 camd: signal 15, exiting (bursts=0 failures=0)
+2026-12-02 19:48:49.635 hub: camd disconnected (EOF)
+2026-12-02 19:48:49.645 hub: signal 15, shutting down
+2026-12-02 19:48:49.645 hub: exit 0
+2026-12-02 19:48:49.664 hub: store: recovered events seg=1 valid=4 truncated_bytes=0
+2026-12-02 19:48:49.664 hub: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:49.665 hub: boot #2 recorded; next event id 2
+2026-12-02 19:48:49.665 hub: arm: ARMED (restored)
+2026-12-02 19:48:49.665 hub: start pid=1996 data=/tmp/pss-test-PwjrR0/data sock=/tmp/pss-test-PwjrR0/run/hub.sock quiet=300ms burst=3x20ms k_imp=6 k_voice=3 warmup=250 t_co=5000ms reburst=60000ms cap=300000ms
+2026-12-02 19:48:49.667 hub: pird connected (pid 1991)
+2026-12-02 19:48:49.673 camd: start pid=1997 clips=/tmp/pss-test-PwjrR0/data/clips rpicam=/home/opendleton24/pss/tests/fake-rpicam-still.sh 1296x972
+2026-12-02 19:48:49.674 camd: connected to hub
+2026-12-02 19:48:49.674 hub: camd connected (pid 1997)
+2026-12-02 19:48:50.667 hub: event 2 opened (PIR rise)
+2026-12-02 19:48:51.665 hub: event 2 closed: MOTION_ONLY dur=0.1s edges=1 images=0 audio-offline
+2026-12-02 19:48:51.719 camd: signal 15, exiting (bursts=0 failures=0)
+2026-12-02 19:48:51.719 hub: camd disconnected (EOF)
+2026-12-02 19:48:51.729 hub: signal 15, shutting down
+2026-12-02 19:48:51.729 hub: exit 0
+  test_sound_to_storage
+2026-12-02 19:48:51.751 hub: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:51.752 hub: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:51.752 hub: boot #1 recorded; next event id 1
+2026-12-02 19:48:51.752 hub: arm: DISARMED (restored)
+2026-12-02 19:48:51.752 hub: start pid=2001 data=/tmp/pss-test-aPCDfy/data sock=/tmp/pss-test-aPCDfy/run/hub.sock quiet=300ms burst=3x20ms k_imp=6 k_voice=3 warmup=250 t_co=5000ms reburst=60000ms cap=300000ms
+2026-12-02 19:48:51.763 hub: micd connected (pid 1991)
+2026-12-02 19:48:51.773 camd: start pid=2002 clips=/tmp/pss-test-aPCDfy/data/clips rpicam=/home/opendleton24/pss/tests/fake-rpicam-still.sh 1296x972
+2026-12-02 19:48:51.774 camd: connected to hub
+2026-12-02 19:48:51.774 hub: camd connected (pid 2002)
+2026-12-02 19:48:52.763 hub: pird connected (pid 1991)
+2026-12-02 19:48:52.764 hub: arm button press #1
+2026-12-02 19:48:52.764 hub: arm: DISARMED -> EXIT_DELAY (button)
+2026-12-02 19:48:52.764 hub: arm: LED blink (not wired yet)
+2026-12-02 19:48:53.752 hub: arm: EXIT_DELAY -> ARMED (exit delay over)
+2026-12-02 19:48:53.752 hub: arm: LED off (not wired yet)
+2026-12-02 19:48:55.265 hub: impulse: flux z=80.7, decayed within 140 ms
+2026-12-02 19:48:55.265 hub: event 1 opened (sound onset)
+2026-12-02 19:48:55.752 hub: event 1 closed: SOUND_ONLY dur=0.0s edges=0 images=0
+2026-12-02 19:48:55.766 camd: signal 15, exiting (bursts=0 failures=0)
+2026-12-02 19:48:55.766 hub: camd disconnected (EOF)
+2026-12-02 19:48:55.776 hub: signal 15, shutting down
+2026-12-02 19:48:55.777 hub: exit 0
+  test_entry_to_storage
+2026-12-02 19:48:55.797 hub: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:55.797 hub: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:48:55.798 hub: boot #1 recorded; next event id 1
+2026-12-02 19:48:55.798 hub: arm: DISARMED (restored)
+2026-12-02 19:48:55.798 hub: start pid=2005 data=/tmp/pss-test-Irluej/data sock=/tmp/pss-test-Irluej/run/hub.sock quiet=300ms burst=3x20ms k_imp=6 k_voice=3 warmup=50 t_co=500ms reburst=60000ms cap=300000ms
+2026-12-02 19:48:55.799 hub: pird connected (pid 1991)
+2026-12-02 19:48:55.799 hub: micd connected (pid 1991)
+2026-12-02 19:48:55.810 camd: start pid=2006 clips=/tmp/pss-test-Irluej/data/clips rpicam=/home/opendleton24/pss/tests/fake-rpicam-still.sh 1296x972
+2026-12-02 19:48:55.811 camd: connected to hub
+2026-12-02 19:48:55.811 hub: camd connected (pid 2006)
+2026-12-02 19:48:56.801 hub: arm button press #1
+2026-12-02 19:48:56.801 hub: arm: DISARMED -> EXIT_DELAY (button)
+2026-12-02 19:48:56.801 hub: arm: LED blink (not wired yet)
+2026-12-02 19:48:57.798 hub: arm: EXIT_DELAY -> ARMED (exit delay over)
+2026-12-02 19:48:57.798 hub: arm: LED off (not wired yet)
+2026-12-02 19:48:57.800 hub: impulse: flux z=80.1, decayed within 140 ms
+2026-12-02 19:48:57.801 hub: event 1 opened (sound onset)
+2026-12-02 19:48:57.901 hub: event 1: ENTRY confirmed (motion+sound, sound -0.1s from motion)
+2026-12-02 19:48:57.901 hub: arm: ARMED -> GRACE (entry), event 1
+2026-12-02 19:48:57.902 camd: burst 1 started: 3 frames every 20 ms (/home/opendleton24/pss/tests/fake-rpicam-still.sh pid 2007)
+2026-12-02 19:48:57.907 camd: burst 1 done: 3 frames
+2026-12-02 19:48:57.908 hub: event 1: burst 1 committed 3 images to clips/1.dir (3 total)
+2026-12-02 19:48:58.798 hub: arm: GRACE -> ARMED (grace over), event 1 labelled reported
+2026-12-02 19:48:58.798 hub: event 1 closed: ENTRY dur=0.2s edges=1 images=3
+2026-12-02 19:48:58.852 hub: event 2 opened (PIR rise)
+2026-12-02 19:48:59.052 hub: impulse: flux z=83.6, decayed within 140 ms
+2026-12-02 19:48:59.052 hub: event 2: ENTRY confirmed (motion+sound, sound +0.2s from motion)
+2026-12-02 19:48:59.052 hub: arm: ARMED -> GRACE (entry), event 2
+2026-12-02 19:48:59.054 camd: burst 2 started: 3 frames every 20 ms (/home/opendleton24/pss/tests/fake-rpicam-still.sh pid 2011)
+2026-12-02 19:48:59.057 camd: burst 2 done: 3 frames
+2026-12-02 19:48:59.057 hub: event 2: burst 1 committed 3 images to clips/2.dir (3 total)
+2026-12-02 19:48:59.798 hub: arm: GRACE -> ARMED (grace over), event 2 labelled reported
+2026-12-02 19:48:59.798 hub: event 2 closed: ENTRY dur=0.3s edges=1 images=3
+2026-12-02 19:48:59.803 hub: event 3 opened (PIR rise)
+2026-12-02 19:49:00.803 hub: impulse: flux z=83.6, decayed within 140 ms
+2026-12-02 19:49:01.798 hub: event 3 closed: MOTION_ONLY dur=1.1s edges=1 images=0
+2026-12-02 19:49:01.798 hub: hb: up=5s pird=ok camd=ok micd=ok edges=6 events=3 bursts=2 cam_fail=0 mic_frames=133 impulses=3 voices=0 imp_zmax=80.1 voice_zmax=55.5
+2026-12-02 19:49:01.855 camd: signal 15, exiting (bursts=2 failures=0)
+2026-12-02 19:49:01.855 hub: camd disconnected (EOF)
+2026-12-02 19:49:01.865 hub: signal 15, shutting down
+2026-12-02 19:49:01.865 hub: exit 0
+2026-12-02 19:49:01.886 hub: store: recovered events seg=1 valid=12 truncated_bytes=0
+2026-12-02 19:49:01.887 hub: store: recovered stats seg=1 valid=1 truncated_bytes=0
+2026-12-02 19:49:01.887 hub: store: stats rolled over to seg=2
+2026-12-02 19:49:01.887 hub: boot #2 recorded; next event id 4
+2026-12-02 19:49:01.887 hub: arm: ARMED (restored)
+2026-12-02 19:49:01.888 hub: start pid=2017 data=/tmp/pss-test-Irluej/data sock=/tmp/pss-test-Irluej/run/hub.sock quiet=300ms burst=3x20ms k_imp=6 k_voice=3 warmup=50 t_co=500ms reburst=60000ms cap=300000ms
+2026-12-02 19:49:01.897 hub: pird connected (pid 1991)
+2026-12-02 19:49:01.897 hub: micd connected (pid 1991)
+2026-12-02 19:49:01.908 camd: start pid=2018 clips=/tmp/pss-test-Irluej/data/clips rpicam=/home/opendleton24/pss/tests/fake-rpicam-still.sh 1296x972
+2026-12-02 19:49:01.909 camd: connected to hub
+2026-12-02 19:49:01.909 hub: camd connected (pid 2018)
+2026-12-02 19:49:02.898 hub: impulse: flux z=80.1, decayed within 140 ms
+2026-12-02 19:49:02.898 hub: event 4 opened (sound onset)
+2026-12-02 19:49:02.999 hub: event 4: ENTRY confirmed (motion+sound, sound -0.1s from motion)
+2026-12-02 19:49:02.999 hub: arm: ARMED -> GRACE (entry), event 4
+2026-12-02 19:49:03.000 camd: burst 4 started: 3 frames every 20 ms (/home/opendleton24/pss/tests/fake-rpicam-still.sh pid 2019)
+fake rpicam-still: no cameras available
+2026-12-02 19:49:03.003 camd: /home/opendleton24/pss/tests/fake-rpicam-still.sh exit 255; burst 4 skipped (0 frames)
+2026-12-02 19:49:03.003 hub: event 4: burst 1 failed (status 255, 0 frames)
+2026-12-02 19:49:03.003 hub: clip: discarded 4.dir.tmp
+2026-12-02 19:49:03.888 hub: arm: GRACE -> ARMED (grace over), event 4 labelled reported
+2026-12-02 19:49:03.888 hub: event 4 closed: ENTRY dur=0.2s edges=1 images=0 no-images
+2026-12-02 19:49:03.950 camd: signal 15, exiting (bursts=1 failures=1)
+2026-12-02 19:49:03.950 hub: camd disconnected (EOF)
+2026-12-02 19:49:03.960 hub: signal 15, shutting down
+2026-12-02 19:49:03.960 hub: exit 0
+  test_arm_decisions
+2026-12-02 19:49:03.981 hub: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:49:03.981 hub: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:49:03.982 hub: boot #1 recorded; next event id 1
+2026-12-02 19:49:03.982 hub: arm: DISARMED (restored)
+2026-12-02 19:49:03.982 hub: start pid=2022 data=/tmp/pss-test-ty4YZ6/data sock=/tmp/pss-test-ty4YZ6/run/hub.sock quiet=300ms burst=3x20ms k_imp=6 k_voice=3 warmup=50 t_co=500ms reburst=60000ms cap=300000ms
+2026-12-02 19:49:03.983 hub: pird connected (pid 1991)
+2026-12-02 19:49:03.983 hub: micd connected (pid 1991)
+2026-12-02 19:49:03.994 camd: start pid=2023 clips=/tmp/pss-test-ty4YZ6/data/clips rpicam=/home/opendleton24/pss/tests/fake-rpicam-still.sh 1296x972
+2026-12-02 19:49:03.995 camd: connected to hub
+2026-12-02 19:49:03.995 hub: camd connected (pid 2023)
+2026-12-02 19:49:04.985 hub: impulse: flux z=86.8, decayed within 140 ms
+2026-12-02 19:49:06.636 hub: arm button press #1
+2026-12-02 19:49:06.636 hub: arm: DISARMED -> EXIT_DELAY (button)
+2026-12-02 19:49:06.636 hub: arm: LED blink (not wired yet)
+2026-12-02 19:49:06.646 hub: arm button press #1
+2026-12-02 19:49:06.646 hub: arm: EXIT_DELAY -> DISARMED (button)
+2026-12-02 19:49:06.646 hub: arm: LED off (not wired yet)
+2026-12-02 19:49:08.146 hub: arm button press #1
+2026-12-02 19:49:08.146 hub: arm: DISARMED -> EXIT_DELAY (button)
+2026-12-02 19:49:08.146 hub: arm: LED blink (not wired yet)
+2026-12-02 19:49:08.982 hub: arm: EXIT_DELAY -> ARMED (exit delay over)
+2026-12-02 19:49:08.982 hub: arm: LED off (not wired yet)
+2026-12-02 19:49:08.984 hub: arm button press #1
+2026-12-02 19:49:08.984 hub: arm: ARMED -> DISARMED (button)
+2026-12-02 19:49:08.995 hub: arm button press #1
+2026-12-02 19:49:08.995 hub: arm: DISARMED -> EXIT_DELAY (button)
+2026-12-02 19:49:08.995 hub: arm: LED blink (not wired yet)
+2026-12-02 19:49:09.982 hub: arm: EXIT_DELAY -> ARMED (exit delay over)
+2026-12-02 19:49:09.982 hub: arm: LED off (not wired yet)
+2026-12-02 19:49:09.982 hub: hb: up=5s pird=ok camd=ok micd=ok edges=2 events=0 bursts=0 cam_fail=0 mic_frames=111 impulses=1 voices=0 imp_zmax=86.8 voice_zmax=52.6
+2026-12-02 19:49:09.985 hub: impulse: flux z=90.6, decayed within 140 ms
+2026-12-02 19:49:09.985 hub: event 1 opened (sound onset)
+2026-12-02 19:49:10.085 hub: event 1: ENTRY confirmed (motion+sound, sound -0.1s from motion)
+2026-12-02 19:49:10.085 hub: arm: ARMED -> GRACE (entry), event 1
+2026-12-02 19:49:10.086 camd: burst 1 started: 3 frames every 20 ms (/home/opendleton24/pss/tests/fake-rpicam-still.sh pid 2026)
+2026-12-02 19:49:10.090 camd: burst 1 done: 3 frames
+2026-12-02 19:49:10.090 hub: event 1: burst 1 committed 3 images to clips/1.dir (3 total)
+2026-12-02 19:49:10.135 hub: arm button press #1
+2026-12-02 19:49:10.135 hub: arm: GRACE -> DISARMED (button), event 1 labelled owner
+2026-12-02 19:49:10.982 hub: event 1 closed: ENTRY dur=0.2s edges=1 images=3
+2026-12-02 19:49:11.037 hub: arm button press #1
+2026-12-02 19:49:11.037 hub: arm: DISARMED -> EXIT_DELAY (button)
+2026-12-02 19:49:11.037 hub: arm: LED blink (not wired yet)
+2026-12-02 19:49:11.982 hub: arm: EXIT_DELAY -> ARMED (exit delay over)
+2026-12-02 19:49:11.982 hub: arm: LED off (not wired yet)
+2026-12-02 19:49:11.987 hub: impulse: flux z=93.9, decayed within 140 ms
+2026-12-02 19:49:11.988 hub: event 2 opened (sound onset)
+2026-12-02 19:49:12.088 hub: event 2: ENTRY confirmed (motion+sound, sound -0.1s from motion)
+2026-12-02 19:49:12.088 hub: arm: ARMED -> GRACE (entry), event 2
+2026-12-02 19:49:12.089 camd: burst 2 started: 3 frames every 20 ms (/home/opendleton24/pss/tests/fake-rpicam-still.sh pid 2030)
+2026-12-02 19:49:12.093 camd: burst 2 done: 3 frames
+2026-12-02 19:49:12.093 hub: event 2: burst 1 committed 3 images to clips/2.dir (3 total)
+2026-12-02 19:49:12.982 hub: event 2 closed: ENTRY dur=0.2s edges=1 images=3
+2026-12-02 19:49:14.982 hub: arm: GRACE -> ARMED (grace over), event 2 labelled reported
+2026-12-02 19:49:14.985 camd: signal 15, exiting (bursts=2 failures=0)
+2026-12-02 19:49:14.985 hub: camd disconnected (EOF)
+2026-12-02 19:49:14.995 hub: impulse: flux z=93.9, decayed within 140 ms
+2026-12-02 19:49:14.995 hub: event 3 opened (sound onset)
+2026-12-02 19:49:15.095 hub: event 3: ENTRY confirmed (motion+sound, sound -0.1s from motion)
+2026-12-02 19:49:15.095 hub: event 3: camd not connected, no images (burst 1)
+2026-12-02 19:49:15.095 hub: arm: ARMED -> GRACE (entry), event 3
+2026-12-02 19:49:15.155 hub: store: recovered events seg=1 valid=20 truncated_bytes=0
+2026-12-02 19:49:15.156 hub: store: recovered stats seg=1 valid=1 truncated_bytes=0
+2026-12-02 19:49:15.156 hub: store: stats rolled over to seg=2
+2026-12-02 19:49:15.156 hub: store: event 3 was open when power was lost; closed as interrupted (0 images kept)
+2026-12-02 19:49:15.156 hub: boot #2 recorded; next event id 4
+2026-12-02 19:49:15.156 hub: arm: GRACE -> ARMED (restart), event 3 labelled reported
+2026-12-02 19:49:15.156 hub: arm: LED off (not wired yet)
+2026-12-02 19:49:15.156 hub: start pid=2035 data=/tmp/pss-test-ty4YZ6/data sock=/tmp/pss-test-ty4YZ6/run/hub.sock quiet=300ms burst=3x20ms k_imp=6 k_voice=3 warmup=50 t_co=500ms reburst=60000ms cap=300000ms
+2026-12-02 19:49:15.158 hub: pird connected (pid 1991)
+2026-12-02 19:49:15.158 hub: arm button press #1
+2026-12-02 19:49:15.158 hub: arm: ARMED -> DISARMED (button)
+2026-12-02 19:49:15.158 hub: arm button press #1
+2026-12-02 19:49:15.158 hub: arm: DISARMED -> EXIT_DELAY (button)
+2026-12-02 19:49:15.158 hub: arm: LED blink (not wired yet)
+2026-12-02 19:49:15.174 hub: store: recovered events seg=1 valid=25 truncated_bytes=0
+2026-12-02 19:49:15.174 hub: store: recovered stats seg=2 valid=0 truncated_bytes=0
+2026-12-02 19:49:15.175 hub: boot #3 recorded; next event id 4
+2026-12-02 19:49:15.175 hub: arm: EXIT_DELAY -> EXIT_DELAY (restart)
+2026-12-02 19:49:15.175 hub: arm: LED blink (not wired yet)
+2026-12-02 19:49:15.175 hub: start pid=2036 data=/tmp/pss-test-ty4YZ6/data sock=/tmp/pss-test-ty4YZ6/run/hub.sock quiet=300ms burst=3x20ms k_imp=6 k_voice=3 warmup=50 t_co=500ms reburst=60000ms cap=300000ms
+2026-12-02 19:49:18.175 hub: arm: EXIT_DELAY -> ARMED (exit delay over)
+2026-12-02 19:49:18.175 hub: arm: LED off (not wired yet)
+2026-12-02 19:49:18.184 hub: signal 15, shutting down
+2026-12-02 19:49:18.184 hub: exit 0
+2026-12-02 19:49:18.205 hub: store: recovered events seg=1 valid=28 truncated_bytes=0
+2026-12-02 19:49:18.206 hub: store: recovered stats seg=2 valid=0 truncated_bytes=0
+2026-12-02 19:49:18.206 hub: boot #4 recorded; next event id 4
+2026-12-02 19:49:18.206 hub: arm: ARMED (restored)
+2026-12-02 19:49:18.206 hub: start pid=2038 data=/tmp/pss-test-ty4YZ6/data sock=/tmp/pss-test-ty4YZ6/run/hub.sock quiet=300ms burst=3x20ms k_imp=6 k_voice=3 warmup=50 t_co=500ms reburst=60000ms cap=300000ms
+2026-12-02 19:49:18.216 hub: pird connected (pid 1991)
+2026-12-02 19:49:18.416 hub: signal 15, shutting down
+2026-12-02 19:49:18.416 hub: exit 0
+  test_repeat_bursts
+2026-12-02 19:49:18.439 hub: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:49:18.440 hub: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:49:18.440 hub: boot #1 recorded; next event id 1
+2026-12-02 19:49:18.440 hub: arm: DISARMED (restored)
+2026-12-02 19:49:18.440 hub: start pid=2040 data=/tmp/pss-test-0IqP2q/data sock=/tmp/pss-test-0IqP2q/run/hub.sock quiet=300ms burst=3x20ms k_imp=6 k_voice=3 warmup=50 t_co=500ms reburst=1000ms cap=3500ms
+2026-12-02 19:49:18.440 hub: pird connected (pid 1991)
+2026-12-02 19:49:18.440 hub: micd connected (pid 1991)
+2026-12-02 19:49:18.452 camd: start pid=2041 clips=/tmp/pss-test-0IqP2q/data/clips rpicam=/home/opendleton24/pss/tests/fake-rpicam-still.sh 1296x972
+2026-12-02 19:49:18.453 camd: connected to hub
+2026-12-02 19:49:18.453 hub: camd connected (pid 2041)
+2026-12-02 19:49:19.442 hub: arm button press #1
+2026-12-02 19:49:19.442 hub: arm: DISARMED -> EXIT_DELAY (button)
+2026-12-02 19:49:19.442 hub: arm: LED blink (not wired yet)
+2026-12-02 19:49:20.440 hub: arm: EXIT_DELAY -> ARMED (exit delay over)
+2026-12-02 19:49:20.440 hub: arm: LED off (not wired yet)
+2026-12-02 19:49:20.442 hub: impulse: flux z=87.7, decayed within 140 ms
+2026-12-02 19:49:20.442 hub: event 1 opened (sound onset)
+2026-12-02 19:49:20.542 hub: event 1: ENTRY confirmed (motion+sound, sound -0.1s from motion)
+2026-12-02 19:49:20.542 hub: arm: ARMED -> GRACE (entry), event 1
+2026-12-02 19:49:20.543 camd: burst 1 started: 3 frames every 20 ms (/home/opendleton24/pss/tests/fake-rpicam-still.sh pid 2042)
+2026-12-02 19:49:20.547 camd: burst 1 done: 3 frames
+2026-12-02 19:49:20.547 hub: event 1: burst 1 committed 3 images to clips/1.dir (3 total)
+2026-12-02 19:49:22.440 hub: event 1: still open, repeat burst 2
+2026-12-02 19:49:22.442 camd: burst 1 started: 3 frames every 20 ms (/home/opendleton24/pss/tests/fake-rpicam-still.sh pid 2046)
+2026-12-02 19:49:22.445 camd: burst 1 done: 3 frames
+2026-12-02 19:49:22.445 hub: event 1: burst 2 committed 3 images to clips/1.dir (6 total)
+2026-12-02 19:49:23.440 hub: event 1: still open, repeat burst 3
+2026-12-02 19:49:23.442 camd: burst 1 started: 3 frames every 20 ms (/home/opendleton24/pss/tests/fake-rpicam-still.sh pid 2050)
+2026-12-02 19:49:23.445 camd: burst 1 done: 3 frames
+2026-12-02 19:49:23.445 hub: event 1: burst 3 committed 3 images to clips/1.dir (9 total)
+2026-12-02 19:49:24.440 hub: event 1: still open, repeat burst 4
+2026-12-02 19:49:24.441 hub: hb: up=5s pird=ok camd=ok micd=ok edges=1 events=0 bursts=4 cam_fail=0 mic_frames=111 impulses=1 voices=0 imp_zmax=87.7 voice_zmax=55.9
+2026-12-02 19:49:24.442 camd: burst 1 started: 3 frames every 20 ms (/home/opendleton24/pss/tests/fake-rpicam-still.sh pid 2054)
+2026-12-02 19:49:24.445 camd: burst 1 done: 3 frames
+2026-12-02 19:49:24.445 hub: event 1: burst 4 committed 3 images to clips/1.dir (12 total)
+2026-12-02 19:49:26.440 hub: arm: GRACE -> ARMED (grace over), event 1 labelled reported
+2026-12-02 19:49:27.440 hub: event 1 closed: ENTRY dur=6.1s edges=1 images=12
+2026-12-02 19:49:27.443 hub: impulse: flux z=91.2, decayed within 140 ms
+2026-12-02 19:49:27.443 hub: event 2 opened (sound onset)
+2026-12-02 19:49:27.543 hub: event 2: ENTRY confirmed (motion+sound, sound -0.1s from motion)
+2026-12-02 19:49:27.544 hub: arm: ARMED -> GRACE (entry), event 2
+2026-12-02 19:49:27.545 camd: burst 2 started: 3 frames every 20 ms (/home/opendleton24/pss/tests/fake-rpicam-still.sh pid 2058)
+2026-12-02 19:49:27.549 camd: burst 2 done: 3 frames
+2026-12-02 19:49:27.549 hub: event 2: burst 1 committed 3 images to clips/2.dir (3 total)
+2026-12-02 19:49:27.554 hub: arm button press #1
+2026-12-02 19:49:27.554 hub: arm: GRACE -> DISARMED (button), event 2 labelled owner
+2026-12-02 19:49:31.440 hub: event 2 closed: ENTRY dur=3.1s edges=1 images=3
+2026-12-02 19:49:31.466 hub: arm button press #1
+2026-12-02 19:49:31.466 hub: arm: DISARMED -> EXIT_DELAY (button)
+2026-12-02 19:49:31.466 hub: arm: LED blink (not wired yet)
+2026-12-02 19:49:32.440 hub: arm: EXIT_DELAY -> ARMED (exit delay over)
+2026-12-02 19:49:32.440 hub: arm: LED off (not wired yet)
+2026-12-02 19:49:32.445 hub: impulse: flux z=93.7, decayed within 140 ms
+2026-12-02 19:49:32.445 hub: event 3 opened (sound onset)
+2026-12-02 19:49:32.545 hub: event 3: ENTRY confirmed (motion+sound, sound -0.1s from motion)
+2026-12-02 19:49:32.545 hub: arm: ARMED -> GRACE (entry), event 3
+2026-12-02 19:49:32.547 camd: burst 3 started: 3 frames every 20 ms (/home/opendleton24/pss/tests/fake-rpicam-still.sh pid 2062)
+2026-12-02 19:49:32.550 camd: burst 3 done: 3 frames
+2026-12-02 19:49:32.550 hub: event 3: burst 1 committed 3 images to clips/3.dir (3 total)
+2026-12-02 19:49:33.440 hub: event 3 closed: ENTRY dur=0.2s edges=1 images=3
+2026-12-02 19:49:33.496 camd: signal 15, exiting (bursts=6 failures=0)
+2026-12-02 19:49:33.497 hub: camd disconnected (EOF)
+2026-12-02 19:49:33.507 hub: signal 15, shutting down
+2026-12-02 19:49:33.507 hub: exit 0
+  test_tv_fades_into_background
+2026-12-02 19:49:33.530 hub: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:49:33.530 hub: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:49:33.530 hub: boot #1 recorded; next event id 1
+2026-12-02 19:49:33.530 hub: arm: DISARMED (restored)
+2026-12-02 19:49:33.531 hub: start pid=2068 data=/tmp/pss-test-I15SQH/data sock=/tmp/pss-test-I15SQH/run/hub.sock quiet=300ms burst=20x500ms k_imp=6 k_voice=3 warmup=50 t_co=5000ms reburst=60000ms cap=300000ms tune=on
+2026-12-02 19:49:33.541 hub: pird connected (pid 1991)
+2026-12-02 19:49:33.541 hub: micd connected (pid 1991)
+2026-12-02 19:49:33.541 hub: arm button press #1
+2026-12-02 19:49:33.541 hub: arm: DISARMED -> EXIT_DELAY (button)
+2026-12-02 19:49:33.541 hub: arm: LED blink (not wired yet)
+2026-12-02 19:49:34.531 hub: arm: EXIT_DELAY -> ARMED (exit delay over)
+2026-12-02 19:49:34.531 hub: arm: LED off (not wired yet)
+2026-12-02 19:49:34.545 hub: voice: speech bands z=12.2, 20 of the last 100 frames
+2026-12-02 19:49:34.545 hub: event 1 opened (sound onset)
+2026-12-02 19:49:34.546 hub: tune: voice? last 1 s: speech z max=38.9 (k_voice 3), low band z=-1.2, 50 frames counted, 50/100 in 2 s (needs 20)
+2026-12-02 19:49:34.579 hub: tune: voice? last 1 s: speech z max=7.6 (k_voice 3), low band z=-0.0, 50 frames counted, 100/100 in 2 s (needs 20)
+2026-12-02 19:49:34.612 hub: tune: voice? last 1 s: speech z max=5.3 (k_voice 3), low band z=-1.5, 50 frames counted, 100/100 in 2 s (needs 20)
+2026-12-02 19:49:34.645 hub: tune: voice? last 1 s: speech z max=4.4 (k_voice 3), low band z=1.9, 50 frames counted, 100/100 in 2 s (needs 20)
+2026-12-02 19:49:34.678 hub: tune: voice? last 1 s: speech z max=3.9 (k_voice 3), low band z=0.6, 50 frames counted, 100/100 in 2 s (needs 20)
+2026-12-02 19:49:34.711 hub: tune: voice? last 1 s: speech z max=3.4 (k_voice 3), low band z=0.8, 50 frames counted, 100/100 in 2 s (needs 20)
+2026-12-02 19:49:34.744 hub: tune: voice? last 1 s: speech z max=3.1 (k_voice 3), low band z=-0.0, 15 frames counted, 65/100 in 2 s (needs 20)
+2026-12-02 19:49:34.777 hub: tune: voice? last 1 s: speech z max=2.9 (k_voice 3), low band z=1.7, 0 frames counted, 15/100 in 2 s (needs 20)
+2026-12-02 19:49:34.811 hub: tune: voice? last 1 s: speech z max=2.7 (k_voice 3), low band z=1.0, 0 frames counted, 0/100 in 2 s (needs 20)
+2026-12-02 19:49:34.844 hub: tune: voice? last 1 s: speech z max=2.5 (k_voice 3), low band z=0.6, 0 frames counted, 0/100 in 2 s (needs 20)
+2026-12-02 19:49:35.531 hub: event 1 closed: SOUND_ONLY dur=0.2s edges=0 images=0
+2026-12-02 19:49:39.531 hub: hb: up=5s pird=ok camd=absent micd=ok edges=0 events=1 bursts=0 cam_fail=0 mic_frames=7700 impulses=0 voices=1 imp_zmax=1.8 voice_zmax=38.9
+2026-12-02 19:49:40.038 hub: signal 15, shutting down
+2026-12-02 19:49:40.038 hub: exit 0
+  test_status
+2026-12-02 19:49:40.076 hub: store: recovered events seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:49:40.077 hub: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:49:40.077 hub: boot #1 recorded; next event id 1
+2026-12-02 19:49:40.077 hub: arm: DISARMED (restored)
+2026-12-02 19:49:40.077 hub: start pid=2073 data=/tmp/pss-test-kHVRLt/data sock=/tmp/pss-test-kHVRLt/run/hub.sock quiet=300ms burst=3x20ms k_imp=6 k_voice=3 warmup=50 t_co=500ms reburst=60000ms cap=300000ms
+2026-12-02 19:49:40.087 hub: pird connected (pid 1991)
+2026-12-02 19:49:40.087 hub: camd connected (pid 1991)
+2026-12-02 19:49:40.087 hub: micd connected (pid 1991)
+2026-12-02 19:49:43.109 hub: micd disconnected (EOF)
+2026-12-02 19:49:44.119 hub: signal 15, shutting down
+2026-12-02 19:49:44.119 hub: exit 0
+2026-12-02 19:49:44.151 hub: store: recovered events seg=1 valid=1 truncated_bytes=0
+2026-12-02 19:49:44.152 hub: store: recovered stats seg=1 valid=0 truncated_bytes=0
+2026-12-02 19:49:44.153 hub: boot #2 recorded; next event id 1
+2026-12-02 19:49:44.153 hub: arm: DISARMED (restored)
+2026-12-02 19:49:44.153 hub: start pid=2198 data=/tmp/pss-test-kHVRLt/data sock=/tmp/pss-test-kHVRLt/run/hub.sock quiet=300ms burst=3x20ms k_imp=6 k_voice=3 warmup=50 t_co=500ms reburst=60000ms cap=300000ms
+ok
+== build-asan/tests/test_supervisor
+  test_restart_rules
+  test_no_orphans
+  test_real_hub_and_camd
+ok
+== all tests passed (build-asan)
+make[1]: Leaving directory '/home/opendleton24/pss'
