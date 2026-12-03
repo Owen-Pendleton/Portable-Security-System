@@ -34,6 +34,10 @@ the M2 design and why.
   its PIR unplugged, and the Pi time before the soak went to IRQ vs.
   poll. Behaviour is predicted from the code only (Section 6) and listed
   as a limitation in EVALUATION.md.
+- **`kill -9` test: each child 10x reduced to `camd` once** (Pi,
+  2026-12-02; restarted in 1.19 s). Pi time before the soak went to
+  IRQ vs. poll. The supervisor restarts every child through the same
+  code path, and the tests kill children too (`tests/test_supervisor.c`).
 - **Accuracy trials: 30 x 5 cases reduced to 10 x 4.** Time; and the
   fan-blown-curtain case was not run (no fan available), so motion from
   non-human sources is untested.
@@ -423,7 +427,7 @@ The soak and the demo run on live sensors.
 | **Entry durability** | 20 power pulls 5–60 s after a confirmed ENTRY | 20/20 entries present after reboot, marked `interrupted` |
 | **D: power-cut recovery** | 20 power pulls at random during clip and log writes | 0 corrupt records accepted; 0 dangling clip refs |
 | **D: write volume** | `/proc/<pid>/io`, `/sys/block/mmcblk0/stat` | < 1 GB/day at 20 entries/day |
-| **E: fault recovery** | `kill -9` each child 10×; unplug mic 10× for 10 min | detection < 1 s (crash) / < 15 s (hang); restart < 5 s; no fd growth |
+| **E: fault recovery** | `kill -9` each child 10× (**reduced** to `camd` once, Section 0); unplug mic 10× for 10 min | detection < 1 s (crash) / < 15 s (hang); restart < 5 s; no fd growth |
 | **PIR unplug** | **Cut** (Section 0): not run | Behaviour predicted from the code and reported as a limitation |
 | **Camera start latency** | PIR edge → first JPEG mtime | report distribution (~1 s expected) |
 | **Resource footprint** | hourly soak heartbeats | flat RSS (< 1 MB drift after warm-up); plotted |
