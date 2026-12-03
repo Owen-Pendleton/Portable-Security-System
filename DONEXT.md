@@ -156,6 +156,9 @@ Section 9 rows). After Owen's Pi work, each one is either described as run
 or moved to "Cut" with its reason. Then remove the TODO in Section 0.
 
 ## FOR BRYAN (Dec 2): corrections after re-checking the trial logs (Owen)
+**ADDRESSED (Bryan's session, Dec 2):** points 1 and 2 verified against
+`eval/trials-log.txt` and fixed in `eval/trials-matrix.txt`, EVALUATION.md
+and the FINDINGS entry below. Points 3 and 4 noted (Owen's procedure).
 Bryan, paste this section to your Claude. Checked `eval/trials-matrix.txt`
 and the EVALUATION.md draft against `eval/trials-log.txt`. 37/40 and both
 false-alarm explanations hold up. Two things need fixing, plus two
@@ -285,12 +288,15 @@ to 10 x 4 (time; fan-blown-curtain case dropped, no fan available).
 - Repo at 42 commits (40 needed).
 
 ## FINDINGS to write up (not fixed; no code changes mid-trials)
-- **Doors are mostly missed by the decay rule, not the threshold.** In
-  tuning and in trial 1 most door sounds scored 8-28 (k_imp 6) but were
-  rejected with "fell only 5-9 dB in 140 ms" (the rule needs 10 dB). This
-  is the main reason an entry can be logged as MOTION only. A possible fix
-  later is a smaller `AUDIO_DECAY_DB`; it is an algorithm change (plan +
-  approval first, and after the soak it can't go in).
+- **Door sounds and the decay rule (corrected Dec 2 after Owen's
+  re-check).** In tuning, many door sounds scored 8-28 (k_imp 6) but were
+  rejected with "fell only 5-9 dB in 140 ms" (the rule needs 10 dB; the
+  printout rounds to whole dB, so "fell only 10 dB" means e.g. 9.7). But
+  the one missed entry in the trials (trial 4) was **not** a decay
+  rejection: the door sound was counted, and the PIR's first edge came
+  5.35 s later, just outside the 5 s window. A smaller `AUDIO_DECAY_DB` or
+  a wider `T_co` are untested algorithm changes (plan + approval first;
+  a wider window also widens the room for phantom-tick false alarms).
 - **The heartbeat's `imp_zmax` / `voice_zmax` only cover time with no
   motion event open** (`audio.c:173-177`, they update only while learning),
   so they can't tell how loud a missed door was. Use `--tune` for that.

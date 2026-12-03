@@ -34,11 +34,11 @@ False ENTRY 2/20 = **10 %** (target ≤ 5 %, missed).
 | Hallway noise, door never opened (5 jiggling, 5 knocking) | 2 false alerts |
 | Empty room, 2 min, nobody near | 0 false alerts |
 
-**The miss (trial 4)** was logged as MOTION with no photos: the door sound
-was not counted within 5 s of the motion. The tuning log (`eval/tune-*`)
-shows why doors get missed: most door sounds scored 8-28 (above `K_imp`),
-but failed the decay rule, which requires the sound to fall 10 dB within
-140 ms; doors fell only 5-9 dB. We did not change the rule mid-trials.
+**The miss (trial 4)** was logged as MOTION with no photos. The door sound
+was counted (20:02:37.711, z = 29.2), but the PIR's first edge came 5.35 s
+later, just outside the 5 s window `T_co`. The PIR, not the audio, was
+late. A wider window might catch this, but it is untested and would also
+give the phantom pulses (Section 6) more room to cause false alerts.
 
 **Both false alerts** (trials 25 and 30) were a hallway sound followed 1.3
 and 1.7 s later by a **phantom PIR pulse** (Section 6), not by real motion.
@@ -136,7 +136,10 @@ nobody moving (`eval/trials-log.txt`; all 10 "empty room" MOTION events,
 #53-#62, are these pulses). The rhythm did not change when the service was
 restarted at about 19:40:46, and one pulse arrived during `pird`'s 60 s
 warm-up, so it does not come from our code; nothing in our code runs on a
-121 s timer. It caused both false alerts in Section 1. **TODO (Owen, Dec 2):
+121 s timer. Of the 48 pulses expected from 19:39 to 21:14, 34 are in the
+log, each within 0.1 s of the 121 s timing; 7 fall in a gap in the saved
+log (19:46:33-19:57:32) and 7 during trials where real motion was already
+happening. It caused both false alerts in Section 1. **TODO (Owen, Dec 2):
 result of watching GPIO17 with our system stopped, and of removing likely
 sources one at a time** (procedure in DONEXT.md).
 
@@ -165,9 +168,13 @@ clean on the lab machines for every test binary (2026-12-01). `pird` and
 ## 10. Limitations
 
 Closing the loop on DESIGN.md Section 8:
-- **Doors are missed by the decay rule**, not the loudness threshold (trial
-  4; tuning). A smaller decay requirement might help; we did not change an
-  algorithm we had not re-tested.
+- **A fixed 5 s window between motion and sound.** A door opened and a
+  person stepping into the PIR's view more than 5 s later is logged as
+  MOTION only (trial 4: 5.35 s).
+- **Some door sounds fail the decay rule.** In tuning, many door sounds
+  scored 8-28 (above `K_imp`) but fell only 5-9 dB within 140 ms, short of
+  the 10 dB required. A smaller requirement might help; we did not change
+  an algorithm we had not re-tested.
 - **Coughs count as door sounds** (scores 7-42, overlapping doors).
   Raising `K_imp` lost doors without separating coughs, so we kept 6.
 - **Far or quiet talking is not counted as voice.** Fan and music each
