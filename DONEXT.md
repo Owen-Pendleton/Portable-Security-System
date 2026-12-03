@@ -9,7 +9,7 @@ Strike each line when done. "EVAL" = EVALUATION.md.
 
 | Owen's result | Then update |
 |---|---|
-| **Phantom tick, corrected** (Owen said one file/claim in 16848c2 was wrong) | EVAL Section 6 (TODO) and Limitations; `eval/trials-matrix.txt` "PHANTOM PIR TICK"; Bryan's PROMPTLOG episode 3 (facts step 4 + replace "Pi check isn't finished yet..."); soak checklist "Wi-Fi" line |
+| ~~**Phantom tick, corrected**~~ **DONE** (Dec 2, from `eval/pir-tick-summary.txt`) | ~~EVAL Section 6 and Limitations; trials-matrix; PROMPTLOG episode 3 facts~~. **Still open:** Bryan replaces "Pi check isn't finished yet..." in his episode 3 judgment; Wi-Fi state decided together at soak start (Owen suggests off) |
 | **IRQ vs. poll** | EVAL Section 3 (method, data, conclusion) and Section 2 (latency under load); DESIGN.md Section 0 "Measurements still to settle" and the Section 9 B rows |
 | **kill -9** (camd at least) | EVAL Section 5 row + log excerpt; check the log line quoted in DESIGN.md Section 6 matches |
 | **`make asan` on the Pi** | EVAL Section 9 |

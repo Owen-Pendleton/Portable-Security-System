@@ -85,9 +85,14 @@ if it was a bug in our code, the 48 h soak would fill with fake events
    runs on a 121 s timer (`grep` of `src/`).
 3. Impact: both false alerts in the trials were a hallway sound plus one of
    these pulses within 5 s (events #47, #52).
-4. Next step on the Pi (Owen, with his Claude): stop our service, watch the
-   pin with `gpiomon GPIO17`, then remove suspects one at a time (mic
-   unplugged, chargers moved, PIR dome covered).
+4. On the Pi (Owen, with his Claude, Dec 2, `eval/pir-tick-summary.txt`):
+   with our service stopped, `gpiomon GPIO17` still showed the pulses; also
+   with the PIR dome covered and the mic unplugged. They stopped between
+   18:34 and 18:40 (the Wi-Fi radio went off in that window) and did not
+   come back, even with Wi-Fi on again or after a reboot. **Cause not
+   found.** Owen's first commit said "caused by WiFi radio"; his own
+   re-check showed the "radio on" runs never ran (our service held the
+   pin), and he corrected it.
 
 **Where the agent was wrong along the way:** see episode 5.
 

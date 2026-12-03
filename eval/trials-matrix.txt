@@ -76,9 +76,11 @@ every 121.000 s, phase-locked to the millisecond (.656-.660 s) from
 service restart (one fired during pird's 60 s warm-up). The same ~121 s
 pattern appears earlier (19:17:14, 19:19:15, 19:21:16, 19:23:17; events
 #19, #20) at a different phase. Nothing in our code runs on a 121 s
-timer (heartbeats are 5 s), so the source is outside our program. It
-is not yet explained; Pi evidence (full journal at the tick times,
-`gpiomon GPIO17` with the service stopped) is needed before any fix.
+timer (heartbeats are 5 s), so the source is outside our program.
+Checked on the Pi on 2026-12-02 (Owen, eval/pir-tick-summary.txt): the
+pulses continued with our service stopped, the PIR dome covered and the
+mic unplugged; they stopped between 18:34 and 18:40 and did not return
+(Wi-Fi on or off, after a reboot). Cause not identified.
 
 The log has two gaps with no lines at all: 19:25:05 to 19:38:43 (818 s)
 and 19:46:33 to 19:57:32 (659 s). No trial falls in either. Of the 48

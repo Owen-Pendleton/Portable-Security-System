@@ -139,9 +139,33 @@ warm-up, so it does not come from our code; nothing in our code runs on a
 121 s timer. Of the 48 pulses expected from 19:39 to 21:14, 34 are in the
 log, each within 0.1 s of the 121 s timing; 7 fall in a gap in the saved
 log (19:46:33-19:57:32) and 7 during trials where real motion was already
-happening. It caused both false alerts in Section 1. **TODO (Owen, Dec 2):
-result of watching GPIO17 with our system stopped, and of removing likely
-sources one at a time** (procedure in DONEXT.md).
+happening. It caused both false alerts in Section 1.
+
+**Check on the Pi** (Owen, 2026-12-02, `eval/pir-tick-summary.txt`, raw
+`gpiomon` captures in `eval/pir-tick-gpiomon-*.txt`). We watched GPIO17
+with `gpiomon` for 5-minute runs, nobody in front of the PIR, changing one
+thing at a time:
+
+| Run | Condition | Pulses |
+|---|---|---|
+| 1 | Our system stopped | yes, 121 s apart |
+| 2 | + PIR dome covered | yes, 121 s apart |
+| 3 | + USB mic unplugged | yes, 121 s apart (last 18:34:08) |
+| 4 | + Wi-Fi radio off (18:37:48) | none |
+| 5 | Wi-Fi on again (scanning), mic out | none |
+| 6 | After a reboot, Wi-Fi on, mic in (2 runs) | none (one stray pulse, not on the 121 s rhythm) |
+| control | hand waved in front | 5 pulses: the PIR works |
+
+This rules out our software, heat or light in the PIR's view, and the mic;
+the Pi's system journal shows nothing at any pulse time. The pulses
+stopped between 18:34 and 18:40, a window that contains the Wi-Fi radio
+being switched off, but switching it back on did not bring them back. So
+the source is **outside our program and not identified**: either the
+radio toggle reset something a reboot did not re-create, or a source
+outside the Pi stopped at about the same time. (Two runs meant to test
+"Wi-Fi on" were invalid: our service was running and held GPIO17, so
+`gpiomon` could not open it.) The soak log monitors for a return: `pird`
+logs every edge, so single 0.46 s pulses ~121 s apart would show.
 
 ## 7. Storage (mechanism D)
 
@@ -183,7 +207,10 @@ Closing the loop on DESIGN.md Section 8:
 - **Untested:** air conditioning (no control in the room), fan-blown
   curtains (no fan), any room but ours; hotel acoustics will differ.
 - **Phantom PIR pulses** (Section 6) can turn a hallway sound into a false
-  ENTRY; an unplugged PIR is not detected.
+  ENTRY. Their source was not identified; they stopped on Dec 2 and our
+  system has no defence against them if they return (it cannot tell a
+  real PIR pulse from a fake one of the same width). An unplugged PIR is
+  not detected either.
 - **Images, not video:** the camera starts only once motion and sound have
   both been seen, so the first seconds of an entry can be missed, and a
   burst gives 18-19 of the 20 frames asked for.
