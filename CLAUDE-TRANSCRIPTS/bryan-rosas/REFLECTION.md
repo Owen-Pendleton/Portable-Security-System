@@ -1,0 +1,62 @@
+
+# REFLECTION: Bryan Rosas
+
+> DRAFT: facts and quotes gathered by Claude from my transcripts (this
+> folder). The "My view" parts are mine to write, in my own words.
+
+## Where the agent was least reliable against real hardware
+
+- **Wiring the PIR (Nov 13, session b635dc58).** It told us the time knob
+  was "on the same side as the labels". At the board I said *"they're not
+  on the same side as the labels"*; it answered *"That was my mistake: on
+  many of these boards the knobs are on the other side."* It had never seen
+  our board.
+- **Reading a log number it designed itself (Dec 1, session 45cae154).**
+  The bug below: it concluded *"the door made essentially no sound"* from
+  a heartbeat value that didn't include the door at all.
+- **Treating missing log lines as silence (Dec 2, session a415cdbf).** It
+  said the phantom pulses started after a "quiet" 15 minutes; the saved
+  log simply had no lines for that time (PROMPTLOG episode 5).
+- **Explaining a result before checking it (Dec 2).** It blamed a missed
+  entry (trial 4) on the decay rule; Owen's re-check showed the real cause
+  was the 5 s window (PROMPTLOG episode 4).
+
+**My view.** *(To write: the pattern I see in these, and what I do now
+because of them.)*
+
+## Where it was most reliable
+
+- **Finding exact patterns in large logs:** a pulse every 121.000 s across
+  1,358 PIR edges and two hours of log, and the 3.1-4.4 s motion-sound gaps
+  that showed the 5 s window mattered.
+- **Building and checking code fast:** the supervisor (1,534 lines with
+  tests) in about 15 minutes, and every change run through `make test`,
+  `make asan` and `make netcheck` before commit.
+- **Correcting itself once it checked a source:** the code (`imp_zmax`),
+  the spec (the required changelog), and the raw log (trial 4).
+
+**My view.** *(To write: when I trusted it, and when I made it check
+first.)*
+
+## One bug it introduced that I caught, and how
+
+**The bug.** On Nov 18 (session 6fab4d79, commit 23274b5) Claude added
+`imp_zmax` to the hub's per-minute heartbeat, described in DESIGN.md as
+"the largest scores heard", for tuning on the Pi. In the code
+(`src/analysis/audio.c:173-177`) it is only updated while **no** motion
+event is open, so it skips exactly the moments that matter: an entry.
+
+**How it surfaced.** In the accuracy trials (Dec 1, session 45cae154),
+trial 1 was logged as MOTION only. Claude read `imp_zmax=2.4` for that
+minute and said *"So the door made essentially no sound in Trial 1"*, then
+asked whether the person had closed the door behind them. I said the door
+**was** closed. That didn't fit, so Claude checked the code and retracted:
+*"That 2.4 doesn't mean the door was quiet."*
+
+**What we did.** Turned tuning mode on for the rest of the trials (it logs
+every sound's score, events included), and documented the limitation in
+DESIGN.md Section 4 and our DONEXT.md findings. Not fixed: it only affects that log number,
+not detection, and it was found mid-trials.
+
+**My view.** *(To write: how I caught it, and what it taught me about
+trusting a number the agent hands me.)*
