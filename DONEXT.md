@@ -349,6 +349,20 @@ So the real evidence for pird/micd is a live run:
   reading pird (pull-up on the line), a disconnected or loose PIR wire is
   predicted to read as motion that never ends (`ok (motion now)`, event
   never closes). Loose PIR jumpers were seen Nov 13, so it is plausible.
+- **IRQ vs. poll: MOVED TO AFTER THE SOAK, option (c)** (Owen's call,
+  Dec 2). Does NOT block the code freeze: it needs no code change (poll
+  mode is pird's existing `--poll=10` flag in `deploy/pss.conf`). It can't
+  run during the soak (needs a service restart; stress-ng would skew the
+  soak CPU). Plan, weekend Dec 5-6, ~25 min, on the frozen build:
+  pird CPU time (`/proc/<pid>/stat` 14+15) and RSS over 5 min per run:
+  IRQ idle, IRQ + `stress-ng --cpu 4`, `--poll=10` idle, `--poll=10` +
+  stress-ng; hand waves during the IRQ runs give the **loaded** IRQ
+  latency distribution (`lat=..us`). Poll latency is **bounded (0-10 ms
+  plus read time), not measured**: loopback (DESIGN.md Section 9) is cut
+  (it needs the PIR detached and a jumper). For DESIGN.md Section 0
+  changelog and EVAL Section 3: say so plainly; PROBLEM.md:36-37 promises
+  "head-to-head ... latency and CPU", so revise that line too. Afterward:
+  `git checkout deploy/pss.conf` and restart, so the demo runs in IRQ mode.
 
 ## TOMORROW (Wed Dec 2): the crunch day, in this order
 1. ~~**Accuracy trials: confusion matrix.**~~ **DONE** (Dec 2):
