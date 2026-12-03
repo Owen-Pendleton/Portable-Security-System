@@ -21,6 +21,65 @@ Strike each line when done. "EVAL" = EVALUATION.md.
 When the last of IRQ/poll and power pulls is settled: remove the
 TODO in DESIGN.md Section 0 ("this document is not final").
 
+## SOAK PLAN CHANGED: headless, in another room (Owen, Dec 2) READ FIRST
+The soak runs the way a real install would: the Pi is moved to a room with
+no monitor and no network (WiFi off, likely no Ethernet), plugged in, and
+left alone. Nobody runs commands on it until Friday. This replaces steps
+5-9 of the checklist below; steps 1-4 are done.
+
+**Done so far (Dec 2 evening):**
+- Step 1: lab machine green at `6396693` (`make`, `make test`, `make asan`,
+  `make netcheck` all pass). Pi: ASan live run of all daemons, clean.
+- Step 2/3: **soak build = `81c8260`** on the Pi; code identical to
+  `6396693` (only `eval/asan-pi-2026-12-02.txt` and DONEXT changed in
+  between). Clean tree (`t.wav`, `t2.wav` moved out of the repo), then
+  `make clean && make`.
+- Step 4: persistent journal set up. The `nohup journalctl` second copy
+  is **dropped**: it would not survive the move's power cycle. The
+  persistent journal is the record.
+- **WiFi: off** (`sudo nmcli radio wifi off`, persists across reboots).
+
+**Key fact (code, `src/analysis/arm.h:17-19`):** the arm state survives a
+power cut: ARMED comes back ARMED, DISARMED comes back DISARMED. The button
+toggles and there is no LED, so **arm it at the desk with the screen, and
+never press the button blind.**
+
+**Before moving (at the desk, with the monitor):**
+1. Checks: `systemctl is-enabled pss` = enabled (starts at boot);
+   `timedatectl` = correct time with RTC set (no network there, so the RTC
+   is the only clock); `ls /var/log/journal` exists; `df -h /` has GB free;
+   `nmcli radio` = WiFi disabled.
+2. Practice power cycle, disarmed: `sudo shutdown -h now`, wait for the
+   green light to stop, unplug, replug, wait 2 min, log in:
+   `build/pss status` all ok; `journalctl --list-boots | tail -3` shows 2+
+   boots; `nmcli radio` still off.
+3. Arm at the desk: **cover the PIR dome** (folded cloth) so it doesn't log
+   an entry, press the button, `sleep 65; build/pss status` = **ARMED**,
+   then `sudo shutdown -h now` with the dome still covered. Uncover after.
+
+**In the other room:**
+4. Plug in, **write down the time = SOAK START**. Do NOT press the button.
+   Leave within ~1 min (boot + 60 s PIR warm-up gives ~90 s).
+
+**Thursday: required injected fault.** Walk in, unplug the USB mic, write
+down the time; plug it back in 10 min later, write down the time. Walking
+in records an ENTRY with photos: fine, realistic. **Do NOT press the
+button** (it would disarm and stay disarmed); it re-arms itself after 30 s.
+The journal gives exact times (`usb ... disconnect`, `micd ... exit 3`,
+`sup: micd exited 3`, restart); the "`pss status` at start, middle, end"
+snapshots come from the hub heartbeat lines (`micd=...`) instead.
+
+**Friday: end.** Do NOT press the button. Just unplug it **at least
+48 h 15 min after SOAK START** (a power cut can lose the journal's last few
+minutes; the margin keeps a full 48 h). At the desk it boots still ARMED
+and will log an entry once the PIR warms up: harmless (logs are cut at the
+48 h mark); to keep it quiet, disarm with the button while watching
+`build/pss status`. Then save, with `--since` SOAK START and `--until`
+SOAK START + 48 h: `journalctl -u pss -o short-precise` (full soak
+journal), the boot list, and `build/pss events`, copied into `eval/`
+**unedited**. The start file (`eval/soak-start-2026-12-02.txt`) is written
+then too, from the journal (first `soak:` line = step 8).
+
 ## SOAK START CHECKLIST (both, at the Pi, tonight Dec 2)
 The 48 h soak is "the test suite of last resort" (CLAUDE.md) and the build
 we demo. A bad start costs two days, so do every step, in order, and paste
