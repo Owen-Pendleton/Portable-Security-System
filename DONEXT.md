@@ -6,11 +6,24 @@
 - Before moving: all checks passed. RTC kept correct time with the Pi
   unplugged overnight and no network; practice power cycle OK.
 - The soak started Thursday, not Wednesday, so the dates below shift by a day:
-  - **Mic unplug (injected fault): Friday Dec 4**, any time; 10 min. Write
+  - **Mic unplug (injected fault): Friday Dec 4, ~18:00** (24 h mark); 10 min. Write
     down unplug and replug times. Do NOT press the button.
   - **End: unplug no earlier than Sat 2026-12-05 18:20:41** (start +
-    48 h 15 min). Logs cut `--since "2026-12-03 18:05:41"
-    --until "2026-12-05 18:05:41"`.
+    48 h 15 min). At the desk it boots ARMED; disarm with the button while
+    watching `build/pss status`. Then save, unedited:
+    ```sh
+    cd ~/pss
+    S="2026-12-03 18:05:41"; U="2026-12-05 18:05:41"
+    journalctl -u pss -o short-precise --since "$S" --until "$U" > eval/soak-journal-2026-12-03.txt
+    journalctl -o short-precise --since "$S" --until "$U" > eval/soak-journal-all-2026-12-03.txt  # kernel USB lines, undervoltage, reboots
+    journalctl --list-boots > eval/soak-boots-2026-12-03.txt
+    df -h / >> eval/soak-boots-2026-12-03.txt
+    build/pss events > eval/soak-events-2026-12-03.txt   # from the event store, not the journal
+    ```
+    Check: first lines near 18:05:41 Thu (later = journal rotated, note it);
+    last lines reach 18:05:41 Sat. Then `sudo nmcli radio wifi on`,
+    `git pull`, add the 4 files, commit `M5: soak logs (raw)`, push (or copy
+    by USB stick).
   - Start file name: `eval/soak-start-2026-12-03.txt` (not 12-02).
   - IRQ vs. poll runs after the soak ends (Sat evening or Sun Dec 6).
     **Demo signup closes Sun Dec 6.**
