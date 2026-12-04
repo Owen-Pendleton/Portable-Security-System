@@ -1,5 +1,20 @@
 # DONEXT: where we stopped (2026-12-01, end of day)
 
+## SOAK RUNNING (Owen, Dec 3)
+- **SOAK START: Thu 2026-12-03 18:05:41 MST** (phone time at plug-in, other
+  room). Build `81c8260`. Armed at the desk, headless, WiFi off, no Ethernet.
+- Before moving: all checks passed. RTC kept correct time with the Pi
+  unplugged overnight and no network; practice power cycle OK.
+- The soak started Thursday, not Wednesday, so the dates below shift by a day:
+  - **Mic unplug (injected fault): Friday Dec 4**, any time; 10 min. Write
+    down unplug and replug times. Do NOT press the button.
+  - **End: unplug no earlier than Sat 2026-12-05 18:20:41** (start +
+    48 h 15 min). Logs cut `--since "2026-12-03 18:05:41"
+    --until "2026-12-05 18:05:41"`.
+  - Start file name: `eval/soak-start-2026-12-03.txt` (not 12-02).
+  - IRQ vs. poll runs after the soak ends (Sat evening or Sun Dec 6).
+    **Demo signup closes Sun Dec 6.**
+
 Read CLAUDE.md, M4-Status.md and this file before starting. `git pull` first.
 M5 is due **Wed Dec 9**; demos Dec 9-16 in CSB120. **Demo signup closes
 Sun Dec 6** (link in the TPD3 announcement).
