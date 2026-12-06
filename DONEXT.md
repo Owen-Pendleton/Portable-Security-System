@@ -1,6 +1,146 @@
 # DONEXT: where we stopped (2026-12-01, end of day)
 
-## SOAK RUNNING (Owen, Dec 3)
+## SOAK 1 RESULTS (Owen, Sat Dec 5) READ FIRST
+Raw files (unedited, `8a941a5` + `3989788`): `eval/soak-events-2026-12-03.txt`
+(`pss events`), `eval/soak-events-all-2026-12-03.txt` (`pss events --all`:
+plus the hub's per-minute stats records), `eval/soak-boots-2026-12-03.txt`,
+`eval/soak-journal-diag-2026-12-05.txt`, `eval/soak-mic-unplug-2026-12-04.txt`
+(Owen's note only). `eval/soak-journal-2026-12-03.txt` and
+`eval/soak-journal-all-2026-12-03.txt` say only `-- No entries --` (below).
+
+**THE JOURNAL WAS LOST. The hourly `soak:` lines (RSS, CPU, fds, restarts
+per process) do not exist anywhere.** `/var/log/journal` is empty, mtime Dec 4
+2025: journald never wrote a `<machine-id>` folder there, so the journal was
+RAM-only all soak and was wiped at the end-of-soak power cut. `--list-boots`
+shows one boot (Sat 18:56:33, at the desk). This contradicts the Dec 3
+"practice power cycle: 2+ boots" check. **Cause found (Dec 5,
+`systemd-analyze cat-config`, photo IMG_4256):** Raspberry Pi OS ships
+`/usr/lib/systemd/journald.conf.d/40-rpi-volatile-storage.conf` with
+`Storage=volatile`, which overrides the default `auto`, so creating
+`/var/log/journal` (Dec 2 step 4) did nothing. Fix: an `/etc` drop-in
+`/etc/systemd/journald.conf.d/99-pss-persistent.conf` with `Storage=persistent`
+(loads after `40-`). README setup should get this step too. Not recoverable
+for soak 1. Saved Dec 5 before any change: `eval/journal-desk-boot-2026-12-05.txt`
+(4358 lines, the desk boot after the soak).
+
+**What the event store proves** (hub-written, synced, survived the power cut):
+- **Ran 48 h 46 min with no hub restart:** BOOT #41 Thu 2026-12-03 18:05:53
+  (12 s after plug-in) to BOOT #42 Sat 2026-12-05 18:56:35 (at the desk).
+  The hub writes BOOT at every start (`hub.c:write_boot`); its counters never
+  reset. Owen unplugged ~18:52 Sat (after the 18:20:41 earliest end).
+- **2,901 per-minute stats records**, Thu 18:05:58 to Sat 18:52:04, **no gap
+  over 75 s** (period ~61 s).
+- **PIR and camera alive in every record.** Mic offline only during the
+  test. **0 camera failures**, 16 bursts, 249 PIR edges over the soak.
+- **Mic unplug (injected fault), Fri Dec 4**, from `mic_frames` (~3,050/min):
+  minute ending 18:04:01 = 1,547 frames and mic offline (**unplugged ~18:03:30**);
+  18:05-18:13 = 0 frames; minute ending 18:14:09 = 97 frames and mic ok (**back
+  ~18:14:07**). **~10.6 min.** Owen's paper times ~18:03 / ~18:14. ENTRY #360
+  18:01:45 = Owen walking in; MOTION #361 18:13:39 tagged `[audio-offline]`
+  (detection kept running on PIR + camera). No SOUND events 18:01-18:17.
+  Exact `micd exit 3` / restart lines were journal-only: lost.
+- **Arm state:** ARMED all soak; re-armed itself 30 s after each entry; came
+  back ARMED after the final power cut; disarmed at the desk 18:57:13.
+  ENTRY #538 Sat 18:52:16 `[interrupted (power lost)]` = Owen ending the soak
+  (the interrupted-entry record works).
+- **Entries, all real people, 0 false ENTRY alarms:** Thu 18:06:30 #65 (Owen
+  leaving after plug-in); Fri 08:56 #262, 10:29 #269, 12:16 #280, 12:17 #281,
+  14:45 #321 (roommates; the Pi was in the **laundry room**); Fri 18:01 #360
+  (mic test); Sat 18:52 #538 (end). **Missed entries: unknown** (no log of
+  roommates' visits), so no recall claim from the soak.
+- **Fri 01:50:47 MOTION #157** (6 edges, no counted sound, so no ENTRY):
+  unexplained unless a roommate was in there.
+- **465 SOUND events** (78 Thu, 283 Fri, 104 Sat; ~10/h): washer, dryer,
+  household. None became a false ENTRY by itself.
+
+**Finding / limitation: ENTRY #269 lasted 84 min 55 s** (Fri 10:29:25 to
+11:54:20). A roommate was doing laundry. A counted sound keeps an open event
+alive like motion does (`src/hub/hub.c:359-360`; closes after 30 s of neither).
+PIR edges by minute: 95 to 123 (10:29-10:38, loading), 123 to 143 (~10:50-10:58),
+**no edges 10:58-11:38 (40 min, nobody moving)**, 143 to 157 (~11:40-11:48).
+So the washer's sounds held the event open. Consequence: while a machine
+holds an event open, a second person walking in is folded into it and gets
+**no new ENTRY report** (they do get photos: motion re-bursts, bursts 4 to 9).
+For EVAL Limitations. Not fixed (code freeze).
+
+**For Bryan (EVAL):**
+- Section 5 "Mic unplugged 10 min during the soak" row: from the above.
+- Section 8: start/end, build `81c8260`, no restart, 2,901 records with no gap,
+  mic fault, events. The hourly soak lines and RSS/CPU plot **can't be made
+  from soak 1.**
+- Section 4 / DESIGN.md Section 9 "Resource footprint: flat RSS (< 1 MB drift),
+  plotted": **unproven by soak 1.** The spec: "A device that leaks for 48 hours
+  and happens not to die has not passed the soak." Soak 1 shows it didn't die,
+  not that it didn't leak.
+
+**Decision needed (Owen + Bryan): rerun the soak (soak 2)?** Recommendation:
+yes, if the journal is fixed and verified first. Due Wed Dec 9: a start by Sat
+night or Sun morning ends Mon night or Tue morning. Order: (1) ~~IRQ vs. poll~~
+DONE; (2) ~~`git checkout deploy/pss.conf`~~ DONE; (3) journal persistence:
+~~fix~~ DONE Dec 5 (drop-in written, `/var/log/journal/300fcb4b...` exists);
+still to do: verify with a real reboot:
+`ls /var/log/journal/` shows a `<machine-id>` folder and
+`journalctl --list-boots` shows 2+ boots; (4) same build `81c8260`, same
+procedure as soak 1 (arm at the desk, headless, mic unplug at 24 h). Keep soak 1
+in `eval/` either way: it's still evidence of 48 h without a restart and of
+the fault. If no rerun: soak 1 plus a short measured footprint run (e.g. 1-2 h,
+`soak:` lines saved before shutdown), labeled honestly as not 48 h.
+
+## IRQ vs. POLL: DONE (Owen, Sat Dec 5, method (c), build `81c8260`)
+Raw (`0a9a42e`): `eval/irq-vs-poll-{irq,poll}-{idle,load}.txt` (pird
+`date`, VmRSS, `/proc/<pid>/stat` fields 14+15 at start and end),
+`eval/irq-vs-poll-{irq,poll}-journal.txt`. Photos of every step:
+`eval/irq-vs-poll-*-photo.jpg`. System disarmed (no bursts); ~10 hand waves
+per run, then out of view; load = `stress-ng --cpu 4 --timeout 600s`.
+**Two raw start/end files were overwritten by typos** (run 1 by run 2's
+`F+` typo, run 3's start lines by `>` instead of `>>`). Those lines are
+transcribed from the photos, marked TRANSCRIBED in the files; the photos
+are the originals.
+
+**CPU** (ticks = 10 ms; user+sys summed: the kernel's user/sys split is
+estimated and shifted between runs 3 and 4, the sum is exact):
+
+| Run | Mode | Load | Window | Ticks | CPU % of a core | RSS |
+|---|---|---|---|---|---|---|
+| 1 | IRQ | idle | 20:00:27-20:13:21 (774 s) | 1 | ~0.001 % | 1664 kB flat |
+| 2 | IRQ | stress-ng | 20:17:15-20:29:30 (735 s) | 0 | < 0.002 % | 1664 kB flat |
+| 3 | poll 10 ms | idle | 21:21:06-21:51:54 (1848 s) | 224 | 0.12 % | 1648 kB flat |
+| 4 | poll 10 ms | stress-ng | 21:57:16-22:11:49 (873 s) | 119 | 0.14 % | 1648 kB flat |
+
+Polling costs ~100x the CPU of IRQ (100 wakeups/s, ~12 us each, whether or
+not anything happened); both tiny. Runs are 12-31 min, not exactly 10 (the
+end line was typed late); % uses the real window.
+
+**IRQ latency** (`pird: edge ... lat=..us`, edge-to-userspace, rises and
+falls), split by run window:
+
+| | n | min | p50 | p90 | p99 | max | mean (us) |
+|---|---|---|---|---|---|---|---|
+| IRQ idle (run 1) | 64 | 12 | 21 | 27 | 32 | 36 | 21.8 |
+| IRQ + stress-ng (run 2; all edges 20:18:18-20:20:34, inside the load) | 34 | 28 | 35 | 41 | 45 | 46 | 35.9 |
+
+Load raised the median ~14 us; worst case stayed under 50 us. (The trials'
+IRQ numbers, n = 1358, had max 1305 us: tune mode on and a different day.)
+21 more `lat=` lines in the file fall between runs and are excluded.
+**Poll latency: bounded, not measured** (0-10 ms + read time; pird logs
+`(poll)` with no timestamp, `pird.c:191-196`). Poll runs logged 58 and 46
+`(poll)` edges, so the PIR was detected in poll mode. Poll mode confirmed:
+`pird: polling every 10 ms` at 21:15:54 (restart). Back to IRQ afterward
+(`git checkout deploy/pss.conf`, restart).
+
+**For Bryan:** EVAL Section 3 (method, data, conclusion from the above),
+Section 2 loaded-latency row; DESIGN.md Section 0 "Measurements still to
+settle" and Section 9 B rows (method (c); loopback cut); PROBLEM.md:36-37
+("head-to-head ... latency and CPU": latency is head-to-head only as bound
+vs. measured).
+
+**Footprint bonus:** the journal now keeps `soak:` lines. One saved in
+`eval/irq-vs-poll-irq-journal.txt` (20:56:40, up 2 h, disarmed, idle):
+hub 1792 kB / 3140 ms CPU, camd 1568 kB / 40 ms, pird 1664 kB / 70 ms,
+micd 3920 kB / 20570 ms, supervisor 1616 kB / 360 ms; 0 restarts. A data
+point, not a substitute for soak 2.
+
+## SOAK 1 RUNNING (Owen, Dec 3) DONE, see results above
 - **SOAK START: Thu 2026-12-03 18:05:41 MST** (phone time at plug-in, other
   room). Build `81c8260`. Armed at the desk, headless, WiFi off, no Ethernet.
 - Before moving: all checks passed. RTC kept correct time with the Pi
@@ -38,13 +178,13 @@ Strike each line when done. "EVAL" = EVALUATION.md.
 | Owen's result | Then update |
 |---|---|
 | ~~**Phantom tick, corrected**~~ **DONE** (Dec 2, from `eval/pir-tick-summary.txt`) | ~~EVAL Section 6 and Limitations; trials-matrix; PROMPTLOG episode 3 facts~~. **Still open:** Bryan replaces "Pi check isn't finished yet..." in his episode 3 judgment; Wi-Fi state decided together at soak start (Owen suggests off) |
-| **IRQ vs. poll**: AFTER the soak (Owen, Dec 2). Must need NO code change (soaked build = submitted build), i.e. the bound+CPU method with the existing poll mode; a loopback method needing new pird code would have had to land before the freeze | EVAL Section 3 (method, data, conclusion) and Section 2 (latency under load); DESIGN.md Section 0 "Measurements still to settle" and the Section 9 B rows |
+| ~~**IRQ vs. poll**~~ **DONE** (Dec 5, see "IRQ vs. POLL: DONE"). AFTER the soak (Owen, Dec 2). Must need NO code change (soaked build = submitted build), i.e. the bound+CPU method with the existing poll mode; a loopback method needing new pird code would have had to land before the freeze | EVAL Section 3 (method, data, conclusion) and Section 2 (latency under load); DESIGN.md Section 0 "Measurements still to settle" and the Section 9 B rows |
 | ~~**kill -9** (camd)~~ **DONE** (Dec 2) | ~~EVAL Section 5 row + log excerpt; DESIGN.md Section 6 line matches~~. Only camd, once: listed as reduced in DESIGN Section 0 (Bryan, Dec 2). Optional if Pi time: kill pird/micd/hub once each before the soak |
 | ~~**`make asan` on the Pi**~~ **DONE** (Dec 2) | ~~EVAL Section 9~~ (incl. the live sanitized run, since `make asan` doesn't cover real pird/micd) |
 | ~~**README blanks**~~ **DONE** (Dec 2) | ~~re-read README.md~~: no [CONFIRM] left. apt list still not checked against the Pi |
 | ~~**PIR unplug**~~ **CUT** (Owen, Dec 2) | ~~EVAL Section 5 row and Limitations; DESIGN.md Section 0, Section 6 PIR row, Section 9 row~~ |
 | **Power pulls** (if run, or cut) | EVAL Sections 5 and 7; DESIGN.md Section 0 and Section 9 |
-| **Soak started** | Top of DONEXT (start time, commit); EVAL Section 8; idle footprint (EVAL Section 4) from the first soak lines |
+| ~~**Soak started**~~ **Soak 1 ENDED** (Dec 5; journal lost, see "SOAK 1 RESULTS") | EVAL Section 5 soak mic row and Section 8 from the event store; idle footprint (EVAL Section 4) needs soak 2 or a short run |
 
 When the last of IRQ/poll and power pulls is settled: remove the
 TODO in DESIGN.md Section 0 ("this document is not final").
