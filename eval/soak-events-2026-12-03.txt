@@ -1,0 +1,691 @@
+2026-10-23 18:51:33  BOOT    #1
+2026-10-23 18:55:27  BOOT    #2
+2026-10-23 19:18:24  BOOT    #3
+2026-10-23 19:19:25  SOUND   #1        31s  edges=0   images=17  clips/1.dir
+2026-10-23 19:20:42  SOUND   #2         0s  edges=0   images=18  clips/2.dir
+2026-10-23 19:33:09  BOOT    #4
+2026-10-23 19:33:26  SOUND   #3        17s  edges=0   images=18  clips/3.dir  [closed-at-shutdown]
+2026-11-13 16:12:41  BOOT    #5
+2026-11-13 16:17:44  BOOT    #6
+2026-11-13 16:19:14  MOTION  #4      1m02s  edges=9   images=18  clips/4.dir  [audio-offline]  [closed-at-shutdown]
+2026-11-13 16:45:02  BOOT    #7
+2026-11-13 16:47:28  MOTION  #5        50s  edges=11  images=0   -
+2026-11-13 16:49:29  MOTION  #6        14s  edges=1   images=0   -
+2026-11-13 16:50:29  ENTRY   #7        18s  edges=3   images=18  clips/7.dir  [closed-at-shutdown]
+2026-11-13 17:26:37  BOOT    #8
+2026-11-13 17:28:21  BOOT    #9
+2026-11-13 19:11:50  BOOT    #10
+2026-11-13 19:12:09  BOOT    #11
+2026-11-13 19:12:15  BOOT    #12
+2026-11-13 19:12:18  BOOT    #13
+2026-11-13 19:18:43  BOOT    #14
+2026-11-13 19:19:33  BOOT    #15
+2026-11-13 19:20:43  EXIT_DELAY
+2026-11-13 19:21:43  ARMED
+2026-11-13 19:21:58  GRACE
+2026-11-13 19:22:28  ARMED   #8    entry reported
+2026-11-13 19:23:18  DISARMED
+2026-11-13 19:21:54  ENTRY   #8      1m34s  edges=17  images=19  clips/8.dir  [closed-at-shutdown]
+2026-11-13 19:28:45  BOOT    #16
+2026-11-13 19:30:26  BOOT    #17
+2026-11-13 19:32:55  BOOT    #18
+2026-11-13 19:33:57  EXIT_DELAY
+2026-11-13 19:34:57  ARMED
+2026-11-13 19:35:27  GRACE
+2026-11-13 19:35:50  DISARMED #9    entry owner
+2026-11-13 19:36:02  EXIT_DELAY
+2026-11-13 19:35:09  ENTRY   #9        26s  edges=2   images=18  clips/9.dir
+2026-11-13 19:37:03  ARMED
+2026-11-13 19:37:17  GRACE
+2026-11-13 19:37:15  ENTRY   #10         ?  edges=0   images=18  clips/10.dir  [interrupted (power lost)]
+2026-11-13 19:37:59  BOOT    #19
+2026-11-13 19:37:59  ARMED   #10   entry reported
+2026-11-13 19:39:17  GRACE
+2026-11-13 19:39:44  ARMED   #11   entry reported
+2026-11-13 19:38:12  ENTRY   #11     6m57s  edges=56  images=18  clips/11.dir
+2026-11-13 19:45:55  GRACE
+2026-11-13 19:46:25  ARMED   #12   entry reported
+2026-11-13 19:45:51  ENTRY   #12     4m25s  edges=50  images=18  clips/12.dir
+2026-11-13 19:51:21  GRACE
+2026-11-13 19:51:51  ARMED   #13   entry reported
+2026-11-13 19:51:19  ENTRY   #13     2m15s  edges=14  images=18  clips/13.dir
+2026-11-13 19:54:07  GRACE
+2026-11-13 19:54:37  ARMED   #14   entry reported
+2026-11-13 19:54:07  ENTRY   #14         ?  edges=0   images=19  clips/14.dir  [interrupted (power lost)]
+2026-11-18 16:33:14  BOOT    #20
+2026-11-18 16:34:23  GRACE
+2026-11-18 16:34:54  ARMED   #15   entry reported
+2026-11-18 16:33:53  ENTRY   #15    16m55s  edges=199 images=18  clips/15.dir  [closed-at-shutdown]
+2026-11-18 16:50:48  BOOT    #21
+2026-11-18 16:51:50  GRACE
+2026-11-18 16:52:21  ARMED   #16   entry reported
+2026-11-18 16:54:09  DISARMED
+2026-11-18 16:56:47  EXIT_DELAY
+2026-11-18 16:57:36  DISARMED
+2026-11-18 16:51:06  ENTRY   #16     6m38s  edges=9   images=54  clips/16.dir
+2026-11-18 16:59:22  EXIT_DELAY
+2026-11-18 17:00:23  ARMED
+2026-11-18 17:00:30  GRACE
+2026-11-18 17:01:01  ARMED   #17   entry reported
+2026-11-18 17:05:26  DISARMED
+2026-11-18 17:00:30  ENTRY   #17    19m50s  edges=252 images=91  clips/17.dir
+2026-12-01 16:52:03  BOOT    #22
+2026-12-01 16:52:48  EXIT_DELAY
+2026-12-01 16:53:49  ARMED
+2026-12-01 16:54:22  GRACE
+2026-12-01 16:54:53  ARMED   #18   entry reported
+2026-12-01 16:55:53  DISARMED
+2026-12-01 16:54:20  ENTRY   #18         ?  edges=0   images=37  clips/18.dir  [interrupted (power lost)]
+2026-12-01 16:58:28  BOOT    #23
+2026-12-01 17:33:25  BOOT    #24
+2026-12-01 18:15:39  BOOT    #25
+2026-12-01 18:26:29  BOOT    #26
+2026-12-01 19:15:33  EXIT_DELAY
+2026-12-01 19:16:34  ARMED
+2026-12-01 19:17:14  MOTION  #19       49s  edges=9   images=0   -
+2026-12-01 19:19:15  MOTION  #20        0s  edges=1   images=0   -
+2026-12-01 19:20:32  GRACE
+2026-12-01 19:20:37  DISARMED #21   entry owner
+2026-12-01 19:20:30  ENTRY   #21     2m13s  edges=8   images=18  clips/21.dir
+2026-12-01 19:35:50  BOOT    #27
+2026-12-01 19:40:46  BOOT    #28
+2026-12-01 19:42:41  EXIT_DELAY
+2026-12-01 19:43:42  ARMED
+2026-12-01 19:44:06  GRACE
+2026-12-01 19:44:37  ARMED   #22   entry reported
+2026-12-01 19:44:03  ENTRY   #22       12s  edges=4   images=19  clips/22.dir
+2026-12-01 19:45:16  GRACE
+2026-12-01 19:45:22  DISARMED #23   entry owner
+2026-12-01 19:45:16  ENTRY   #23     4m14s  edges=11  images=18  clips/23.dir
+2026-12-01 19:58:35  EXIT_DELAY
+2026-12-01 19:59:35  ARMED
+2026-12-01 20:00:05  GRACE
+2026-12-01 20:00:35  ARMED   #24   entry reported
+2026-12-01 20:00:05  ENTRY   #24       20s  edges=4   images=18  clips/24.dir
+2026-12-01 20:01:25  GRACE
+2026-12-01 20:01:55  ARMED   #25   entry reported
+2026-12-01 20:01:12  ENTRY   #25       24s  edges=4   images=18  clips/25.dir
+2026-12-01 20:02:32  MOTION  #26       23s  edges=3   images=0   -
+2026-12-01 20:04:11  GRACE
+2026-12-01 20:04:41  ARMED   #27   entry reported
+2026-12-01 20:03:36  ENTRY   #27       40s  edges=5   images=18  clips/27.dir
+2026-12-01 20:05:15  GRACE
+2026-12-01 20:05:45  ARMED   #28   entry reported
+2026-12-01 20:05:08  ENTRY   #28       30s  edges=5   images=18  clips/28.dir
+2026-12-01 20:06:24  GRACE
+2026-12-01 20:06:55  ARMED   #29   entry reported
+2026-12-01 20:06:15  ENTRY   #29       25s  edges=3   images=19  clips/29.dir
+2026-12-01 20:07:38  GRACE
+2026-12-01 20:08:09  ARMED   #30   entry reported
+2026-12-01 20:07:38  ENTRY   #30       19s  edges=5   images=18  clips/30.dir
+2026-12-01 20:09:04  GRACE
+2026-12-01 20:09:34  ARMED   #31   entry reported
+2026-12-01 20:08:59  ENTRY   #31     1m24s  edges=9   images=38  clips/31.dir
+2026-12-01 20:11:57  GRACE
+2026-12-01 20:12:27  ARMED   #32   entry reported
+2026-12-01 20:11:40  ENTRY   #32     2m18s  edges=25  images=54  clips/32.dir
+2026-12-01 20:15:01  GRACE
+2026-12-01 20:15:31  ARMED   #33   entry reported
+2026-12-01 20:14:51  ENTRY   #33     2m03s  edges=28  images=55  clips/33.dir
+2026-12-01 20:17:55  GRACE
+2026-12-01 20:18:25  ARMED   #34   entry reported
+2026-12-01 20:17:43  ENTRY   #34     2m20s  edges=30  images=55  clips/34.dir
+2026-12-01 20:20:55  GRACE
+2026-12-01 20:21:26  ARMED   #35   entry reported
+2026-12-01 20:20:50  ENTRY   #35     2m12s  edges=30  images=55  clips/35.dir
+2026-12-01 20:24:00  GRACE
+2026-12-01 20:24:30  ARMED   #36   entry reported
+2026-12-01 20:23:46  ENTRY   #36     2m17s  edges=38  images=57  clips/36.dir
+2026-12-01 20:26:58  GRACE
+2026-12-01 20:27:28  ARMED   #37   entry reported
+2026-12-01 20:26:55  ENTRY   #37     2m08s  edges=33  images=54  clips/37.dir
+2026-12-01 20:30:08  GRACE
+2026-12-01 20:30:38  ARMED   #38   entry reported
+2026-12-01 20:29:49  ENTRY   #38     2m23s  edges=29  images=57  clips/38.dir
+2026-12-01 20:33:12  GRACE
+2026-12-01 20:33:43  ARMED   #39   entry reported
+2026-12-01 20:33:00  ENTRY   #39     2m19s  edges=32  images=57  clips/39.dir
+2026-12-01 20:35:52  MOTION  #40        0s  edges=1   images=0   -
+2026-12-01 20:37:01  GRACE
+2026-12-01 20:37:32  ARMED   #41   entry reported
+2026-12-01 20:36:39  ENTRY   #41     1m49s  edges=30  images=36  clips/41.dir
+2026-12-01 20:39:43  GRACE
+2026-12-01 20:40:14  ARMED   #42   entry reported
+2026-12-01 20:39:43  ENTRY   #42     2m13s  edges=37  images=56  clips/42.dir
+2026-12-01 20:43:27  MOTION  #43       30s  edges=1   images=0   -
+2026-12-01 20:44:31  SOUND   #44        9s  edges=0   images=0   -
+2026-12-01 20:45:40  MOTION  #45       18s  edges=1   images=0   -
+2026-12-01 20:46:40  SOUND   #46        9s  edges=0   images=0   -
+2026-12-01 20:47:58  GRACE
+2026-12-01 20:48:29  ARMED   #47   entry reported
+2026-12-01 20:47:48  ENTRY   #47       10s  edges=1   images=18  clips/47.dir
+2026-12-01 20:49:03  SOUND   #48       11s  edges=0   images=0   -
+2026-12-01 20:49:59  MOTION  #49       21s  edges=1   images=0   -
+2026-12-01 20:51:21  MOTION  #50       39s  edges=1   images=0   -
+2026-12-01 20:52:35  SOUND   #51       12s  edges=0   images=0   -
+2026-12-01 20:54:01  GRACE
+2026-12-01 20:54:32  ARMED   #52   entry reported
+2026-12-01 20:53:48  ENTRY   #52       14s  edges=1   images=19  clips/52.dir
+2026-12-01 20:56:02  MOTION  #53        0s  edges=1   images=0   -
+2026-12-01 20:58:03  MOTION  #54        0s  edges=1   images=0   -
+2026-12-01 21:00:04  MOTION  #55        0s  edges=1   images=0   -
+2026-12-01 21:02:05  MOTION  #56        0s  edges=1   images=0   -
+2026-12-01 21:04:06  MOTION  #57        0s  edges=1   images=0   -
+2026-12-01 21:06:07  MOTION  #58        0s  edges=1   images=0   -
+2026-12-01 21:08:08  MOTION  #59        0s  edges=1   images=0   -
+2026-12-01 21:10:09  MOTION  #60        0s  edges=1   images=0   -
+2026-12-01 21:12:10  MOTION  #61        0s  edges=1   images=0   -
+2026-12-01 21:14:11  MOTION  #62        0s  edges=1   images=0   -
+2026-12-01 21:15:52  GRACE
+2026-12-01 21:15:57  DISARMED #63   entry owner
+2026-12-01 21:15:47  ENTRY   #63     2m13s  edges=18  images=18  clips/63.dir  [closed-at-shutdown]
+2026-12-01 21:18:01  BOOT    #29
+2026-12-02 17:46:17  BOOT    #30
+2026-12-02 18:51:19  BOOT    #31
+2026-12-02 19:19:02  BOOT    #32
+2026-12-02 19:32:44  BOOT    #33
+2026-12-02 19:40:40  BOOT    #34
+2026-12-02 20:06:22  BOOT    #35
+2026-12-03 17:22:28  BOOT    #36
+2026-12-03 17:25:42  BOOT    #37
+2026-12-03 17:27:01  BOOT    #38
+2026-12-03 17:27:50  BOOT    #39
+2026-12-03 17:49:41  BOOT    #40
+2026-12-03 17:57:09  EXIT_DELAY
+2026-12-03 17:58:09  ARMED
+2026-12-03 17:58:33  SOUND   #64       25s  edges=0   images=0   -  [closed-at-shutdown]
+2026-12-03 18:05:53  BOOT    #41
+2026-12-03 18:07:03  GRACE
+2026-12-03 18:07:34  ARMED   #65   entry reported
+2026-12-03 18:06:30  ENTRY   #65       33s  edges=3   images=18  clips/65.dir
+2026-12-03 18:09:39  SOUND   #66       20s  edges=0   images=0   -
+2026-12-03 18:11:54  SOUND   #67        0s  edges=0   images=0   -
+2026-12-03 18:12:28  SOUND   #68        0s  edges=0   images=0   -
+2026-12-03 18:13:48  SOUND   #69       28s  edges=0   images=0   -
+2026-12-03 18:17:02  SOUND   #70       30s  edges=0   images=0   -
+2026-12-03 18:18:37  SOUND   #71       11s  edges=0   images=0   -
+2026-12-03 18:35:55  SOUND   #72        0s  edges=0   images=0   -
+2026-12-03 18:39:08  SOUND   #73        0s  edges=0   images=0   -
+2026-12-03 18:41:33  SOUND   #74        0s  edges=0   images=0   -
+2026-12-03 18:42:18  SOUND   #75        9s  edges=0   images=0   -
+2026-12-03 18:53:46  SOUND   #76        0s  edges=0   images=0   -
+2026-12-03 18:54:35  SOUND   #77        0s  edges=0   images=0   -
+2026-12-03 18:55:25  SOUND   #78        0s  edges=0   images=0   -
+2026-12-03 18:56:26  SOUND   #79       18s  edges=0   images=0   -
+2026-12-03 18:58:04  SOUND   #80        0s  edges=0   images=0   -
+2026-12-03 19:01:23  SOUND   #81        0s  edges=0   images=0   -
+2026-12-03 19:04:09  SOUND   #82        0s  edges=0   images=0   -
+2026-12-03 19:06:29  SOUND   #83        0s  edges=0   images=0   -
+2026-12-03 19:11:37  SOUND   #84        0s  edges=0   images=0   -
+2026-12-03 19:16:04  SOUND   #85        0s  edges=0   images=0   -
+2026-12-03 19:20:35  SOUND   #86        0s  edges=0   images=0   -
+2026-12-03 19:23:38  SOUND   #87        9s  edges=0   images=0   -
+2026-12-03 19:48:33  SOUND   #88       36s  edges=0   images=0   -
+2026-12-03 19:49:54  SOUND   #89        0s  edges=0   images=0   -
+2026-12-03 19:50:41  SOUND   #90        0s  edges=0   images=0   -
+2026-12-03 19:51:17  SOUND   #91       24s  edges=0   images=0   -
+2026-12-03 19:52:48  SOUND   #92        0s  edges=0   images=0   -
+2026-12-03 19:53:25  SOUND   #93       22s  edges=0   images=0   -
+2026-12-03 19:54:23  SOUND   #94       13s  edges=0   images=0   -
+2026-12-03 19:55:45  SOUND   #95       17s  edges=0   images=0   -
+2026-12-03 19:57:38  SOUND   #96       22s  edges=0   images=0   -
+2026-12-03 20:12:18  SOUND   #97        1s  edges=0   images=0   -
+2026-12-03 20:16:20  SOUND   #98        8s  edges=0   images=0   -
+2026-12-03 20:17:38  SOUND   #99        2s  edges=0   images=0   -
+2026-12-03 20:19:14  SOUND   #100       0s  edges=0   images=0   -
+2026-12-03 20:19:58  SOUND   #101       0s  edges=0   images=0   -
+2026-12-03 20:23:03  SOUND   #102       2s  edges=0   images=0   -
+2026-12-03 20:29:47  SOUND   #103       8s  edges=0   images=0   -
+2026-12-03 20:35:10  SOUND   #104      10s  edges=0   images=0   -
+2026-12-03 20:36:08  SOUND   #105      36s  edges=0   images=0   -
+2026-12-03 20:46:23  SOUND   #106       7s  edges=0   images=0   -
+2026-12-03 20:49:37  SOUND   #107       3s  edges=0   images=0   -
+2026-12-03 20:51:34  SOUND   #108       7s  edges=0   images=0   -
+2026-12-03 20:52:39  SOUND   #109       2s  edges=0   images=0   -
+2026-12-03 20:55:00  SOUND   #110       2s  edges=0   images=0   -
+2026-12-03 20:57:46  SOUND   #111       0s  edges=0   images=0   -
+2026-12-03 20:59:29  SOUND   #112       0s  edges=0   images=0   -
+2026-12-03 21:06:55  SOUND   #113      10s  edges=0   images=0   -
+2026-12-03 21:14:29  SOUND   #114       0s  edges=0   images=0   -
+2026-12-03 21:25:00  SOUND   #115       0s  edges=0   images=0   -
+2026-12-03 21:32:47  SOUND   #116       8s  edges=0   images=0   -
+2026-12-03 21:40:37  SOUND   #117       0s  edges=0   images=0   -
+2026-12-03 21:43:31  SOUND   #118       0s  edges=0   images=0   -
+2026-12-03 21:45:31  SOUND   #119       0s  edges=0   images=0   -
+2026-12-03 21:49:18  SOUND   #120      27s  edges=0   images=0   -
+2026-12-03 21:50:20  SOUND   #121      33s  edges=0   images=0   -
+2026-12-03 21:51:53  SOUND   #122      14s  edges=0   images=0   -
+2026-12-03 22:14:14  SOUND   #123      21s  edges=0   images=0   -
+2026-12-03 22:15:22  SOUND   #124      12s  edges=0   images=0   -
+2026-12-03 22:24:42  SOUND   #125       4s  edges=0   images=0   -
+2026-12-03 22:25:22  SOUND   #126       3s  edges=0   images=0   -
+2026-12-03 22:28:15  SOUND   #127       4s  edges=0   images=0   -
+2026-12-03 22:30:49  SOUND   #128       5s  edges=0   images=0   -
+2026-12-03 22:35:18  SOUND   #129       0s  edges=0   images=0   -
+2026-12-03 22:43:35  SOUND   #130       0s  edges=0   images=0   -
+2026-12-03 22:44:07  SOUND   #131       2s  edges=0   images=0   -
+2026-12-03 22:52:23  SOUND   #132       0s  edges=0   images=0   -
+2026-12-03 22:54:32  SOUND   #133       2s  edges=0   images=0   -
+2026-12-03 22:56:21  SOUND   #134      11s  edges=0   images=0   -
+2026-12-03 23:08:14  SOUND   #135       0s  edges=0   images=0   -
+2026-12-03 23:19:51  SOUND   #136       1s  edges=0   images=0   -
+2026-12-03 23:20:43  SOUND   #137       0s  edges=0   images=0   -
+2026-12-03 23:25:43  SOUND   #138       0s  edges=0   images=0   -
+2026-12-03 23:31:49  SOUND   #139       0s  edges=0   images=0   -
+2026-12-03 23:39:19  SOUND   #140       0s  edges=0   images=0   -
+2026-12-03 23:42:07  SOUND   #141       7s  edges=0   images=0   -
+2026-12-03 23:59:20  SOUND   #142       0s  edges=0   images=0   -
+2026-12-04 00:05:21  SOUND   #143      27s  edges=0   images=0   -
+2026-12-04 00:16:35  SOUND   #144       0s  edges=0   images=0   -
+2026-12-04 00:24:13  SOUND   #145       0s  edges=0   images=0   -
+2026-12-04 00:28:44  SOUND   #146       0s  edges=0   images=0   -
+2026-12-04 00:30:34  SOUND   #147       3s  edges=0   images=0   -
+2026-12-04 00:32:16  SOUND   #148       0s  edges=0   images=0   -
+2026-12-04 00:35:41  SOUND   #149       0s  edges=0   images=0   -
+2026-12-04 00:38:07  SOUND   #150       8s  edges=0   images=0   -
+2026-12-04 00:47:28  SOUND   #151       0s  edges=0   images=0   -
+2026-12-04 00:52:27  SOUND   #152       0s  edges=0   images=0   -
+2026-12-04 00:54:37  SOUND   #153       6s  edges=0   images=0   -
+2026-12-04 00:56:59  SOUND   #154      35s  edges=0   images=0   -
+2026-12-04 00:59:02  SOUND   #155      25s  edges=0   images=0   -
+2026-12-04 01:02:06  SOUND   #156       8s  edges=0   images=0   -
+2026-12-04 01:50:47  MOTION  #157      17s  edges=6   images=0   -
+2026-12-04 01:57:19  SOUND   #158       0s  edges=0   images=0   -
+2026-12-04 01:58:30  SOUND   #159      45s  edges=0   images=0   -
+2026-12-04 02:00:41  SOUND   #160      26s  edges=0   images=0   -
+2026-12-04 02:01:58  SOUND   #161       0s  edges=0   images=0   -
+2026-12-04 02:03:47  SOUND   #162       0s  edges=0   images=0   -
+2026-12-04 02:05:02  SOUND   #163       0s  edges=0   images=0   -
+2026-12-04 02:16:40  SOUND   #164       0s  edges=0   images=0   -
+2026-12-04 02:22:05  SOUND   #165       0s  edges=0   images=0   -
+2026-12-04 02:25:45  SOUND   #166       8s  edges=0   images=0   -
+2026-12-04 02:34:24  SOUND   #167       0s  edges=0   images=0   -
+2026-12-04 02:35:33  SOUND   #168       0s  edges=0   images=0   -
+2026-12-04 02:36:29  SOUND   #169      13s  edges=0   images=0   -
+2026-12-04 02:37:58  SOUND   #170      11s  edges=0   images=0   -
+2026-12-04 02:38:43  SOUND   #171       0s  edges=0   images=0   -
+2026-12-04 02:41:19  SOUND   #172       0s  edges=0   images=0   -
+2026-12-04 02:42:12  SOUND   #173       0s  edges=0   images=0   -
+2026-12-04 02:43:20  SOUND   #174       0s  edges=0   images=0   -
+2026-12-04 02:45:45  SOUND   #175       0s  edges=0   images=0   -
+2026-12-04 02:46:25  SOUND   #176       8s  edges=0   images=0   -
+2026-12-04 03:18:36  SOUND   #177    1m11s  edges=0   images=0   -
+2026-12-04 03:20:18  SOUND   #178    1m01s  edges=0   images=0   -
+2026-12-04 03:23:36  SOUND   #179       0s  edges=0   images=0   -
+2026-12-04 03:24:10  SOUND   #180      28s  edges=0   images=0   -
+2026-12-04 03:25:27  SOUND   #181       0s  edges=0   images=0   -
+2026-12-04 03:36:42  SOUND   #182       0s  edges=0   images=0   -
+2026-12-04 03:37:29  SOUND   #183       0s  edges=0   images=0   -
+2026-12-04 03:38:06  SOUND   #184       0s  edges=0   images=0   -
+2026-12-04 03:46:33  SOUND   #185       0s  edges=0   images=0   -
+2026-12-04 03:54:25  SOUND   #186       0s  edges=0   images=0   -
+2026-12-04 03:57:09  SOUND   #187       9s  edges=0   images=0   -
+2026-12-04 04:09:35  SOUND   #188       0s  edges=0   images=0   -
+2026-12-04 04:10:40  SOUND   #189       9s  edges=0   images=0   -
+2026-12-04 04:16:19  SOUND   #190       0s  edges=0   images=0   -
+2026-12-04 04:19:41  SOUND   #191       0s  edges=0   images=0   -
+2026-12-04 04:26:11  SOUND   #192       0s  edges=0   images=0   -
+2026-12-04 04:33:29  SOUND   #193       8s  edges=0   images=0   -
+2026-12-04 05:06:02  SOUND   #194      59s  edges=0   images=0   -
+2026-12-04 05:07:49  SOUND   #195       0s  edges=0   images=0   -
+2026-12-04 05:09:06  SOUND   #196      18s  edges=0   images=0   -
+2026-12-04 05:10:43  SOUND   #197       0s  edges=0   images=0   -
+2026-12-04 05:11:52  SOUND   #198       0s  edges=0   images=0   -
+2026-12-04 05:12:51  SOUND   #199       0s  edges=0   images=0   -
+2026-12-04 05:13:58  SOUND   #200       0s  edges=0   images=0   -
+2026-12-04 05:15:49  SOUND   #201       0s  edges=0   images=0   -
+2026-12-04 05:20:40  SOUND   #202       0s  edges=0   images=0   -
+2026-12-04 05:22:06  SOUND   #203       0s  edges=0   images=0   -
+2026-12-04 05:23:29  SOUND   #204      18s  edges=0   images=0   -
+2026-12-04 05:26:44  SOUND   #205       0s  edges=0   images=0   -
+2026-12-04 05:34:10  SOUND   #206       8s  edges=0   images=0   -
+2026-12-04 05:37:40  SOUND   #207      17s  edges=0   images=0   -
+2026-12-04 05:38:48  SOUND   #208       4s  edges=0   images=0   -
+2026-12-04 05:39:44  SOUND   #209       5s  edges=0   images=0   -
+2026-12-04 05:41:26  SOUND   #210       0s  edges=0   images=0   -
+2026-12-04 05:42:53  SOUND   #211       0s  edges=0   images=0   -
+2026-12-04 05:44:20  SOUND   #212       1s  edges=0   images=0   -
+2026-12-04 05:54:13  SOUND   #213       0s  edges=0   images=0   -
+2026-12-04 05:56:40  SOUND   #214       9s  edges=0   images=0   -
+2026-12-04 05:58:16  SOUND   #215      11s  edges=0   images=0   -
+2026-12-04 05:59:58  SOUND   #216       0s  edges=0   images=0   -
+2026-12-04 06:01:19  SOUND   #217       0s  edges=0   images=0   -
+2026-12-04 06:03:26  SOUND   #218       0s  edges=0   images=0   -
+2026-12-04 06:05:01  SOUND   #219       0s  edges=0   images=0   -
+2026-12-04 06:06:34  SOUND   #220       0s  edges=0   images=0   -
+2026-12-04 06:08:05  SOUND   #221       0s  edges=0   images=0   -
+2026-12-04 06:09:53  SOUND   #222       0s  edges=0   images=0   -
+2026-12-04 06:12:01  SOUND   #223       0s  edges=0   images=0   -
+2026-12-04 06:12:37  SOUND   #224       0s  edges=0   images=0   -
+2026-12-04 06:14:52  SOUND   #225       0s  edges=0   images=0   -
+2026-12-04 06:15:37  SOUND   #226       0s  edges=0   images=0   -
+2026-12-04 06:16:13  SOUND   #227      35s  edges=0   images=0   -
+2026-12-04 06:23:36  SOUND   #228       0s  edges=0   images=0   -
+2026-12-04 06:26:22  SOUND   #229      49s  edges=0   images=0   -
+2026-12-04 06:28:37  SOUND   #230       0s  edges=0   images=0   -
+2026-12-04 06:30:56  SOUND   #231       0s  edges=0   images=0   -
+2026-12-04 06:31:57  SOUND   #232       9s  edges=0   images=0   -
+2026-12-04 06:41:04  SOUND   #233       0s  edges=0   images=0   -
+2026-12-04 06:42:53  SOUND   #234       0s  edges=0   images=0   -
+2026-12-04 06:46:02  SOUND   #235       0s  edges=0   images=0   -
+2026-12-04 06:52:36  SOUND   #236       0s  edges=0   images=0   -
+2026-12-04 06:53:20  SOUND   #237      29s  edges=0   images=0   -
+2026-12-04 06:55:34  SOUND   #238       0s  edges=0   images=0   -
+2026-12-04 07:00:17  SOUND   #239       7s  edges=0   images=0   -
+2026-12-04 07:32:51  SOUND   #240      49s  edges=0   images=0   -
+2026-12-04 07:34:25  SOUND   #241      19s  edges=0   images=0   -
+2026-12-04 07:35:24  SOUND   #242       0s  edges=0   images=0   -
+2026-12-04 07:38:08  SOUND   #243       0s  edges=0   images=0   -
+2026-12-04 07:39:21  SOUND   #244       0s  edges=0   images=0   -
+2026-12-04 07:41:26  SOUND   #245       0s  edges=0   images=0   -
+2026-12-04 07:46:39  SOUND   #246       0s  edges=0   images=0   -
+2026-12-04 07:52:47  SOUND   #247       0s  edges=0   images=0   -
+2026-12-04 07:56:16  SOUND   #248       0s  edges=0   images=0   -
+2026-12-04 08:03:17  SOUND   #249       9s  edges=0   images=0   -
+2026-12-04 08:12:35  SOUND   #250       0s  edges=0   images=0   -
+2026-12-04 08:13:41  SOUND   #251       0s  edges=0   images=0   -
+2026-12-04 08:14:26  SOUND   #252      15s  edges=0   images=0   -
+2026-12-04 08:17:29  SOUND   #253      28s  edges=0   images=0   -
+2026-12-04 08:19:23  SOUND   #254       0s  edges=0   images=0   -
+2026-12-04 08:23:47  SOUND   #255       0s  edges=0   images=0   -
+2026-12-04 08:29:54  SOUND   #256      11s  edges=0   images=0   -
+2026-12-04 08:30:57  SOUND   #257       3s  edges=0   images=0   -
+2026-12-04 08:31:32  SOUND   #258       0s  edges=0   images=0   -
+2026-12-04 08:32:43  SOUND   #259      10s  edges=0   images=0   -
+2026-12-04 08:34:12  SOUND   #260       9s  edges=0   images=0   -
+2026-12-04 08:35:58  SOUND   #261       5s  edges=0   images=0   -
+2026-12-04 08:56:11  GRACE
+2026-12-04 08:56:41  ARMED   #262  entry reported
+2026-12-04 08:56:09  ENTRY   #262    2m21s  edges=38  images=54  clips/262.dir
+2026-12-04 09:44:37  SOUND   #263       0s  edges=0   images=0   -
+2026-12-04 10:02:22  SOUND   #264       0s  edges=0   images=0   -
+2026-12-04 10:15:03  SOUND   #265       0s  edges=0   images=0   -
+2026-12-04 10:17:04  SOUND   #266      44s  edges=0   images=0   -
+2026-12-04 10:24:51  SOUND   #267       0s  edges=0   images=0   -
+2026-12-04 10:26:26  SOUND   #268       0s  edges=0   images=0   -
+2026-12-04 10:30:40  GRACE
+2026-12-04 10:31:11  ARMED   #269  entry reported
+2026-12-04 10:29:25  ENTRY   #269   84m55s  edges=31  images=92  clips/269.dir
+2026-12-04 11:55:13  SOUND   #270      13s  edges=0   images=0   -
+2026-12-04 12:00:14  SOUND   #271       8s  edges=0   images=0   -
+2026-12-04 12:02:56  SOUND   #272       0s  edges=0   images=0   -
+2026-12-04 12:04:18  SOUND   #273       0s  edges=0   images=0   -
+2026-12-04 12:05:14  SOUND   #274      10s  edges=0   images=0   -
+2026-12-04 12:07:58  SOUND   #275      12s  edges=0   images=0   -
+2026-12-04 12:10:14  SOUND   #276      13s  edges=0   images=0   -
+2026-12-04 12:13:16  SOUND   #277       0s  edges=0   images=0   -
+2026-12-04 12:14:20  SOUND   #278       0s  edges=0   images=0   -
+2026-12-04 12:15:14  SOUND   #279      11s  edges=0   images=0   -
+2026-12-04 12:16:15  GRACE
+2026-12-04 12:16:45  ARMED   #280  entry reported
+2026-12-04 12:16:05  ENTRY   #280      32s  edges=9   images=19  clips/280.dir
+2026-12-04 12:17:46  GRACE
+2026-12-04 12:18:16  ARMED   #281  entry reported
+2026-12-04 12:17:46  ENTRY   #281      37s  edges=2   images=37  clips/281.dir
+2026-12-04 12:21:21  SOUND   #282       0s  edges=0   images=0   -
+2026-12-04 12:22:34  SOUND   #283       3s  edges=0   images=0   -
+2026-12-04 12:25:09  SOUND   #284      17s  edges=0   images=0   -
+2026-12-04 12:26:41  SOUND   #285       0s  edges=0   images=0   -
+2026-12-04 12:27:18  SOUND   #286       2s  edges=0   images=0   -
+2026-12-04 12:28:15  SOUND   #287      46s  edges=0   images=0   -
+2026-12-04 12:29:37  SOUND   #288       0s  edges=0   images=0   -
+2026-12-04 12:30:35  SOUND   #289       3s  edges=0   images=0   -
+2026-12-04 12:37:52  SOUND   #290       0s  edges=0   images=0   -
+2026-12-04 12:41:56  SOUND   #291       0s  edges=0   images=0   -
+2026-12-04 12:42:50  SOUND   #292       7s  edges=0   images=0   -
+2026-12-04 12:44:15  SOUND   #293       2s  edges=0   images=0   -
+2026-12-04 12:47:09  SOUND   #294       3s  edges=0   images=0   -
+2026-12-04 12:49:47  SOUND   #295      15s  edges=0   images=0   -
+2026-12-04 12:52:36  SOUND   #296      20s  edges=0   images=0   -
+2026-12-04 13:12:56  SOUND   #297       7s  edges=0   images=0   -
+2026-12-04 13:13:48  SOUND   #298       1s  edges=0   images=0   -
+2026-12-04 13:15:39  SOUND   #299      11s  edges=0   images=0   -
+2026-12-04 13:18:17  SOUND   #300       3s  edges=0   images=0   -
+2026-12-04 13:20:18  SOUND   #301       0s  edges=0   images=0   -
+2026-12-04 13:21:13  SOUND   #302       8s  edges=0   images=0   -
+2026-12-04 13:36:21  SOUND   #303       0s  edges=0   images=0   -
+2026-12-04 13:42:42  SOUND   #304       3s  edges=0   images=0   -
+2026-12-04 13:48:28  SOUND   #305       0s  edges=0   images=0   -
+2026-12-04 13:50:18  SOUND   #306      38s  edges=0   images=0   -
+2026-12-04 13:51:36  SOUND   #307       2s  edges=0   images=0   -
+2026-12-04 13:58:05  SOUND   #308       0s  edges=0   images=0   -
+2026-12-04 14:01:50  SOUND   #309      40s  edges=0   images=0   -
+2026-12-04 14:08:53  SOUND   #310       9s  edges=0   images=0   -
+2026-12-04 14:19:28  SOUND   #311       2s  edges=0   images=0   -
+2026-12-04 14:20:51  SOUND   #312       7s  edges=0   images=0   -
+2026-12-04 14:21:56  SOUND   #313      22s  edges=0   images=0   -
+2026-12-04 14:24:33  SOUND   #314       0s  edges=0   images=0   -
+2026-12-04 14:31:35  SOUND   #315      17s  edges=0   images=0   -
+2026-12-04 14:36:55  SOUND   #316       0s  edges=0   images=0   -
+2026-12-04 14:37:56  SOUND   #317       2s  edges=0   images=0   -
+2026-12-04 14:39:59  SOUND   #318       0s  edges=0   images=0   -
+2026-12-04 14:41:06  SOUND   #319    2m56s  edges=0   images=0   -
+2026-12-04 14:44:34  SOUND   #320      16s  edges=0   images=0   -
+2026-12-04 14:45:49  GRACE
+2026-12-04 14:46:19  ARMED   #321  entry reported
+2026-12-04 14:45:48  ENTRY   #321      42s  edges=6   images=37  clips/321.dir
+2026-12-04 14:50:35  SOUND   #322       6s  edges=0   images=0   -
+2026-12-04 14:51:58  SOUND   #323       2s  edges=0   images=0   -
+2026-12-04 14:53:13  SOUND   #324       1s  edges=0   images=0   -
+2026-12-04 14:55:34  SOUND   #325       2s  edges=0   images=0   -
+2026-12-04 14:56:33  SOUND   #326       8s  edges=0   images=0   -
+2026-12-04 15:04:17  SOUND   #327       0s  edges=0   images=0   -
+2026-12-04 15:08:40  SOUND   #328       0s  edges=0   images=0   -
+2026-12-04 15:10:55  SOUND   #329       2s  edges=0   images=0   -
+2026-12-04 15:13:34  SOUND   #330       0s  edges=0   images=0   -
+2026-12-04 15:21:03  SOUND   #331       0s  edges=0   images=0   -
+2026-12-04 15:21:51  SOUND   #332       2s  edges=0   images=0   -
+2026-12-04 15:26:31  SOUND   #333       4s  edges=0   images=0   -
+2026-12-04 15:27:29  SOUND   #334       5s  edges=0   images=0   -
+2026-12-04 15:44:13  SOUND   #335       9s  edges=0   images=0   -
+2026-12-04 15:57:23  SOUND   #336      21s  edges=0   images=0   -
+2026-12-04 15:59:47  SOUND   #337       0s  edges=0   images=0   -
+2026-12-04 16:00:56  SOUND   #338       0s  edges=0   images=0   -
+2026-12-04 16:03:00  SOUND   #339       0s  edges=0   images=0   -
+2026-12-04 16:04:33  SOUND   #340       0s  edges=0   images=0   -
+2026-12-04 16:11:20  SOUND   #341       0s  edges=0   images=0   -
+2026-12-04 16:12:37  SOUND   #342       6s  edges=0   images=0   -
+2026-12-04 16:13:17  SOUND   #343      30s  edges=0   images=0   -
+2026-12-04 16:15:03  SOUND   #344       7s  edges=0   images=0   -
+2026-12-04 16:26:30  SOUND   #345       0s  edges=0   images=0   -
+2026-12-04 16:29:53  SOUND   #346       0s  edges=0   images=0   -
+2026-12-04 16:40:40  SOUND   #347       2s  edges=0   images=0   -
+2026-12-04 16:48:58  SOUND   #348       0s  edges=0   images=0   -
+2026-12-04 16:53:28  SOUND   #349      59s  edges=0   images=0   -
+2026-12-04 16:55:09  SOUND   #350    1m11s  edges=0   images=0   -
+2026-12-04 17:12:47  SOUND   #351       0s  edges=0   images=0   -
+2026-12-04 17:15:54  SOUND   #352       0s  edges=0   images=0   -
+2026-12-04 17:26:53  SOUND   #353       0s  edges=0   images=0   -
+2026-12-04 17:37:08  SOUND   #354       0s  edges=0   images=0   -
+2026-12-04 17:43:53  SOUND   #355       9s  edges=0   images=0   -
+2026-12-04 17:51:57  SOUND   #356       0s  edges=0   images=0   -
+2026-12-04 17:55:08  SOUND   #357       0s  edges=0   images=0   -
+2026-12-04 17:57:09  SOUND   #358      12s  edges=0   images=0   -
+2026-12-04 17:57:56  SOUND   #359       2s  edges=0   images=0   -
+2026-12-04 18:02:14  GRACE
+2026-12-04 18:02:45  ARMED   #360  entry reported
+2026-12-04 18:01:45  ENTRY   #360    1m57s  edges=19  images=36  clips/360.dir
+2026-12-04 18:13:39  MOTION  #361      33s  edges=10  images=0   -  [audio-offline]
+2026-12-04 18:17:46  SOUND   #362       2s  edges=0   images=0   -
+2026-12-04 18:23:33  SOUND   #363      15s  edges=0   images=0   -
+2026-12-04 18:24:20  SOUND   #364       0s  edges=0   images=0   -
+2026-12-04 18:25:59  SOUND   #365      46s  edges=0   images=0   -
+2026-12-04 18:28:32  SOUND   #366       0s  edges=0   images=0   -
+2026-12-04 18:29:46  SOUND   #367       0s  edges=0   images=0   -
+2026-12-04 18:31:34  SOUND   #368       7s  edges=0   images=0   -
+2026-12-04 18:41:39  SOUND   #369       2s  edges=0   images=0   -
+2026-12-04 18:46:15  SOUND   #370       0s  edges=0   images=0   -
+2026-12-04 18:50:22  SOUND   #371       0s  edges=0   images=0   -
+2026-12-04 18:55:31  SOUND   #372       2s  edges=0   images=0   -
+2026-12-04 19:10:08  SOUND   #373      13s  edges=0   images=0   -
+2026-12-04 19:11:52  SOUND   #374       0s  edges=0   images=0   -
+2026-12-04 19:19:13  SOUND   #375       9s  edges=0   images=0   -
+2026-12-04 19:29:22  SOUND   #376       0s  edges=0   images=0   -
+2026-12-04 19:30:31  SOUND   #377       0s  edges=0   images=0   -
+2026-12-04 19:32:23  SOUND   #378      36s  edges=0   images=0   -
+2026-12-04 19:33:53  SOUND   #379       1s  edges=0   images=0   -
+2026-12-04 19:34:42  SOUND   #380       0s  edges=0   images=0   -
+2026-12-04 19:37:26  SOUND   #381       0s  edges=0   images=0   -
+2026-12-04 19:46:26  SOUND   #382      20s  edges=0   images=0   -
+2026-12-04 19:48:15  SOUND   #383       0s  edges=0   images=0   -
+2026-12-04 19:50:44  SOUND   #384       0s  edges=0   images=0   -
+2026-12-04 19:51:52  SOUND   #385       6s  edges=0   images=0   -
+2026-12-04 19:53:29  SOUND   #386       8s  edges=0   images=0   -
+2026-12-04 19:59:49  SOUND   #387       2s  edges=0   images=0   -
+2026-12-04 20:01:57  SOUND   #388       2s  edges=0   images=0   -
+2026-12-04 20:05:02  SOUND   #389      24s  edges=0   images=0   -
+2026-12-04 20:05:59  SOUND   #390       3s  edges=0   images=0   -
+2026-12-04 20:06:54  SOUND   #391       8s  edges=0   images=0   -
+2026-12-04 20:16:53  SOUND   #392       0s  edges=0   images=0   -
+2026-12-04 20:17:30  SOUND   #393       0s  edges=0   images=0   -
+2026-12-04 20:20:28  SOUND   #394       4s  edges=0   images=0   -
+2026-12-04 20:21:15  SOUND   #395       6s  edges=0   images=0   -
+2026-12-04 20:32:54  SOUND   #396       0s  edges=0   images=0   -
+2026-12-04 20:35:40  SOUND   #397       0s  edges=0   images=0   -
+2026-12-04 20:45:31  SOUND   #398       0s  edges=0   images=0   -
+2026-12-04 20:47:10  SOUND   #399       3s  edges=0   images=0   -
+2026-12-04 20:57:16  SOUND   #400       3s  edges=0   images=0   -
+2026-12-04 21:17:18  SOUND   #401       0s  edges=0   images=0   -
+2026-12-04 21:19:24  SOUND   #402       0s  edges=0   images=0   -
+2026-12-04 21:21:01  SOUND   #403       0s  edges=0   images=0   -
+2026-12-04 21:27:13  SOUND   #404       9s  edges=0   images=0   -
+2026-12-04 21:37:08  SOUND   #405      29s  edges=0   images=0   -
+2026-12-04 21:41:49  SOUND   #406       0s  edges=0   images=0   -
+2026-12-04 21:45:09  SOUND   #407       0s  edges=0   images=0   -
+2026-12-04 21:48:01  SOUND   #408       1s  edges=0   images=0   -
+2026-12-04 21:59:48  SOUND   #409      36s  edges=0   images=0   -
+2026-12-04 22:05:19  SOUND   #410       5s  edges=0   images=0   -
+2026-12-04 22:08:15  SOUND   #411       3s  edges=0   images=0   -
+2026-12-04 22:09:27  SOUND   #412       2s  edges=0   images=0   -
+2026-12-04 22:10:34  SOUND   #413       9s  edges=0   images=0   -
+2026-12-04 22:11:15  SOUND   #414       0s  edges=0   images=0   -
+2026-12-04 22:11:55  SOUND   #415      34s  edges=0   images=0   -
+2026-12-04 22:13:16  SOUND   #416    1m42s  edges=0   images=0   -
+2026-12-04 22:15:52  SOUND   #417      34s  edges=0   images=0   -
+2026-12-04 22:18:02  SOUND   #418       2s  edges=0   images=0   -
+2026-12-04 22:20:45  SOUND   #419      12s  edges=0   images=0   -
+2026-12-04 22:25:04  SOUND   #420       3s  edges=0   images=0   -
+2026-12-04 22:28:02  SOUND   #421       2s  edges=0   images=0   -
+2026-12-04 22:30:49  SOUND   #422      58s  edges=0   images=0   -
+2026-12-04 22:32:57  SOUND   #423      14s  edges=0   images=0   -
+2026-12-04 22:45:30  SOUND   #424       0s  edges=0   images=0   -
+2026-12-04 22:50:42  SOUND   #425       7s  edges=0   images=0   -
+2026-12-04 22:52:31  SOUND   #426      13s  edges=0   images=0   -
+2026-12-04 23:06:28  SOUND   #427       0s  edges=0   images=0   -
+2026-12-04 23:14:28  SOUND   #428       2s  edges=0   images=0   -
+2026-12-04 23:15:28  SOUND   #429       4s  edges=0   images=0   -
+2026-12-04 23:29:29  SOUND   #430       0s  edges=0   images=0   -
+2026-12-04 23:31:12  SOUND   #431       0s  edges=0   images=0   -
+2026-12-04 23:34:44  SOUND   #432       0s  edges=0   images=0   -
+2026-12-04 23:38:15  SOUND   #433      17s  edges=0   images=0   -
+2026-12-05 00:10:32  SOUND   #434       0s  edges=0   images=0   -
+2026-12-05 00:28:14  SOUND   #435       2s  edges=0   images=0   -
+2026-12-05 00:33:02  SOUND   #436       0s  edges=0   images=0   -
+2026-12-05 00:49:19  SOUND   #437       0s  edges=0   images=0   -
+2026-12-05 01:14:26  SOUND   #438       0s  edges=0   images=0   -
+2026-12-05 01:15:14  SOUND   #439       0s  edges=0   images=0   -
+2026-12-05 01:16:09  SOUND   #440       0s  edges=0   images=0   -
+2026-12-05 01:48:30  SOUND   #441       2s  edges=0   images=0   -
+2026-12-05 01:55:13  SOUND   #442       9s  edges=0   images=0   -
+2026-12-05 02:42:53  SOUND   #443       8s  edges=0   images=0   -
+2026-12-05 02:53:49  SOUND   #444       2s  edges=0   images=0   -
+2026-12-05 02:55:32  SOUND   #445       0s  edges=0   images=0   -
+2026-12-05 02:56:07  SOUND   #446       2s  edges=0   images=0   -
+2026-12-05 02:56:59  SOUND   #447       0s  edges=0   images=0   -
+2026-12-05 03:09:37  SOUND   #448       1s  edges=0   images=0   -
+2026-12-05 03:20:33  SOUND   #449       9s  edges=0   images=0   -
+2026-12-05 04:08:26  SOUND   #450       0s  edges=0   images=0   -
+2026-12-05 04:19:58  SOUND   #451       0s  edges=0   images=0   -
+2026-12-05 04:50:36  SOUND   #452       0s  edges=0   images=0   -
+2026-12-05 04:54:09  SOUND   #453      26s  edges=0   images=0   -
+2026-12-05 04:57:50  SOUND   #454      18s  edges=0   images=0   -
+2026-12-05 04:59:41  SOUND   #455      31s  edges=0   images=0   -
+2026-12-05 05:10:53  SOUND   #456       0s  edges=0   images=0   -
+2026-12-05 05:13:55  SOUND   #457       0s  edges=0   images=0   -
+2026-12-05 05:22:38  SOUND   #458       0s  edges=0   images=0   -
+2026-12-05 05:30:56  SOUND   #459       0s  edges=0   images=0   -
+2026-12-05 05:45:20  SOUND   #460       0s  edges=0   images=0   -
+2026-12-05 05:47:45  SOUND   #461       8s  edges=0   images=0   -
+2026-12-05 06:01:01  SOUND   #462       1s  edges=0   images=0   -
+2026-12-05 06:04:34  SOUND   #463       0s  edges=0   images=0   -
+2026-12-05 06:12:50  SOUND   #464       0s  edges=0   images=0   -
+2026-12-05 06:24:13  SOUND   #465       0s  edges=0   images=0   -
+2026-12-05 06:32:16  SOUND   #466       0s  edges=0   images=0   -
+2026-12-05 06:35:25  SOUND   #467       8s  edges=0   images=0   -
+2026-12-05 06:50:07  SOUND   #468       0s  edges=0   images=0   -
+2026-12-05 06:56:31  SOUND   #469       0s  edges=0   images=0   -
+2026-12-05 07:18:24  SOUND   #470       0s  edges=0   images=0   -
+2026-12-05 07:23:05  SOUND   #471       8s  edges=0   images=0   -
+2026-12-05 07:45:14  SOUND   #472       4s  edges=0   images=0   -
+2026-12-05 07:46:29  SOUND   #473      33s  edges=0   images=0   -
+2026-12-05 07:50:12  SOUND   #474       2s  edges=0   images=0   -
+2026-12-05 07:53:26  SOUND   #475       7s  edges=0   images=0   -
+2026-12-05 08:54:50  SOUND   #476       0s  edges=0   images=0   -
+2026-12-05 08:55:48  SOUND   #477       0s  edges=0   images=0   -
+2026-12-05 08:57:03  SOUND   #478      40s  edges=0   images=0   -
+2026-12-05 09:00:42  SOUND   #479       0s  edges=0   images=0   -
+2026-12-05 09:04:45  SOUND   #480      11s  edges=0   images=0   -
+2026-12-05 09:11:25  SOUND   #481      45s  edges=0   images=0   -
+2026-12-05 09:17:32  SOUND   #482       2s  edges=0   images=0   -
+2026-12-05 09:34:21  SOUND   #483       0s  edges=0   images=0   -
+2026-12-05 09:41:21  SOUND   #484       0s  edges=0   images=0   -
+2026-12-05 09:49:48  SOUND   #485       0s  edges=0   images=0   -
+2026-12-05 10:01:30  SOUND   #486       0s  edges=0   images=0   -
+2026-12-05 10:06:25  SOUND   #487       8s  edges=0   images=0   -
+2026-12-05 10:16:27  SOUND   #488       0s  edges=0   images=0   -
+2026-12-05 10:20:48  SOUND   #489       0s  edges=0   images=0   -
+2026-12-05 10:40:03  SOUND   #490       0s  edges=0   images=0   -
+2026-12-05 10:41:14  SOUND   #491       2s  edges=0   images=0   -
+2026-12-05 10:53:46  SOUND   #492      28s  edges=0   images=0   -
+2026-12-05 11:06:12  SOUND   #493       0s  edges=0   images=0   -
+2026-12-05 11:09:00  SOUND   #494       2s  edges=0   images=0   -
+2026-12-05 11:16:04  SOUND   #495       0s  edges=0   images=0   -
+2026-12-05 11:30:05  SOUND   #496       8s  edges=0   images=0   -
+2026-12-05 12:32:44  SOUND   #497       0s  edges=0   images=0   -
+2026-12-05 12:33:32  SOUND   #498       0s  edges=0   images=0   -
+2026-12-05 12:43:19  SOUND   #499       0s  edges=0   images=0   -
+2026-12-05 12:45:49  SOUND   #500      14s  edges=0   images=0   -
+2026-12-05 13:18:04  SOUND   #501       0s  edges=0   images=0   -
+2026-12-05 13:35:32  SOUND   #502       0s  edges=0   images=0   -
+2026-12-05 13:43:57  SOUND   #503       0s  edges=0   images=0   -
+2026-12-05 13:58:14  SOUND   #504       0s  edges=0   images=0   -
+2026-12-05 14:37:41  SOUND   #505       2s  edges=0   images=0   -
+2026-12-05 14:44:06  SOUND   #506       7s  edges=0   images=0   -
+2026-12-05 15:02:59  SOUND   #507      17s  edges=0   images=0   -
+2026-12-05 15:31:12  SOUND   #508      42s  edges=0   images=0   -
+2026-12-05 16:10:06  SOUND   #509       9s  edges=0   images=0   -
+2026-12-05 17:06:49  SOUND   #510      24s  edges=0   images=0   -
+2026-12-05 17:18:42  SOUND   #511       0s  edges=0   images=0   -
+2026-12-05 17:22:40  SOUND   #512       0s  edges=0   images=0   -
+2026-12-05 17:23:44  SOUND   #513       3s  edges=0   images=0   -
+2026-12-05 17:26:30  SOUND   #514       1s  edges=0   images=0   -
+2026-12-05 17:31:36  SOUND   #515      13s  edges=0   images=0   -
+2026-12-05 17:32:46  SOUND   #516      12s  edges=0   images=0   -
+2026-12-05 17:37:46  SOUND   #517      46s  edges=0   images=0   -
+2026-12-05 17:44:16  SOUND   #518       2s  edges=0   images=0   -
+2026-12-05 17:45:00  SOUND   #519       3s  edges=0   images=0   -
+2026-12-05 17:49:16  SOUND   #520       0s  edges=0   images=0   -
+2026-12-05 17:54:27  SOUND   #521       1s  edges=0   images=0   -
+2026-12-05 17:56:04  SOUND   #522      51s  edges=0   images=0   -
+2026-12-05 17:58:46  SOUND   #523      30s  edges=0   images=0   -
+2026-12-05 18:01:55  SOUND   #524      22s  edges=0   images=0   -
+2026-12-05 18:07:08  SOUND   #525       2s  edges=0   images=0   -
+2026-12-05 18:13:16  SOUND   #526       0s  edges=0   images=0   -
+2026-12-05 18:15:10  SOUND   #527       0s  edges=0   images=0   -
+2026-12-05 18:16:02  SOUND   #528       2s  edges=0   images=0   -
+2026-12-05 18:16:41  SOUND   #529      31s  edges=0   images=0   -
+2026-12-05 18:19:53  SOUND   #530      25s  edges=0   images=0   -
+2026-12-05 18:28:47  SOUND   #531       0s  edges=0   images=0   -
+2026-12-05 18:44:22  SOUND   #532       2s  edges=0   images=0   -
+2026-12-05 18:45:33  SOUND   #533       0s  edges=0   images=0   -
+2026-12-05 18:46:51  SOUND   #534       0s  edges=0   images=0   -
+2026-12-05 18:47:40  SOUND   #535      45s  edges=0   images=0   -
+2026-12-05 18:49:24  SOUND   #536      13s  edges=0   images=0   -
+2026-12-05 18:50:33  SOUND   #537       0s  edges=0   images=0   -
+2026-12-05 18:52:49  GRACE
+2026-12-05 18:52:16  ENTRY   #538        ?  edges=0   images=0   -  [interrupted (power lost)]
+2026-12-05 18:56:35  BOOT    #42
+2026-12-05 18:56:35  ARMED   #538  entry reported
+2026-12-05 18:57:13  DISARMED
+2026-12-05 18:56:43  MOTION  #539    3m09s  edges=10  images=0   -
+-- 539 events, 42 boots, 0 stats records

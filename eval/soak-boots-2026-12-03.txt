@@ -1,0 +1,4 @@
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+  0 2f8017755cb745a7a5efc543be98deee Sat 2026-12-05 18:56:33 MST Sat 2026-12-05 19:05:50 MST
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mmcblk0p2   29G  7.4G   21G  27% /
