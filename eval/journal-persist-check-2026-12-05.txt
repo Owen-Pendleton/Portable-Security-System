@@ -18,3 +18,14 @@ Motion (PIR):  ok (no motion yet)
 Camera:        ok
 Microphone:    ok
 Event:         none open
+Sat Dec  5 10:33:43 PM MST 2026
+88b8da4 M5: photo of journal persistence check across reboot
+enabled
+               Local time: Sat 2026-12-05 22:35:23 MST
+                 RTC time: Sun 2026-12-06 05:35:23
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+ -1 2f8017755cb745a7a5efc543be98deee Sat 2026-12-05 18:56:33 MST Sat 2026-12-05 22:21:40 MST
+  0 f0cb39fd249c4efaade4822843b61514 Sat 2026-12-05 22:21:53 MST Sat 2026-12-05 22:35:47 MST
+300fcb4b09c843aca141a4bed6324281
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mmcblk0p2   29G  7.4G   21G  27% /
