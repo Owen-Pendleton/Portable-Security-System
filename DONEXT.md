@@ -1,6 +1,49 @@
 # DONEXT: where we stopped (2026-12-01, end of day)
 
-## SOAK 1 RESULTS (Owen, Sat Dec 5) READ FIRST
+## SOAK 2 RUNNING (Owen, Sat Dec 5) READ FIRST
+- **SOAK 2 START: Sat 2026-12-05 ~22:48 MST** (phone time at plug-in,
+  laundry room; Owen's note says "~", so take the exact time from the journal
+  and BOOT record at the end). Build `81c8260`, no `make` since soak 1
+  (`git diff 81c8260 HEAD -- src deploy Makefile tests` empty at `00d750e`).
+  Armed at the desk, headless, WiFi off.
+- **Start checks:** commit `00d750e` "soak 2 start checks" appended them to
+  the END of `eval/journal-persist-check-2026-12-05.txt` (the line
+  "Sat Dec 5 10:33:43 PM" onward), not to a separate soak2 file (`F` still
+  held the old name). Left in place, unedited. They show: pss enabled, time
+  correct (RTC on UTC), 2 boots, `/var/log/journal/300fcb4b...` present, 21 GB
+  free. **`pss status` was not captured before the start.**
+- **Journal is persistent now** (`/etc/systemd/journald.conf.d/99-pss-persistent.conf`,
+  verified across a reboot, `bb856ea`). The hourly `soak:` lines will survive.
+- **Mic unplug (injected fault): Sun Dec 6, ~22:48** (24 h mark). USB mic only,
+  10 min, write down unplug and replug times, **do NOT press the button**.
+- **End: unplug no earlier than Mon 2026-12-07 23:05** (start + 48 h 15 min,
+  rounded up because the start is approximate). At the desk it boots ARMED;
+  disarm with the button while watching `build/pss status`. Then, WiFi still
+  off, save unedited:
+  ```sh
+  cd ~/pss
+  journalctl --list-boots | tail -4         # find soak 2's boot (~22:48 Sat to ~23:05 Mon)
+  journalctl -u pss -o short-precise --since "2026-12-05 22:40:00" --until "2026-12-07 23:10:00" | head -3
+  ```
+  Read the first lines for the real start (first `sup:` start / hub `boot #` line).
+  Set S to that time and U = S + 48 h exactly, then:
+  ```sh
+  S="2026-12-05 22:48:00"; U="2026-12-07 22:48:00"   # replace with the real start
+  journalctl -u pss -o short-precise --since "$S" --until "$U" > eval/soak2-journal-2026-12-05.txt
+  journalctl -o short-precise --since "$S" --until "$U" > eval/soak2-journal-all-2026-12-05.txt
+  journalctl --list-boots > eval/soak2-boots-2026-12-05.txt
+  df -h / >> eval/soak2-boots-2026-12-05.txt
+  build/pss events --all > eval/soak2-events-all-2026-12-05.txt
+  grep -c "soak:" eval/soak2-journal-2026-12-05.txt   # expect 48
+  ```
+  Check: the journal files are NOT "-- No entries --"; the first lines are near
+  the start; the last lines reach U; 48 `soak:` lines. Then `sudo nmcli radio
+  wifi on`, `git pull`, add the 5 files, commit `M5: soak 2 logs (raw)`, push.
+- Afterward (Bryan): EVAL Section 8 and the Section 4 RSS/CPU plot from the
+  48 `soak:` lines; Section 5 soak mic row from soak 2's journal (exact
+  `micd exit 3` / restart lines); soak 1 stays as the supporting run.
+
+## SOAK 1 RESULTS (Owen, Sat Dec 5)
 Raw files (unedited, `8a941a5` + `3989788`): `eval/soak-events-2026-12-03.txt`
 (`pss events`), `eval/soak-events-all-2026-12-03.txt` (`pss events --all`:
 plus the hub's per-minute stats records), `eval/soak-boots-2026-12-03.txt`,
