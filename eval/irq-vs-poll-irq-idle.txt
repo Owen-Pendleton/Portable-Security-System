@@ -1,0 +1,7 @@
+TRANSCRIPTED from photo eval/irq-vs-poll-irq-idle-photo.jpg (raw file overwritten by a typo in run2)
+Sat Dec 5 08:00:27 PM MST 2026
+VmRSS:	 1664 kB
+2 3
+Sat Dec 5 8:13:21 PM MST 2026
+VmRSS:	 1664 kB
+2 4
