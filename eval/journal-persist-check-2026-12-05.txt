@@ -1,0 +1,20 @@
+Sat Dec  5 10:22:57 PM MST 2026
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+ -1 2f8017755cb745a7a5efc543be98deee Sat 2026-12-05 18:56:33 MST Sat 2026-12-05 22:21:40 MST
+  0 f0cb39fd249c4efaade4822843b61514 Sat 2026-12-05 22:21:53 MST Sat 2026-12-05 22:23:14 MST
+300fcb4b09c843aca141a4bed6324281
+Dec 05 22:21:36.928363 raspberrypi systemd[1]: pss.service: Deactivated successfully.
+Dec 05 22:21:36.928497 raspberrypi systemd[1]: Stopped pss.service - Portable Security System (supervisor and sensor daemons).
+Dec 05 22:21:36.928641 raspberrypi systemd[1]: pss.service: Consumed 1.317s CPU time.
+Dec 05 20:56:40 raspberrypi supervisor[771]: 2026-12-05 20:56:40.586 sup: soak: up=7200s self_rss=1616kB self_cpu=360ms self_fds=11 hub=pid:823,rss:1792kB,cpu:3140ms,fds:17,restarts:0,hb:1295 camd=pid:824,rss:1568kB,cpu:40ms,fds:7,restarts:0,hb:1441 pird=pid:825,rss:1664kB,cpu:70ms,fds:9,restarts:0,hb:1441 micd=pid:826,rss:3920kB,cpu:20570ms,fds:9,restarts:0,hb:1441
+               Local time: Sat 2026-12-05 22:25:08 MST
+                 RTC time: Sun 2026-12-06 05:25:08
+System clock synchronized: yes
+WIFI-HW  WIFI     WWAN-HW  WWAN    
+enabled  enabled  missing  enabled 
+System:        running (up 4m38s)
+Arm state:     DISARMED
+Motion (PIR):  ok (no motion yet)
+Camera:        ok
+Microphone:    ok
+Event:         none open
