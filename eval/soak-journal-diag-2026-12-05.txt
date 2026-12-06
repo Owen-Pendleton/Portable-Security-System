@@ -1,0 +1,9 @@
+ls: cannot access '/var/log/journal/*': No such file or directory
+/var/log/journal:
+total 8
+drwxr-sr-x+ 2 root systemd-journal 4096 Dec  4  2025 .
+drwxr-xr-x  9 root root            4096 Dec  4 00:13 ..
+Archived and active journals take up 5M in the file system.
+grep: /etc/systemd/journald.conf.d/: No such file or directory
+[Journal]
+300fcb4b09c843aca141a4bed6324281
