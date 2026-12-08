@@ -1,5 +1,8 @@
 # Problem memo -- Portable Security (Owen Pendleton, Bryan Rosas)
 
+*Written for M1-M2; revised at M5 (2026-12-08) to match what was built. What
+changed and why: DESIGN.md Section 0.*
+
 ## The user
 Macy Pendleton, who travels for work about 3 nights a month and stays in
 hotels and short-term rentals. She leaves her laptop, cash, and bags in
@@ -9,8 +12,9 @@ the room while she is out for most of the day.
 When Macy returns to the room, she has no way to know whether anyone
 entered, when, or for how long. Her purse has been moved, items have
 seemed to be missing, and there was no way to establish what happened.
-Housekeeping visits are expected; what's missing is a record that
-separates a routine visit from an unexpected one. The cost is worry on
+Housekeeping visits are expected; what's missing is a record of every
+entry (when, how long, and photos) that she can check against the visits
+she expected. The cost is worry on
 every trip and, when something does go missing, hundreds of dollars.
 
 ## Why a device
@@ -34,13 +38,15 @@ captures still images as evidence for confirmed entries.
 
 ## The mechanisms
 - B (interrupt-driven input): the PIR is read via a GPIO edge interrupt,
-  compared head-to-head against polling for latency and CPU cost.
+  compared against polling for CPU cost and latency (interrupt latency
+  measured; polling latency bounded by its interval, EVALUATION.md
+  Section 3).
 - D (custom storage layer): the event log and clips must survive a power
   cut mid-write and must not fill the SD card.
 - (Added in the design document: E, multi-process supervision, because a
   monitor that silently dies is worse than none.)
 
 ## The risk
-Storage: audio and image clips can fill the SD card over a 48-hour run
-and wear it out. The other serious risk is building sound/motion fusion
+Storage: image bursts can fill the SD card over a 48-hour run and wear
+it out (audio clips were cut; DESIGN.md Section 0). The other serious risk is building sound/motion fusion
 that beats a simple threshold without frequent false alarms.
