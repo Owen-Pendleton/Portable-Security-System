@@ -75,6 +75,17 @@ numbering).
    ```
    The OV5647 is detected automatically (`camera_auto_detect=1`, the
    default in `/boot/firmware/config.txt`); no `dtoverlay` line is needed.
+5. Keep the logs across power cuts. Raspberry Pi OS keeps the system
+   journal in RAM only (`Storage=volatile`), so a power cut erases every
+   log line, including the hourly `soak:` lines. Override it:
+   ```sh
+   sudo mkdir -p /etc/systemd/journald.conf.d
+   printf '[Journal]\nStorage=persistent\n' | \
+       sudo tee /etc/systemd/journald.conf.d/99-pss-persistent.conf
+   sudo systemctl restart systemd-journald
+   ```
+   Check after the next reboot: `journalctl --list-boots` lists more than
+   one boot.
 
 ## 4. Build and test
 

@@ -41,6 +41,18 @@ the M2 design and why.
 - **Accuracy trials: 30 x 5 cases reduced to 10 x 4.** Time; and the
   fan-blown-curtain case was not run (no fan available), so motion from
   non-human sources is untested.
+- **Power pulls (20 after an ENTRY, 20 during writes) cut** (Bryan,
+  2026-12-08). Pi time went to running the soak twice (soak 1 lost its
+  journal). Evidence instead: the store recovery tests, and five real
+  power cuts with an ENTRY open (including the end of each soak), each
+  kept as `interrupted (power lost)`. A cut in the middle of a write is
+  covered by tests only (EVALUATION.md Sections 5 and 7).
+- **IRQ vs. poll: loopback rig cut, measured as CPU + latency bound**
+  (Owen, 2026-12-05). The rig needed new `pird` code after the code
+  freeze. Instead: `pird` in IRQ and 10 ms poll mode, idle and under
+  `stress-ng`, CPU from `/proc`; IRQ latency measured, poll latency
+  bounded by the interval. 1 and 100 ms polls and the missed-pulse count
+  were not run (EVALUATION.md Section 3).
 
 **Changed:**
 - **Camera fires only on a confirmed ENTRY** (not on every PIR trigger),
@@ -58,10 +70,6 @@ the M2 design and why.
   0.46 s, not "a few seconds" (Section 4).
 - **Events closed by a clean shutdown** are tagged `closed-at-shutdown`;
   `interrupted (power lost)` is kept for power cuts.
-
-**Measurements still to settle** (TODO: this document is not final until
-these are moved to "Cut" or described as run; waiting on Owen's Pi work,
-2026-12-02): power pulls and the IRQ vs. poll method.
 
 ## 1. Summary
 
