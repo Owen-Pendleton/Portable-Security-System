@@ -1,0 +1,299 @@
+Dec 06 22:20:02.172896 raspberrypi supervisor[780]: 2026-12-06 22:20:02.172 hub: impulse: flux z=7.5, decayed within 140 ms
+Dec 06 22:20:07.169549 raspberrypi supervisor[780]: 2026-12-06 22:20:07.169 hub: hb: up=84765s pird=ok camd=ok micd=ok edges=114 events=235 bursts=17 cam_fail=0 mic_frames=4237862 impulses=305 voices=236 imp_zmax=22.5 voice_zmax=6.2
+Dec 06 22:20:33.178027 raspberrypi supervisor[780]: 2026-12-06 22:20:33.177 hub: event 776 closed: SOUND_ONLY dur=61.0s edges=0 images=0
+Dec 06 22:20:48.977972 raspberrypi supervisor[780]: 2026-12-06 22:20:48.977 hub: impulse: flux z=16.3, decayed within 140 ms
+Dec 06 22:20:48.977972 raspberrypi supervisor[780]: 2026-12-06 22:20:48.977 hub: event 777 opened (sound onset)
+Dec 06 22:21:08.181788 raspberrypi supervisor[780]: 2026-12-06 22:21:08.181 hub: hb: up=84826s pird=ok camd=ok micd=ok edges=114 events=236 bursts=17 cam_fail=0 mic_frames=4240912 impulses=306 voices=236 imp_zmax=18.1 voice_zmax=5.7
+Dec 06 22:21:19.178524 raspberrypi supervisor[780]: 2026-12-06 22:21:19.178 hub: event 777 closed: SOUND_ONLY dur=0.1s edges=0 images=0
+Dec 06 22:21:20.830931 raspberrypi supervisor[780]: 2026-12-06 22:21:20.830 hub: impulse: flux z=9.5, decayed within 140 ms
+Dec 06 22:21:20.830931 raspberrypi supervisor[780]: 2026-12-06 22:21:20.830 hub: event 778 opened (sound onset)
+Dec 06 22:21:51.171564 raspberrypi supervisor[780]: 2026-12-06 22:21:51.171 hub: event 778 closed: SOUND_ONLY dur=0.1s edges=0 images=0
+Dec 06 22:22:09.170800 raspberrypi supervisor[780]: 2026-12-06 22:22:09.170 hub: hb: up=84887s pird=ok camd=ok micd=ok edges=114 events=238 bursts=17 cam_fail=0 mic_frames=4243962 impulses=307 voices=236 imp_zmax=9.5 voice_zmax=6.3
+Dec 06 22:23:09.178609 raspberrypi supervisor[780]: 2026-12-06 22:23:09.178 hub: hb: up=84947s pird=ok camd=ok micd=ok edges=114 events=238 bursts=17 cam_fail=0 mic_frames=4246962 impulses=307 voices=236 imp_zmax=8.0 voice_zmax=2.7
+Dec 06 22:23:18.042579 raspberrypi supervisor[780]: 2026-12-06 22:23:18.042 hub: impulse: flux z=20.2, decayed within 140 ms
+Dec 06 22:23:18.042579 raspberrypi supervisor[780]: 2026-12-06 22:23:18.042 hub: event 779 opened (sound onset)
+Dec 06 22:23:40.645099 raspberrypi supervisor[780]: 2026-12-06 22:23:40.645 hub: voice: speech bands z=3.0, 20 of the last 100 frames
+Dec 06 22:23:45.545428 raspberrypi supervisor[780]: 2026-12-06 22:23:45.545 hub: voice: speech bands z=5.3, 20 of the last 100 frames
+Dec 06 22:24:10.170006 raspberrypi supervisor[780]: 2026-12-06 22:24:10.169 hub: hb: up=85008s pird=ok camd=ok micd=ok edges=114 events=238 bursts=17 cam_fail=0 mic_frames=4250012 impulses=308 voices=238 imp_zmax=20.2 voice_zmax=9.0
+Dec 06 22:24:18.176605 raspberrypi supervisor[780]: 2026-12-06 22:24:18.176 hub: event 779 closed: SOUND_ONLY dur=29.6s edges=0 images=0
+Dec 06 22:25:11.178742 raspberrypi supervisor[780]: 2026-12-06 22:25:11.178 hub: hb: up=85069s pird=ok camd=ok micd=ok edges=114 events=239 bursts=17 cam_fail=0 mic_frames=4253062 impulses=308 voices=238 imp_zmax=16.5 voice_zmax=4.2
+Dec 06 22:25:51.608644 raspberrypi supervisor[780]: 2026-12-06 22:25:51.608 hub: voice: speech bands z=4.4, 20 of the last 100 frames
+Dec 06 22:25:51.608644 raspberrypi supervisor[780]: 2026-12-06 22:25:51.608 hub: event 780 opened (sound onset)
+Dec 06 22:26:04.559431 raspberrypi supervisor[780]: 2026-12-06 22:26:04.559 hub: voice: speech bands z=3.3, 20 of the last 100 frames
+Dec 06 22:26:11.170565 raspberrypi supervisor[780]: 2026-12-06 22:26:11.170 hub: hb: up=85129s pird=ok camd=ok micd=ok edges=114 events=239 bursts=17 cam_fail=0 mic_frames=4256062 impulses=308 voices=240 imp_zmax=17.6 voice_zmax=9.2
+Dec 06 22:26:37.177709 raspberrypi supervisor[780]: 2026-12-06 22:26:37.177 hub: event 780 closed: SOUND_ONLY dur=14.7s edges=0 images=0
+Dec 06 22:27:11.171016 raspberrypi supervisor[780]: 2026-12-06 22:27:11.170 hub: hb: up=85189s pird=ok camd=ok micd=ok edges=114 events=240 bursts=17 cam_fail=0 mic_frames=4259060 impulses=308 voices=240 imp_zmax=9.5 voice_zmax=4.4
+Dec 06 22:27:58.021937 raspberrypi supervisor[780]: 2026-12-06 22:27:58.021 hub: voice: speech bands z=4.6, 20 of the last 100 frames
+Dec 06 22:27:58.021937 raspberrypi supervisor[780]: 2026-12-06 22:27:58.021 hub: event 781 opened (sound onset)
+Dec 06 22:28:12.179987 raspberrypi supervisor[780]: 2026-12-06 22:28:12.179 hub: hb: up=85251s pird=ok camd=ok micd=ok edges=114 events=240 bursts=17 cam_fail=0 mic_frames=4262110 impulses=308 voices=241 imp_zmax=23.6 voice_zmax=7.9
+Dec 06 22:28:29.188638 raspberrypi supervisor[780]: 2026-12-06 22:28:29.188 hub: event 781 closed: SOUND_ONLY dur=1.0s edges=0 images=0
+Dec 06 22:29:13.170505 raspberrypi supervisor[780]: 2026-12-06 22:29:13.170 hub: hb: up=85311s pird=ok camd=ok micd=ok edges=114 events=241 bursts=17 cam_fail=0 mic_frames=4265160 impulses=308 voices=241 imp_zmax=7.0 voice_zmax=2.0
+Dec 06 22:30:14.178506 raspberrypi supervisor[780]: 2026-12-06 22:30:14.178 hub: hb: up=85372s pird=ok camd=ok micd=ok edges=114 events=241 bursts=17 cam_fail=0 mic_frames=4268210 impulses=308 voices=241 imp_zmax=5.2 voice_zmax=1.3
+Dec 06 22:31:15.178058 raspberrypi supervisor[780]: 2026-12-06 22:31:15.177 hub: hb: up=85433s pird=ok camd=ok micd=ok edges=114 events=241 bursts=17 cam_fail=0 mic_frames=4271260 impulses=308 voices=241 imp_zmax=7.3 voice_zmax=6.9
+Dec 06 22:32:09.097224 raspberrypi supervisor[780]: 2026-12-06 22:32:09.097 hub: impulse: flux z=8.0, decayed within 140 ms
+Dec 06 22:32:09.097224 raspberrypi supervisor[780]: 2026-12-06 22:32:09.097 hub: event 782 opened (sound onset)
+Dec 06 22:32:16.179608 raspberrypi supervisor[780]: 2026-12-06 22:32:16.179 hub: hb: up=85494s pird=ok camd=ok micd=ok edges=114 events=241 bursts=17 cam_fail=0 mic_frames=4274310 impulses=309 voices=241 imp_zmax=14.3 voice_zmax=6.6
+Dec 06 22:32:39.169236 raspberrypi supervisor[780]: 2026-12-06 22:32:39.169 hub: event 782 closed: SOUND_ONLY dur=0.1s edges=0 images=0
+Dec 06 22:33:17.167528 raspberrypi supervisor[780]: 2026-12-06 22:33:17.167 hub: hb: up=85555s pird=ok camd=ok micd=ok edges=114 events=242 bursts=17 cam_fail=0 mic_frames=4277360 impulses=309 voices=241 imp_zmax=13.3 voice_zmax=3.5
+Dec 06 22:34:18.178363 raspberrypi supervisor[780]: 2026-12-06 22:34:18.178 hub: hb: up=85616s pird=ok camd=ok micd=ok edges=114 events=242 bursts=17 cam_fail=0 mic_frames=4280410 impulses=309 voices=241 imp_zmax=14.1 voice_zmax=6.4
+Dec 06 22:35:18.177920 raspberrypi supervisor[780]: 2026-12-06 22:35:18.177 hub: hb: up=85676s pird=ok camd=ok micd=ok edges=114 events=242 bursts=17 cam_fail=0 mic_frames=4283407 impulses=309 voices=241 imp_zmax=12.6 voice_zmax=4.7
+Dec 06 22:36:18.169524 raspberrypi supervisor[780]: 2026-12-06 22:36:18.169 hub: hb: up=85736s pird=ok camd=ok micd=ok edges=114 events=242 bursts=17 cam_fail=0 mic_frames=4286407 impulses=309 voices=241 imp_zmax=7.4 voice_zmax=4.7
+Dec 06 22:36:25.422918 raspberrypi supervisor[780]: 2026-12-06 22:36:25.422 hub: voice: speech bands z=4.1, 20 of the last 100 frames
+Dec 06 22:36:25.422918 raspberrypi supervisor[780]: 2026-12-06 22:36:25.422 hub: event 783 opened (sound onset)
+Dec 06 22:36:28.152256 raspberrypi supervisor[782]: 2026-12-06 22:36:28.152 pird: edge rise lat=27us
+Dec 06 22:36:28.166909 raspberrypi supervisor[780]: 2026-12-06 22:36:28.166 hub: event 783: ENTRY confirmed (motion+sound, sound -0.0s from motion)
+Dec 06 22:36:28.170867 raspberrypi supervisor[781]: 2026-12-06 22:36:28.170 camd: burst 783 started: 20 frames every 500 ms (rpicam-still pid 9516)
+Dec 06 22:36:28.179734 raspberrypi supervisor[780]: 2026-12-06 22:36:28.179 hub: arm: ARMED -> GRACE (entry), event 783
+Dec 06 22:36:28.226429 raspberrypi supervisor[9516]: WARNING: Capture will not make use of temporal denoise
+Dec 06 22:36:28.226429 raspberrypi supervisor[9516]:          Consider using the --zsl option for best results, for example:
+Dec 06 22:36:28.226429 raspberrypi supervisor[9516]:          rpicam-still --zsl -o /var/lib/pss/clips/783.dir.tmp/img%04d.jpg
+Dec 06 22:36:28.286819 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:28.596474 raspberrypi supervisor[782]: 2026-12-06 22:36:28.596 pird: edge fall lat=31us
+Dec 06 22:36:28.830819 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:29.042816 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:29.370852 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:29.566830 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:29.894820 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:30.094817 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:30.422827 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:30.618820 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:30.862900 raspberrypi supervisor[782]: 2026-12-06 22:36:30.862 pird: edge rise lat=28us
+Dec 06 22:36:30.946819 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:31.142821 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:31.306982 raspberrypi supervisor[782]: 2026-12-06 22:36:31.306 pird: edge fall lat=29us
+Dec 06 22:36:31.470822 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:31.670820 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:31.998820 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:32.194829 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:32.522833 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:32.722822 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:33.054818 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:33.254841 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:33.474407 raspberrypi supervisor[780]: 2026-12-06 22:36:33.474 hub: impulse: flux z=24.0, decayed within 140 ms
+Dec 06 22:36:33.582826 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:33.786824 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:34.114821 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:34.326826 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:34.347298 raspberrypi supervisor[782]: 2026-12-06 22:36:34.347 pird: edge rise lat=31us
+Dec 06 22:36:34.654825 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:34.791277 raspberrypi supervisor[782]: 2026-12-06 22:36:34.791 pird: edge fall lat=28us
+Dec 06 22:36:34.870824 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:35.198820 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:35.414841 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:35.742844 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:35.954838 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:36.286823 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:36.498841 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:36.830835 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:36.915290 raspberrypi supervisor[782]: 2026-12-06 22:36:36.915 pird: edge rise lat=29us
+Dec 06 22:36:37.042827 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:37.359255 raspberrypi supervisor[782]: 2026-12-06 22:36:37.359 pird: edge fall lat=29us
+Dec 06 22:36:37.370835 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:37.392343 raspberrypi supervisor[783]: 2026-12-06 22:36:37.392 micd: snd_pcm_readi: No such device; exit 3
+Dec 06 22:36:37.392343 raspberrypi supervisor[783]: 2026-12-06 22:36:37.392 micd: snd_pcm_close: No such device
+Dec 06 22:36:37.393019 raspberrypi supervisor[780]: 2026-12-06 22:36:37.392 hub: micd disconnected (EOF)
+Dec 06 22:36:37.393218 raspberrypi supervisor[737]: 2026-12-06 22:36:37.392 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:36:37.394831 raspberrypi kernel: usb 1-2: USB disconnect, device number 2
+Dec 06 22:36:37.586825 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:37.914825 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:38.126824 raspberrypi kernel: rp1-cfe 1f00110000.csi: Using a link rate of 437 Mbps
+Dec 06 22:36:38.323501 raspberrypi supervisor[781]: 2026-12-06 22:36:38.323 camd: burst 783 done: 18 frames
+Dec 06 22:36:38.602119 raspberrypi supervisor[780]: 2026-12-06 22:36:38.602 hub: event 783: burst 1 committed 18 images to clips/783.dir (18 total)
+Dec 06 22:36:39.591984 raspberrypi supervisor[782]: 2026-12-06 22:36:39.591 pird: edge rise lat=29us
+Dec 06 22:36:40.035921 raspberrypi supervisor[782]: 2026-12-06 22:36:40.035 pird: edge fall lat=23us
+Dec 06 22:36:42.251907 raspberrypi supervisor[782]: 2026-12-06 22:36:42.251 pird: edge rise lat=20us
+Dec 06 22:36:42.695807 raspberrypi supervisor[782]: 2026-12-06 22:36:42.695 pird: edge fall lat=23us
+Dec 06 22:36:45.469855 raspberrypi supervisor[782]: 2026-12-06 22:36:45.469 pird: edge rise lat=27us
+Dec 06 22:36:45.913797 raspberrypi supervisor[782]: 2026-12-06 22:36:45.913 pird: edge fall lat=15us
+Dec 06 22:36:48.287462 raspberrypi supervisor[782]: 2026-12-06 22:36:48.287 pird: edge rise lat=26us
+Dec 06 22:36:48.731363 raspberrypi supervisor[782]: 2026-12-06 22:36:48.731 pird: edge fall lat=20us
+Dec 06 22:36:51.065263 raspberrypi supervisor[782]: 2026-12-06 22:36:51.065 pird: edge rise lat=22us
+Dec 06 22:36:51.509143 raspberrypi supervisor[782]: 2026-12-06 22:36:51.509 pird: edge fall lat=24us
+Dec 06 22:36:58.184595 raspberrypi supervisor[780]: 2026-12-06 22:36:58.184 hub: arm: GRACE -> ARMED (grace over), event 783 labelled reported
+Dec 06 22:37:07.589404 raspberrypi supervisor[737]: 2026-12-06 22:37:07.589 sup: started micd pid 9646
+Dec 06 22:37:07.591230 raspberrypi supervisor[9646]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:37:07.591526 raspberrypi supervisor[9646]: 2026-12-06 22:37:07.591 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:37:07.591563 raspberrypi supervisor[737]: 2026-12-06 22:37:07.591 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:37:18.169295 raspberrypi supervisor[780]: 2026-12-06 22:37:18.169 hub: hb: up=85796s pird=ok camd=ok micd=absent edges=132 events=242 bursts=18 cam_fail=0 mic_frames=4287370 impulses=310 voices=242 imp_zmax=0.0 voice_zmax=0.0
+Dec 06 22:37:22.168505 raspberrypi supervisor[780]: 2026-12-06 22:37:22.168 hub: event 783 closed: ENTRY dur=26.1s edges=9 images=18
+Dec 06 22:37:37.839399 raspberrypi supervisor[737]: 2026-12-06 22:37:37.839 sup: started micd pid 9651
+Dec 06 22:37:37.841182 raspberrypi supervisor[9651]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:37:37.841459 raspberrypi supervisor[9651]: 2026-12-06 22:37:37.841 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:37:37.841495 raspberrypi supervisor[737]: 2026-12-06 22:37:37.841 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:38:08.089393 raspberrypi supervisor[737]: 2026-12-06 22:38:08.089 sup: started micd pid 9652
+Dec 06 22:38:08.091223 raspberrypi supervisor[9652]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:38:08.091502 raspberrypi supervisor[9652]: 2026-12-06 22:38:08.091 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:38:08.091539 raspberrypi supervisor[737]: 2026-12-06 22:38:08.091 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:38:19.177952 raspberrypi supervisor[780]: 2026-12-06 22:38:19.177 hub: hb: up=85857s pird=ok camd=ok micd=absent edges=132 events=243 bursts=18 cam_fail=0 mic_frames=4287370 impulses=310 voices=242 imp_zmax=0.0 voice_zmax=0.0
+Dec 06 22:38:38.339391 raspberrypi supervisor[737]: 2026-12-06 22:38:38.339 sup: started micd pid 9656
+Dec 06 22:38:38.341194 raspberrypi supervisor[9656]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:38:38.341472 raspberrypi supervisor[9656]: 2026-12-06 22:38:38.341 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:38:38.341508 raspberrypi supervisor[737]: 2026-12-06 22:38:38.341 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:39:08.589404 raspberrypi supervisor[737]: 2026-12-06 22:39:08.589 sup: started micd pid 9657
+Dec 06 22:39:08.591209 raspberrypi supervisor[9657]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:39:08.591490 raspberrypi supervisor[9657]: 2026-12-06 22:39:08.591 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:39:08.591527 raspberrypi supervisor[737]: 2026-12-06 22:39:08.591 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:39:19.179998 raspberrypi supervisor[780]: 2026-12-06 22:39:19.179 hub: hb: up=85917s pird=ok camd=ok micd=absent edges=132 events=243 bursts=18 cam_fail=0 mic_frames=4287370 impulses=310 voices=242 imp_zmax=0.0 voice_zmax=0.0
+Dec 06 22:39:38.839390 raspberrypi supervisor[737]: 2026-12-06 22:39:38.839 sup: started micd pid 9661
+Dec 06 22:39:38.841177 raspberrypi supervisor[9661]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:39:38.841451 raspberrypi supervisor[9661]: 2026-12-06 22:39:38.841 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:39:38.841489 raspberrypi supervisor[737]: 2026-12-06 22:39:38.841 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:40:09.089339 raspberrypi supervisor[737]: 2026-12-06 22:40:09.089 sup: started micd pid 9662
+Dec 06 22:40:09.091230 raspberrypi supervisor[9662]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:40:09.091580 raspberrypi supervisor[9662]: 2026-12-06 22:40:09.091 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:40:09.091617 raspberrypi supervisor[737]: 2026-12-06 22:40:09.091 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:40:19.169423 raspberrypi supervisor[780]: 2026-12-06 22:40:19.169 hub: hb: up=85978s pird=ok camd=ok micd=absent edges=132 events=243 bursts=18 cam_fail=0 mic_frames=4287370 impulses=310 voices=242 imp_zmax=0.0 voice_zmax=0.0
+Dec 06 22:40:39.339403 raspberrypi supervisor[737]: 2026-12-06 22:40:39.339 sup: started micd pid 9669
+Dec 06 22:40:39.341201 raspberrypi supervisor[9669]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:40:39.341483 raspberrypi supervisor[9669]: 2026-12-06 22:40:39.341 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:40:39.341520 raspberrypi supervisor[737]: 2026-12-06 22:40:39.341 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:41:09.589410 raspberrypi supervisor[737]: 2026-12-06 22:41:09.589 sup: started micd pid 9670
+Dec 06 22:41:09.591225 raspberrypi supervisor[9670]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:41:09.591509 raspberrypi supervisor[9670]: 2026-12-06 22:41:09.591 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:41:09.591546 raspberrypi supervisor[737]: 2026-12-06 22:41:09.591 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:41:20.179729 raspberrypi supervisor[780]: 2026-12-06 22:41:20.179 hub: hb: up=86038s pird=ok camd=ok micd=absent edges=132 events=243 bursts=18 cam_fail=0 mic_frames=4287370 impulses=310 voices=242 imp_zmax=0.0 voice_zmax=0.0
+Dec 06 22:41:39.839385 raspberrypi supervisor[737]: 2026-12-06 22:41:39.839 sup: started micd pid 9675
+Dec 06 22:41:39.841186 raspberrypi supervisor[9675]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:41:39.841467 raspberrypi supervisor[9675]: 2026-12-06 22:41:39.841 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:41:39.841506 raspberrypi supervisor[737]: 2026-12-06 22:41:39.841 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:42:10.089396 raspberrypi supervisor[737]: 2026-12-06 22:42:10.089 sup: started micd pid 9678
+Dec 06 22:42:10.091221 raspberrypi supervisor[9678]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:42:10.091512 raspberrypi supervisor[9678]: 2026-12-06 22:42:10.091 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:42:10.091548 raspberrypi supervisor[737]: 2026-12-06 22:42:10.091 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:42:20.178666 raspberrypi supervisor[780]: 2026-12-06 22:42:20.178 hub: hb: up=86098s pird=ok camd=ok micd=absent edges=132 events=243 bursts=18 cam_fail=0 mic_frames=4287370 impulses=310 voices=242 imp_zmax=0.0 voice_zmax=0.0
+Dec 06 22:42:40.339392 raspberrypi supervisor[737]: 2026-12-06 22:42:40.339 sup: started micd pid 9682
+Dec 06 22:42:40.341186 raspberrypi supervisor[9682]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:42:40.341461 raspberrypi supervisor[9682]: 2026-12-06 22:42:40.341 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:42:40.341498 raspberrypi supervisor[737]: 2026-12-06 22:42:40.341 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:43:10.589396 raspberrypi supervisor[737]: 2026-12-06 22:43:10.589 sup: started micd pid 9683
+Dec 06 22:43:10.591208 raspberrypi supervisor[9683]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:43:10.591490 raspberrypi supervisor[9683]: 2026-12-06 22:43:10.591 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:43:10.591526 raspberrypi supervisor[737]: 2026-12-06 22:43:10.591 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:43:20.171973 raspberrypi supervisor[780]: 2026-12-06 22:43:20.171 hub: hb: up=86158s pird=ok camd=ok micd=absent edges=132 events=243 bursts=18 cam_fail=0 mic_frames=4287370 impulses=310 voices=242 imp_zmax=0.0 voice_zmax=0.0
+Dec 06 22:43:40.839396 raspberrypi supervisor[737]: 2026-12-06 22:43:40.839 sup: started micd pid 9688
+Dec 06 22:43:40.841233 raspberrypi supervisor[9688]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:43:40.841497 raspberrypi supervisor[9688]: 2026-12-06 22:43:40.841 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:43:40.841537 raspberrypi supervisor[737]: 2026-12-06 22:43:40.841 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:44:11.089422 raspberrypi supervisor[737]: 2026-12-06 22:44:11.089 sup: started micd pid 9689
+Dec 06 22:44:11.091262 raspberrypi supervisor[9689]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:44:11.091537 raspberrypi supervisor[9689]: 2026-12-06 22:44:11.091 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:44:11.091573 raspberrypi supervisor[737]: 2026-12-06 22:44:11.091 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:44:21.171324 raspberrypi supervisor[780]: 2026-12-06 22:44:21.171 hub: hb: up=86219s pird=ok camd=ok micd=absent edges=132 events=243 bursts=18 cam_fail=0 mic_frames=4287370 impulses=310 voices=242 imp_zmax=0.0 voice_zmax=0.0
+Dec 06 22:44:41.339403 raspberrypi supervisor[737]: 2026-12-06 22:44:41.339 sup: started micd pid 9693
+Dec 06 22:44:41.341429 raspberrypi supervisor[9693]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:44:41.341429 raspberrypi supervisor[9693]: 2026-12-06 22:44:41.341 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:44:41.341851 raspberrypi supervisor[737]: 2026-12-06 22:44:41.341 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:45:11.589406 raspberrypi supervisor[737]: 2026-12-06 22:45:11.589 sup: started micd pid 9694
+Dec 06 22:45:11.591411 raspberrypi supervisor[9694]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:45:11.591411 raspberrypi supervisor[9694]: 2026-12-06 22:45:11.591 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:45:11.591832 raspberrypi supervisor[737]: 2026-12-06 22:45:11.591 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:45:21.170037 raspberrypi supervisor[780]: 2026-12-06 22:45:21.169 hub: hb: up=86280s pird=ok camd=ok micd=absent edges=132 events=243 bursts=18 cam_fail=0 mic_frames=4287370 impulses=310 voices=242 imp_zmax=0.0 voice_zmax=0.0
+Dec 06 22:45:41.839399 raspberrypi supervisor[737]: 2026-12-06 22:45:41.839 sup: started micd pid 9699
+Dec 06 22:45:41.841214 raspberrypi supervisor[9699]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:45:41.841484 raspberrypi supervisor[9699]: 2026-12-06 22:45:41.841 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:45:41.841526 raspberrypi supervisor[737]: 2026-12-06 22:45:41.841 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:46:12.089350 raspberrypi supervisor[737]: 2026-12-06 22:46:12.089 sup: started micd pid 9700
+Dec 06 22:46:12.091276 raspberrypi supervisor[9700]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:46:12.091642 raspberrypi supervisor[9700]: 2026-12-06 22:46:12.091 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:46:12.091679 raspberrypi supervisor[737]: 2026-12-06 22:46:12.091 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:46:22.171242 raspberrypi supervisor[780]: 2026-12-06 22:46:22.171 hub: hb: up=86341s pird=ok camd=ok micd=absent edges=132 events=243 bursts=18 cam_fail=0 mic_frames=4287370 impulses=310 voices=242 imp_zmax=0.0 voice_zmax=0.0
+Dec 06 22:46:42.339394 raspberrypi supervisor[737]: 2026-12-06 22:46:42.339 sup: started micd pid 9705
+Dec 06 22:46:42.341235 raspberrypi supervisor[9705]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:46:42.341500 raspberrypi supervisor[9705]: 2026-12-06 22:46:42.341 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:46:42.341538 raspberrypi supervisor[737]: 2026-12-06 22:46:42.341 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:47:12.589406 raspberrypi supervisor[737]: 2026-12-06 22:47:12.589 sup: started micd pid 9707
+Dec 06 22:47:12.591262 raspberrypi supervisor[9707]: ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for Snowball
+Dec 06 22:47:12.591529 raspberrypi supervisor[9707]: 2026-12-06 22:47:12.591 micd: snd_pcm_open plughw:CARD=Snowball: No such device
+Dec 06 22:47:12.591567 raspberrypi supervisor[737]: 2026-12-06 22:47:12.591 sup: micd exited 3 (device gone), retry in 30000ms
+Dec 06 22:47:22.166784 raspberrypi supervisor[780]: 2026-12-06 22:47:22.166 hub: store: stats rolled over to seg=46
+Dec 06 22:47:22.180544 raspberrypi supervisor[780]: 2026-12-06 22:47:22.180 hub: hb: up=86401s pird=ok camd=ok micd=absent edges=132 events=243 bursts=18 cam_fail=0 mic_frames=4287370 impulses=310 voices=242 imp_zmax=0.0 voice_zmax=0.0
+Dec 06 22:47:24.089424 raspberrypi supervisor[737]: 2026-12-06 22:47:24.089 sup: soak: up=86403s self_rss=1632kB self_cpu=3430ms self_fds=10 hub=pid:780,rss:1808kB,cpu:32880ms,fds:16,restarts:0,hb:15502 camd=pid:781,rss:1584kB,cpu:490ms,fds:7,restarts:0,hb:17281 pird=pid:782,rss:1648kB,cpu:460ms,fds:9,restarts:0,hb:17281 micd=DOWN,restarts:22
+Dec 06 22:47:29.396775 raspberrypi supervisor[782]: 2026-12-06 22:47:29.396 pird: edge rise lat=27us
+Dec 06 22:47:29.397146 raspberrypi supervisor[780]: 2026-12-06 22:47:29.397 hub: event 784 opened (PIR rise)
+Dec 06 22:47:29.841013 raspberrypi supervisor[782]: 2026-12-06 22:47:29.840 pird: edge fall lat=20us
+Dec 06 22:47:32.784580 raspberrypi supervisor[782]: 2026-12-06 22:47:32.784 pird: edge fall lat=25us (duplicate, ignored)
+Dec 06 22:47:33.212004 raspberrypi supervisor[782]: 2026-12-06 22:47:33.211 pird: edge rise lat=22us
+Dec 06 22:47:33.654811 raspberrypi kernel: usb 1-2: new full-speed USB device number 3 using xhci-hcd
+Dec 06 22:47:33.666123 raspberrypi supervisor[782]: 2026-12-06 22:47:33.656 pird: edge fall lat=19us
+Dec 06 22:47:33.822812 raspberrypi kernel: usb 1-2: New USB device found, idVendor=0d8c, idProduct=0005, bcdDevice= 1.00
+Dec 06 22:47:33.823078 raspberrypi kernel: usb 1-2: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+Dec 06 22:47:33.823237 raspberrypi kernel: usb 1-2: Product: Blue Snowball 
+Dec 06 22:47:33.823384 raspberrypi kernel: usb 1-2: Manufacturer: BLUE MICROPHONE
+Dec 06 22:47:33.823527 raspberrypi kernel: usb 1-2: SerialNumber: SUGA_2023/08/09_77130
+Dec 06 22:47:33.922836 raspberrypi kernel: hid-generic 0003:0D8C:0005.0002: No inputs registered, leaving
+Dec 06 22:47:33.923229 raspberrypi kernel: hid-generic 0003:0D8C:0005.0002: hidraw0: USB HID v1.11 Device [BLUE MICROPHONE Blue Snowball ] on usb-xhci-hcd.0-2/input2
+Dec 06 22:47:33.922839 raspberrypi mtp-probe[9716]: checking bus 1, device 3: "/sys/devices/platform/axi/1000120000.pcie/1f00200000.usb/xhci-hcd.0/usb1/1-2"
+Dec 06 22:47:33.923208 raspberrypi mtp-probe[9716]: bus: 1, device: 3 was not an MTP device
+Dec 06 22:47:33.946645 raspberrypi systemd[1008]: Reached target sound.target - Sound Card.
+Dec 06 22:47:33.947329 raspberrypi mtp-probe[9722]: checking bus 1, device 3: "/sys/devices/platform/axi/1000120000.pcie/1f00200000.usb/xhci-hcd.0/usb1/1-2"
+Dec 06 22:47:33.947647 raspberrypi mtp-probe[9722]: bus: 1, device: 3 was not an MTP device
+Dec 06 22:47:36.878633 raspberrypi supervisor[782]: 2026-12-06 22:47:36.878 pird: edge rise lat=27us
+Dec 06 22:47:37.322820 raspberrypi supervisor[782]: 2026-12-06 22:47:37.322 pird: edge fall lat=27us
+Dec 06 22:47:42.839327 raspberrypi supervisor[737]: 2026-12-06 22:47:42.839 sup: started micd pid 9723
+Dec 06 22:47:42.850991 raspberrypi supervisor[9723]: 2026-12-06 22:47:42.850 micd: start pid=9723 device=plughw:CARD=Snowball 44100 Hz mono, hop 882 / window 1024
+Dec 06 22:47:42.851303 raspberrypi supervisor[9723]: 2026-12-06 22:47:42.851 micd: connected to hub
+Dec 06 22:47:42.851342 raspberrypi supervisor[780]: 2026-12-06 22:47:42.851 hub: micd connected (pid 9723)
+Dec 06 22:48:08.187748 raspberrypi supervisor[780]: 2026-12-06 22:48:08.187 hub: event 784 closed: MOTION_ONLY dur=7.9s edges=3 images=0 audio-offline
+Dec 06 22:48:23.177855 raspberrypi supervisor[780]: 2026-12-06 22:48:23.177 hub: hb: up=86461s pird=ok camd=ok micd=ok edges=138 events=244 bursts=18 cam_fail=0 mic_frames=4289385 impulses=310 voices=242 imp_zmax=12.7 voice_zmax=8.7
+Dec 06 22:49:24.184178 raspberrypi supervisor[780]: 2026-12-06 22:49:24.184 hub: hb: up=86522s pird=ok camd=ok micd=ok edges=138 events=244 bursts=18 cam_fail=0 mic_frames=4292432 impulses=310 voices=242 imp_zmax=14.1 voice_zmax=8.6
+Dec 06 22:49:33.665369 raspberrypi supervisor[780]: 2026-12-06 22:49:33.665 hub: impulse: flux z=29.8, decayed within 140 ms
+Dec 06 22:49:33.665369 raspberrypi supervisor[780]: 2026-12-06 22:49:33.665 hub: event 785 opened (sound onset)
+Dec 06 22:50:04.183556 raspberrypi supervisor[780]: 2026-12-06 22:50:04.183 hub: event 785 closed: SOUND_ONLY dur=0.1s edges=0 images=0
+Dec 06 22:50:25.175162 raspberrypi supervisor[780]: 2026-12-06 22:50:25.175 hub: hb: up=86583s pird=ok camd=ok micd=ok edges=138 events=245 bursts=18 cam_fail=0 mic_frames=4295482 impulses=311 voices=242 imp_zmax=29.8 voice_zmax=13.8
+Dec 06 22:50:26.770826 raspberrypi supervisor[780]: 2026-12-06 22:50:26.770 hub: voice: speech bands z=3.2, 20 of the last 100 frames
+Dec 06 22:50:26.770826 raspberrypi supervisor[780]: 2026-12-06 22:50:26.770 hub: event 786 opened (sound onset)
+Dec 06 22:50:59.185519 raspberrypi supervisor[780]: 2026-12-06 22:50:59.185 hub: event 786 closed: SOUND_ONLY dur=1.6s edges=0 images=0
+Dec 06 22:51:22.676374 raspberrypi supervisor[780]: 2026-12-06 22:51:22.676 hub: impulse: flux z=6.5, decayed within 140 ms
+Dec 06 22:51:22.676374 raspberrypi supervisor[780]: 2026-12-06 22:51:22.676 hub: event 787 opened (sound onset)
+Dec 06 22:51:25.208336 raspberrypi supervisor[780]: 2026-12-06 22:51:25.208 hub: hb: up=86643s pird=ok camd=ok micd=ok edges=138 events=246 bursts=18 cam_fail=0 mic_frames=4298482 impulses=312 voices=243 imp_zmax=20.1 voice_zmax=9.2
+Dec 06 22:51:34.928192 raspberrypi supervisor[780]: 2026-12-06 22:51:34.928 hub: impulse: flux z=10.0, decayed within 140 ms
+Dec 06 22:52:05.177108 raspberrypi supervisor[780]: 2026-12-06 22:52:05.177 hub: event 787 closed: SOUND_ONLY dur=12.4s edges=0 images=0
+Dec 06 22:52:26.178675 raspberrypi supervisor[780]: 2026-12-06 22:52:26.178 hub: hb: up=86704s pird=ok camd=ok micd=ok edges=138 events=247 bursts=18 cam_fail=0 mic_frames=4301532 impulses=313 voices=243 imp_zmax=12.9 voice_zmax=5.1
+Dec 06 22:53:16.788911 raspberrypi supervisor[780]: 2026-12-06 22:53:16.788 hub: impulse: flux z=11.1, decayed within 140 ms
+Dec 06 22:53:16.788911 raspberrypi supervisor[780]: 2026-12-06 22:53:16.788 hub: event 788 opened (sound onset)
+Dec 06 22:53:27.169084 raspberrypi supervisor[780]: 2026-12-06 22:53:27.168 hub: hb: up=86765s pird=ok camd=ok micd=ok edges=138 events=247 bursts=18 cam_fail=0 mic_frames=4304582 impulses=314 voices=243 imp_zmax=12.5 voice_zmax=5.4
+Dec 06 22:53:47.167765 raspberrypi supervisor[780]: 2026-12-06 22:53:47.167 hub: event 788 closed: SOUND_ONLY dur=0.1s edges=0 images=0
+Dec 06 22:54:24.145262 raspberrypi supervisor[780]: 2026-12-06 22:54:24.145 hub: voice: speech bands z=4.6, 20 of the last 100 frames
+Dec 06 22:54:24.145262 raspberrypi supervisor[780]: 2026-12-06 22:54:24.145 hub: event 789 opened (sound onset)
+Dec 06 22:54:24.645243 raspberrypi supervisor[780]: 2026-12-06 22:54:24.645 hub: impulse: flux z=34.7, decayed within 140 ms
+Dec 06 22:54:26.695384 raspberrypi supervisor[780]: 2026-12-06 22:54:26.695 hub: impulse: flux z=17.2, decayed within 140 ms
+Dec 06 22:54:27.196457 raspberrypi supervisor[780]: 2026-12-06 22:54:27.196 hub: hb: up=86825s pird=ok camd=ok micd=ok edges=138 events=248 bursts=18 cam_fail=0 mic_frames=4307582 impulses=316 voices=244 imp_zmax=34.7 voice_zmax=8.8
+Dec 06 22:54:54.498251 raspberrypi supervisor[780]: 2026-12-06 22:54:54.498 hub: impulse: flux z=29.8, decayed within 140 ms
+Dec 06 22:55:25.175596 raspberrypi supervisor[780]: 2026-12-06 22:55:25.175 hub: event 789 closed: SOUND_ONLY dur=30.4s edges=0 images=0
+Dec 06 22:55:27.175841 raspberrypi supervisor[780]: 2026-12-06 22:55:27.175 hub: hb: up=86885s pird=ok camd=ok micd=ok edges=138 events=249 bursts=18 cam_fail=0 mic_frames=4310582 impulses=317 voices=244 imp_zmax=29.8 voice_zmax=9.3
+Dec 06 22:56:28.180372 raspberrypi supervisor[780]: 2026-12-06 22:56:28.180 hub: hb: up=86946s pird=ok camd=ok micd=ok edges=138 events=249 bursts=18 cam_fail=0 mic_frames=4313632 impulses=317 voices=244 imp_zmax=13.2 voice_zmax=5.1
+Dec 06 22:57:29.178827 raspberrypi supervisor[780]: 2026-12-06 22:57:29.178 hub: hb: up=87007s pird=ok camd=ok micd=ok edges=138 events=249 bursts=18 cam_fail=0 mic_frames=4316681 impulses=317 voices=244 imp_zmax=11.9 voice_zmax=4.8
+Dec 06 22:57:54.367021 raspberrypi supervisor[780]: 2026-12-06 22:57:54.366 hub: impulse: flux z=19.9, decayed within 140 ms
+Dec 06 22:57:54.367021 raspberrypi supervisor[780]: 2026-12-06 22:57:54.366 hub: event 790 opened (sound onset)
+Dec 06 22:58:25.177346 raspberrypi supervisor[780]: 2026-12-06 22:58:25.177 hub: event 790 closed: SOUND_ONLY dur=0.1s edges=0 images=0
+Dec 06 22:58:29.178447 raspberrypi supervisor[780]: 2026-12-06 22:58:29.178 hub: hb: up=87067s pird=ok camd=ok micd=ok edges=138 events=250 bursts=18 cam_fail=0 mic_frames=4319680 impulses=318 voices=244 imp_zmax=19.9 voice_zmax=7.0
+Dec 06 22:59:01.623348 raspberrypi supervisor[780]: 2026-12-06 22:59:01.623 hub: impulse: flux z=13.0, decayed within 140 ms
+Dec 06 22:59:01.623348 raspberrypi supervisor[780]: 2026-12-06 22:59:01.623 hub: event 791 opened (sound onset)
+Dec 06 22:59:01.773293 raspberrypi supervisor[780]: 2026-12-06 22:59:01.773 hub: impulse: flux z=6.2, decayed within 140 ms
+Dec 06 22:59:02.623455 raspberrypi supervisor[780]: 2026-12-06 22:59:02.623 hub: impulse: flux z=13.2, decayed within 140 ms
+Dec 06 22:59:02.623455 raspberrypi supervisor[780]: 2026-12-06 22:59:02.623 hub: voice: speech bands z=7.7, 20 of the last 100 frames
+Dec 06 22:59:29.198187 raspberrypi supervisor[780]: 2026-12-06 22:59:29.198 hub: hb: up=87127s pird=ok camd=ok micd=ok edges=138 events=250 bursts=18 cam_fail=0 mic_frames=4322680 impulses=321 voices=245 imp_zmax=22.8 voice_zmax=13.2
+Dec 06 22:59:34.187471 raspberrypi supervisor[780]: 2026-12-06 22:59:34.187 hub: event 791 closed: SOUND_ONLY dur=2.0s edges=0 images=0
+Dec 06 23:00:30.175839 raspberrypi supervisor[780]: 2026-12-06 23:00:30.175 hub: hb: up=87188s pird=ok camd=ok micd=ok edges=138 events=251 bursts=18 cam_fail=0 mic_frames=4325730 impulses=321 voices=245 imp_zmax=13.4 voice_zmax=6.0
+Dec 06 23:01:30.184884 raspberrypi supervisor[780]: 2026-12-06 23:01:30.184 hub: hb: up=87248s pird=ok camd=ok micd=ok edges=138 events=251 bursts=18 cam_fail=0 mic_frames=4328730 impulses=321 voices=245 imp_zmax=7.9 voice_zmax=3.8
+Dec 06 23:02:21.426699 raspberrypi systemd[1]: Starting systemd-tmpfiles-clean.service - Cleanup of Temporary Directories...
+Dec 06 23:02:21.466529 raspberrypi systemd-tmpfiles[9782]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+Dec 06 23:02:21.474721 raspberrypi systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
+Dec 06 23:02:21.478872 raspberrypi systemd[1]: Finished systemd-tmpfiles-clean.service - Cleanup of Temporary Directories.
+Dec 06 23:02:30.176717 raspberrypi supervisor[780]: 2026-12-06 23:02:30.176 hub: hb: up=87308s pird=ok camd=ok micd=ok edges=138 events=251 bursts=18 cam_fail=0 mic_frames=4331730 impulses=321 voices=245 imp_zmax=16.7 voice_zmax=10.6
+Dec 06 23:02:40.645677 raspberrypi supervisor[780]: 2026-12-06 23:02:40.645 hub: impulse: flux z=16.9, decayed within 140 ms
+Dec 06 23:02:40.645677 raspberrypi supervisor[780]: 2026-12-06 23:02:40.645 hub: event 792 opened (sound onset)
+Dec 06 23:03:11.184982 raspberrypi supervisor[780]: 2026-12-06 23:03:11.184 hub: event 792 closed: SOUND_ONLY dur=0.1s edges=0 images=0
+Dec 06 23:03:31.177014 raspberrypi supervisor[780]: 2026-12-06 23:03:31.176 hub: hb: up=87369s pird=ok camd=ok micd=ok edges=138 events=252 bursts=18 cam_fail=0 mic_frames=4334780 impulses=322 voices=245 imp_zmax=16.9 voice_zmax=7.4
+Dec 06 23:04:31.177018 raspberrypi supervisor[780]: 2026-12-06 23:04:31.176 hub: hb: up=87429s pird=ok camd=ok micd=ok edges=138 events=252 bursts=18 cam_fail=0 mic_frames=4337780 impulses=322 voices=245 imp_zmax=9.1 voice_zmax=7.0
+Dec 06 23:04:57.659557 raspberrypi supervisor[780]: 2026-12-06 23:04:57.659 hub: impulse: flux z=40.9, decayed within 140 ms
+Dec 06 23:04:57.659557 raspberrypi supervisor[780]: 2026-12-06 23:04:57.659 hub: event 793 opened (sound onset)
+Dec 06 23:05:28.184641 raspberrypi supervisor[780]: 2026-12-06 23:05:28.184 hub: event 793 closed: SOUND_ONLY dur=0.1s edges=0 images=0
+Dec 06 23:05:31.177040 raspberrypi supervisor[780]: 2026-12-06 23:05:31.176 hub: hb: up=87489s pird=ok camd=ok micd=ok edges=138 events=253 bursts=18 cam_fail=0 mic_frames=4340780 impulses=323 voices=245 imp_zmax=40.9 voice_zmax=15.2
+Dec 06 23:06:19.517904 raspberrypi supervisor[780]: 2026-12-06 23:06:19.517 hub: impulse: flux z=21.5, decayed within 140 ms
+Dec 06 23:06:19.517904 raspberrypi supervisor[780]: 2026-12-06 23:06:19.517 hub: event 794 opened (sound onset)
+Dec 06 23:06:31.176980 raspberrypi supervisor[780]: 2026-12-06 23:06:31.176 hub: hb: up=87549s pird=ok camd=ok micd=ok edges=138 events=253 bursts=18 cam_fail=0 mic_frames=4343777 impulses=324 voices=245 imp_zmax=23.9 voice_zmax=9.7
+Dec 06 23:06:50.174758 raspberrypi supervisor[780]: 2026-12-06 23:06:50.174 hub: event 794 closed: SOUND_ONLY dur=0.1s edges=0 images=0
+Dec 06 23:07:32.179651 raspberrypi supervisor[780]: 2026-12-06 23:07:32.179 hub: hb: up=87610s pird=ok camd=ok micd=ok edges=138 events=254 bursts=18 cam_fail=0 mic_frames=4346827 impulses=324 voices=245 imp_zmax=12.3 voice_zmax=7.3
+Dec 06 23:08:32.176169 raspberrypi supervisor[780]: 2026-12-06 23:08:32.176 hub: hb: up=87670s pird=ok camd=ok micd=ok edges=138 events=254 bursts=18 cam_fail=0 mic_frames=4349827 impulses=324 voices=245 imp_zmax=11.0 voice_zmax=7.2
+Dec 06 23:09:32.175747 raspberrypi supervisor[780]: 2026-12-06 23:09:32.175 hub: hb: up=87730s pird=ok camd=ok micd=ok edges=138 events=254 bursts=18 cam_fail=0 mic_frames=4352827 impulses=324 voices=245 imp_zmax=5.2 voice_zmax=3.1
