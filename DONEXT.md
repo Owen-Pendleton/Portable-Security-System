@@ -1,6 +1,43 @@
 # DONEXT: where we stopped (2026-12-01, end of day)
 
-## SOAK 2 RUNNING (Owen, Sat Dec 5) READ FIRST
+## SOAK 2 RESULTS (Owen, Tue Dec 8) READ FIRST
+Raw files (unedited, `1c0b001`): `eval/soak2-journal-2026-12-05.txt` (pss),
+`eval/soak2-journal-all-2026-12-05.txt` (whole system),
+`eval/soak2-boots-2026-12-05.txt`, `eval/soak2-events-all-2026-12-05.txt`,
+`eval/soak2-mic-unplug-2026-12-06.txt` (whole journal 22:20-23:10 Sun).
+Build `81c8260`. **The journal survived this time.**
+- **Start (Pi clock): Sat 2026-12-05 22:47:20.839** `sup: start pid=737`
+  (boot 22:47:18). Owen's phone said 22:48:35: the Pi's clock and the phone
+  differ ~75 s; the journal is the record. **Window saved: S = 22:47:20 to
+  U = Mon 22:50:00** (48 h + 2 min 40 s, so it includes the 48 h `soak:` line:
+  the hourly lines drift ~7 s over the soak, `supervisor.c:543` schedules
+  "now + 3600 s"). Owen unplugged ~00:20 Tue (last journal entry 00:17:36).
+- **48 `soak:` lines**, Sat 23:47:21 (`up=3600s`) to Mon 22:47:27
+  (`up=172806s`). One boot, supervisor pid 737 throughout.
+- **RSS across all 48 lines (kB, min-max):** hub 1808-1808, camd 1584-1584,
+  pird 1648-1648, micd 3904-3936, supervisor 1616-1632. **Max drift 32 kB.**
+  fds: hub 16-17, camd 7, pird 9, micd 9, supervisor 10-11.
+  micd has 47 entries: it was down (unplug) at the Sun 22:47:2x line.
+- **Restarts:** hub, camd, pird 0. micd 22, all from the injected fault.
+- **Mic unplug (injected fault), exact, from the journal:** 22:36:37.392
+  `hub: micd disconnected (EOF)` and `sup: micd exited 3 (device gone),
+  retry in 30000ms`; kernel `USB disconnect` 22:36:37.394. Retried every
+  30 s (22 starts, pids 9646-9723, each exit 3). Replug: kernel `new
+  full-speed USB device` 22:47:33.654; `started micd pid 9723` 22:47:42.839,
+  which stayed up to the end. **Out 10 min 56 s; back 9.2 s after replug**
+  (the retry timer). PIR and camera unaffected.
+- End of soak (Mon 22:47:18 heartbeat): events=478, bursts=37, cam_fail=0,
+  all sensors ok. 21 GB free.
+- Screen photos of every step (IMG_4268-4272): `eval/soak2-end-{boots,start,
+  checks,soak-lines,mic-unplug}-photo.jpg`. `checks` shows the first
+  `grep -c` = 47 (U was 22:47:20); `soak-lines` shows a re-save typo
+  (`-u -pss`, empty file), both redone before commit `1c0b001`.
+- **For Bryan:** EVAL Section 8 and the Section 4 RSS/CPU plot from the 48
+  `soak:` lines; Section 5 soak mic row from the lines above. DESIGN.md
+  Section 9 "flat RSS (< 1 MB drift)": **met** (max 32 kB). Soak 1 stays as
+  the supporting run.
+
+## SOAK 2 RUNNING (Owen, Sat Dec 5) DONE, see results above
 - **SOAK 2 START: Sat 2026-12-05 ~22:48 MST** (phone time at plug-in,
   laundry room; Owen's note says "~", so take the exact time from the journal
   and BOOT record at the end). Build `81c8260`, no `make` since soak 1
