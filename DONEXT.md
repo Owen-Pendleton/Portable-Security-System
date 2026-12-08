@@ -1,5 +1,35 @@
 # DONEXT: where we stopped (2026-12-01, end of day)
 
+## FOR OWEN: STATE ON TUE DEC 8, EVENING (Bryan) READ FIRST
+M5 is due **Wed Dec 9**. `git pull` first.
+
+**Done by Bryan today (all pushed):**
+- EVALUATION.md is **final, no TODOs** (`71048ab`): soak 2 (Section 8),
+  footprint table + plot `eval/soak2-rss-cpu.svg` from the 48 `soak:` lines
+  (Section 4, drawn by `tools/soakplot.py`), IRQ vs. poll (Section 3),
+  loaded latency (Section 2), soak mic unplug + real power cuts (Section 5),
+  phantom pulses absent all soak (Section 6), washer-held entries
+  (Limitations). Note: idle/loaded latency percentiles were recomputed
+  with nearest-rank for all rows, so they differ 1-4 us from your table
+  above (idle p90 28 / p99 36; loaded p90 42 / p99 46). Same raw data.
+- DESIGN.md Section 0: **power pulls CUT** (Bryan's decision; evidence =
+  tests + 5 real power cuts with an open ENTRY, all kept as `interrupted`),
+  IRQ vs. poll method change recorded, "not final" TODO removed.
+- README.md Section 3 step 5: the persistent-journal drop-in.
+- PROBLEM.md revised to match what was built (`4f84f7c`).
+- Bryan's REFLECTION.md complete, PROMPTLOG.md complete, transcripts copied.
+
+**Still to do:**
+1. **Owen: your own PROMPTLOG.md and REFLECTION.md.** They are required
+   per partner (6-10 episodes; 1 page) and are **not in the repo**: only
+   `CLAUDE-TRANSCRIPTS/bryan-rosas/` has them. If they are written, push
+   them to `CLAUDE-TRANSCRIPTS/Owen-Pendleton/`. Copy your latest
+   transcripts there too.
+2. **Both, together: create the submission file** (one .zip or .tar of the
+   repo **including `.git`**, no squash; 90 commits on Dec 8). Only after
+   Owen's last push; Bryan wants to do this with Owen present.
+3. Rehearse the demo (mic unplug, live modification).
+
 ## SOAK 2 RESULTS (Owen, Tue Dec 8) READ FIRST
 Raw files (unedited, `1c0b001`): `eval/soak2-journal-2026-12-05.txt` (pss),
 `eval/soak2-journal-all-2026-12-05.txt` (whole system),
