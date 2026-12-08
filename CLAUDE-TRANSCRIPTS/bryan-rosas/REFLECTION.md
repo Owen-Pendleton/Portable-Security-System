@@ -1,8 +1,9 @@
 
 # REFLECTION: Bryan Rosas
 
-> DRAFT: facts and quotes gathered by Claude from my transcripts (this
-> folder). The "My view" parts are mine to write, in my own words.
+> The facts and quotes were gathered by Claude from my transcripts (this
+> folder). The "My view" parts are my own words, which I answered in
+> chat; Claude only fixed punctuation and grammar.
 
 ## Where the agent was least reliable against real hardware
 
@@ -21,8 +22,13 @@
   entry (trial 4) on the decay rule; Owen's re-check showed the real cause
   was the 5 s window (PROMPTLOG episode 4).
 
-**My view.** *(To write: the pattern I see in these, and what I do now
-because of them.)*
+**My view.** All of these, or at least most of them, have in common that
+they were real-world events. Claude needs context, and there's just
+nothing we can do about it being wrong: we either give it all the context
+in the world or accept its mistakes. It's a very powerful tool that can,
+rightfully, be wrong. To be honest, I wouldn't change anything; I think
+we did our best. We don't know when it's going to be wrong, so we can't
+correct it before it shows whether it knows something or not.
 
 ## Where it was most reliable
 
@@ -35,8 +41,12 @@ because of them.)*
 - **Correcting itself once it checked a source:** the code (`imp_zmax`),
   the spec (the required changelog), and the raw log (trial 4).
 
-**My view.** *(To write: when I trusted it, and when I made it check
-first.)*
+**My view.** I trust Claude with just about everything. I can do this
+because CLAUDE.md exists and I can put whatever rule I want in it; I
+could include something like "don't do anything without my approval" or
+"double-check yourself." I trust it because I don't leave it alone: I
+either prompt it to check itself or check it myself. It's good, but it
+can be wrong, and letting it know that is very powerful.
 
 ## One bug it introduced that I caught, and how
 
@@ -58,5 +68,9 @@ every sound's score, events included), and documented the limitation in
 DESIGN.md Section 4 and our DONEXT.md findings. Not fixed: it only affects that log number,
 not detection, and it was found mid-trials.
 
-**My view.** *(To write: how I caught it, and what it taught me about
-trusting a number the agent hands me.)*
+**My view.** The only way I knew something was off was because Claude
+pointed it out. It asked a question and I gave it a real answer; it then
+analyzed the code once more and found its own bug. It taught me that you
+can't really trust Claude 100%. This is why we only commit at green, and
+why we're constantly adding and running tests. Claude can be wrong, but
+when it is, we'll do our best to make sure it fixes its mistake.
